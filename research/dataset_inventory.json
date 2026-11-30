@@ -1,0 +1,151 @@
+{
+  "dataset_root": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets",
+  "global_issues": [
+    "ground-truth manifest cannot be read: [Errno 2] No such file or directory: 'research/ground_truth_manifest.json'",
+    "extractor configuration cannot be read: [Errno 2] No such file or directory: 'research/extractor_config.json'",
+    "extractor configuration requires nonempty name",
+    "extractor configuration requires nonempty version",
+    "extractor configuration requires nonempty executable",
+    "extractor configuration requires nonempty sha256",
+    "extractor configuration requires arguments as a list of strings",
+    "extractor configuration requires nonempty settings object",
+    "extractor executable is missing or is not a file"
+  ],
+  "datasets": {
+    "TII-SSRC-23": {
+      "role": "training",
+      "capture_count": 12,
+      "captures": [
+        {
+          "path": "pcap/benign/audio/audio.pcap",
+          "bytes": 112545146,
+          "sha256": "eef76f9fc03626c159222d1476597bd47fb22f3b96008d4d5539ea28228d5f7a"
+        },
+        {
+          "path": "pcap/benign/background/background.pcap",
+          "bytes": 17513,
+          "sha256": "600d1feb2326317e4ad20ae04809ccc5ab0a2fafbaaec09e54366c93d7aaa391"
+        },
+        {
+          "path": "pcap/benign/text/text.pcap",
+          "bytes": 2369929,
+          "sha256": "d34d14136e8b5f90fbb12af5eb7c51f79a2b9eb49b7f539004a530c6e6282b0c"
+        },
+        {
+          "path": "pcap/malicious/bruteforce/bruteforce_dns.pcap",
+          "bytes": 5624357,
+          "sha256": "7c2610a003d1fb10a3e385e667b31c6dad5994951fa7bd6390eacf49307cf614"
+        },
+        {
+          "path": "pcap/malicious/bruteforce/bruteforce_ftp.pcap",
+          "bytes": 4639681,
+          "sha256": "22e2a2d09c8a6e01f77add589ae4882b6905e5787df35ede5f50098057571fed"
+        },
+        {
+          "path": "pcap/malicious/bruteforce/bruteforce_ssh.pcap",
+          "bytes": 17373396,
+          "sha256": "f257f87e19f569c6a90616555ca416bbb68eefb7f56e478f1af4b57a709b7d10"
+        },
+        {
+          "path": "pcap/malicious/bruteforce/bruteforce_telnet.pcap",
+          "bytes": 17342605,
+          "sha256": "a0fe9307ef7f812836972a8bbb7efb549bbfc342cc837553652a969b38b0e344"
+        },
+        {
+          "path": "pcap/malicious/dos/http_dos.pcap",
+          "bytes": 92414305,
+          "sha256": "0fb969407aaa9e1f2c2fdd62dc42eb8b5a3c452f38dcdfd96e80e6c7839c7577"
+        },
+        {
+          "path": "pcap/malicious/dos/mac_dos.pcap",
+          "bytes": 145868,
+          "sha256": "760db1824a4266465d3e96f5348707175cfb44422b21799fc316437e4e4dde26"
+        },
+        {
+          "path": "pcap/malicious/information-gathering/information_gathering.pcap",
+          "bytes": 302257631,
+          "sha256": "437ab1dc709c4f0ea0a4eaa0b0797e74ed58b0f4e5845694b57f24e3670cc13a"
+        },
+        {
+          "path": "pcap/malicious/mirai-botnet/mirai_ddos_ack.pcap",
+          "bytes": 2281169,
+          "sha256": "48a55c5f282f426e30c9b7203ed340f4d266736d9bb802fbe140765ceff9825b"
+        },
+        {
+          "path": "pcap/malicious/mirai-botnet/mirai_ddos_syn.pcap",
+          "bytes": 4391767,
+          "sha256": "caede297dd48915e70ca06646626245023eceae2beb1354477ba87111039e859"
+        }
+      ],
+      "input_checks_passed": false,
+      "issues": [
+        "ground-truth manifest needs at least one capture entry",
+        "12 capture(s) lack manifest entries"
+      ]
+    },
+    "UWF-ZeekData24": {
+      "role": "training",
+      "capture_count": 0,
+      "captures": [],
+      "input_checks_passed": false,
+      "issues": [
+        "no uncompressed PCAP/PCAPNG/CAP files found",
+        "ground-truth manifest needs at least one capture entry"
+      ]
+    },
+    "TON_IoT": {
+      "role": "training",
+      "capture_count": 0,
+      "captures": [],
+      "input_checks_passed": false,
+      "issues": [
+        "no uncompressed PCAP/PCAPNG/CAP files found",
+        "ground-truth manifest needs at least one capture entry"
+      ]
+    },
+    "NetsLab-5GORAN-IDD-v2": {
+      "role": "training",
+      "capture_count": 1,
+      "captures": [
+        {
+          "path": "raw/web_xss.pcap",
+          "bytes": 140522152,
+          "sha256": "1ab7562e44fd72c80a8850ae9e57512d95b9300f34d474b1a64fe1434ff0ddd5"
+        }
+      ],
+      "input_checks_passed": false,
+      "issues": [
+        "ground-truth manifest needs at least one capture entry",
+        "1 capture(s) lack manifest entries"
+      ]
+    },
+    "Unraveled": {
+      "role": "external testing",
+      "capture_count": 0,
+      "captures": [],
+      "input_checks_passed": false,
+      "issues": [
+        "no uncompressed PCAP/PCAPNG/CAP files found",
+        "ground-truth manifest needs at least one capture entry"
+      ]
+    },
+    "HIKARI-2021": {
+      "role": "external testing",
+      "capture_count": 1,
+      "captures": [
+        {
+          "path": "raw/zenodo-5111946/Monday_2021-04-12_0611.pcap",
+          "bytes": 271079071,
+          "sha256": "c2d16c3a3b17f4e2f6ce82c6dbc952af9f67ac1e864e12a02e8731a274fc7ab1"
+        }
+      ],
+      "input_checks_passed": false,
+      "issues": [
+        "ground-truth manifest needs at least one capture entry",
+        "1 capture(s) lack manifest entries"
+      ]
+    }
+  },
+  "inputs_ready_for_manual_review": false,
+  "warning": "File presence and hashes do not verify packet decoding, labels, capture independence, mapping correctness, feature parity, or suitability for evaluation. Manual validation remains required."
+}

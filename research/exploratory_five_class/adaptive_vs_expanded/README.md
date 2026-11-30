@@ -1,0 +1,5 @@
+# Adaptive versus expanded XGBoost: exploratory comparison
+
+The adaptive candidate was selected by validation accuracy and macro-F1 improvement subject to no increase in benign false positives and no increase in attacks predicted benign. Six candidate settings were tried using the existing expanded model training rows and frozen preprocessing, 160 rounds, depth 5 and learning rate 0.06. The test had been inspected in earlier experiments and is a diagnostic, not an independent test. All test rows share a capture with training; candidate labels and extraction are unverified. Differences in FPR represent one flow out of 68 benign rows in each split. These results do not establish superiority or generalization.
+
+See selection_before_test.json for all candidates and frozen choice, test_diagnostic.json for both confusion matrices and per-class metrics, and comparison.png or comparison.svg for the figure. This research model is integrated in the desktop application and remains experimental and unvalidated.

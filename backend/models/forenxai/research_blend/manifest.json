@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "description": "Experimental binary anomaly-informed blend; not an established attack probability or forensic finding.",
+  "features": [
+    "Flow Duration",
+    "Tot Fwd Pkts",
+    "Tot Bwd Pkts",
+    "TotLen Fwd Pkts",
+    "TotLen Bwd Pkts",
+    "Fwd Pkt Len Max",
+    "Fwd Pkt Len Mean",
+    "Bwd Pkt Len Max",
+    "Bwd Pkt Len Mean",
+    "Flow Byts/s",
+    "Flow Pkts/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Fwd IAT Mean",
+    "Bwd IAT Mean",
+    "Fwd Header Len",
+    "Bwd Header Len",
+    "Pkt Len Mean",
+    "Pkt Len Std",
+    "SYN Flag Cnt",
+    "ACK Flag Cnt",
+    "RST Flag Cnt",
+    "Down/Up Ratio"
+  ],
+  "weight": 0.075,
+  "threshold": 0.07,
+  "source_artifact_sha256": "0d8d901d7ba9fec925e6f46fe8e5e5bcd8a9fd1f99d38ac1b773ba1e7f111f00",
+  "source_manifest_sha256": "ecd1afafcd34f4755c4cd54dfcbb496ef175f883bc7e987b29fc1378cdb46f34",
+  "files": {
+    "isolation.npz": "f743497ce87b8fcca440cbb1d79fce1511f6cb74f46dca53bc4e400c9a6bed8c",
+    "ordinary.ubj": "a8910fa882efbded510df93f618d7796253b9e4b7cf55d83cb6f6fece0ae2438",
+    "augmented.ubj": "20ab3a4bb454f6191c17ecd3b23503df949799f89c4f8d1b17bd4930e70f975a"
+  },
+  "extractor_compatibility": "CSE-trained model; desktop CICFlowMeter header aliases are tentative and units/direction semantics remain unverified."
+}

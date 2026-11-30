@@ -1,0 +1,40 @@
+--- a/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java
++++ b/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java
+@@ -132,7 +132,7 @@
+     		    		// 1.- we add the packet-in-process to the flow (it is the last packet)
+     		        	// 2.- we move the flow to finished flow list
+     		        	// 3.- we eliminate the flow from the current flow list       					
+-    					if ((flow.getBwdFINFlags() + flow.getBwdFINFlags()) == 2) {
++    					if (flow.getFwdFINFlags() >= 1 && flow.getBwdFINFlags() >= 1) {
+     		    	    	logger.debug("FlagFIN current has {} flow",currentFlows.size());
+     		    	    	flow.addPacket(packet);
+     		                if (mListener != null) {
+@@ -152,6 +152,8 @@
+     					// some error
+     					// TODO: review what to do with the packet
+     					logger.warn("Forward flow received {} FIN packets", flow.getFwdFINFlags());
++                        flow.updateActiveIdleTime(currentTimestamp,this.flowActivityTimeOut);
++                        flow.addPacket(packet);
+     				}
+     		    //
+     			// Backward Flow
+@@ -163,7 +165,7 @@
+     		    		// 1.- we add the packet-in-process to the flow (it is the last packet)
+     		        	// 2.- we move the flow to finished flow list
+     		        	// 3.- we eliminate the flow from the current flow list       					
+-    					if ((flow.getBwdFINFlags() + flow.getBwdFINFlags()) == 2) {
++    					if (flow.getFwdFINFlags() >= 1 && flow.getBwdFINFlags() >= 1) {
+     		    	    	logger.debug("FlagFIN current has {} flow",currentFlows.size());
+     		    	    	flow.addPacket(packet);
+     		                if (mListener != null) {
+@@ -182,7 +184,9 @@
+     				}else{
+     					// some error
+     					// TODO: review what to do with the packet
+-    					logger.warn("Backward flow received {} FIN packets", flow.getBwdFINFlags());    					
++    					logger.warn("Backward flow received {} FIN packets", flow.getBwdFINFlags());
++                        flow.updateActiveIdleTime(currentTimestamp,this.flowActivityTimeOut);
++                        flow.addPacket(packet);    					
+     				}    				
+     			}
+         	// Flow finished due RST flag (tcp only):

@@ -1,0 +1,15 @@
+{
+  "pcap_sha256": "1ab7562e44fd72c80a8850ae9e57512d95b9300f34d474b1a64fe1434ff0ddd5",
+  "radio_sha256": "4fd75a147dc0e9eb2ea8b5f1a5b1ba652231a41eb6ac357c8130fb729a2343e4",
+  "radio_member": "Web/Lower_Layer/web_xss.txt",
+  "radio_member_crc32_publisher_archive_index": "e27d68e4",
+  "pcap_records": 440052,
+  "radio_records": 245,
+  "pcap_start_utc": "2025-06-30T11:16:37.477566+00:00",
+  "pcap_end_utc": "2025-06-30T11:20:41.317580+00:00",
+  "radio_start_utc": "2025-06-30T11:16:33.281000+00:00",
+  "radio_end_utc": "2025-06-30T11:20:37.281000+00:00",
+  "pcap_start_minus_radio_start_seconds": 4.196566,
+  "pcap_end_minus_radio_end_seconds": 4.03658,
+  "caveat": "Matching scenario timing is provenance evidence only, not per-flow labels, attack windows, independent ground truth, or extractor validation. ZIP-member CRC is not a publisher cryptographic checksum; complete archive MD5 was not checked."
+}

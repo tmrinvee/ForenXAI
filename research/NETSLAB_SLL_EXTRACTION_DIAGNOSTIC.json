@@ -1,0 +1,51 @@
+{
+  "purpose": "diagnostic only; synthetic Ethernet addresses, not evidence or validated features",
+  "source": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/NetsLab-5GORAN-IDD-v2/raw/web_xss.pcap",
+  "source_sha256_before_and_after": "1ab7562e44fd72c80a8850ae9e57512d95b9300f34d474b1a64fe1434ff0ddd5",
+  "derived": "/private/tmp/forenxai-netslab-sll-final.pcap",
+  "derived_sha256": "77aba557f826d6f1e3d127dbed02377eadc581b58c296e1345623a3cc2d5f595",
+  "source_linktype": 113,
+  "derived_linktype": 1,
+  "timestamp_precision": "microsecond",
+  "records": 440052,
+  "snaplen": 262144,
+  "source_truncated_records": 0,
+  "protocols": {
+    "0x0800": 438876,
+    "0x0806": 1162,
+    "0x86dd": 6,
+    "0x88cc": 8
+  },
+  "payload_and_timestamp_digest_sha256": "8e60a46c4fc13dc5c0d1e823b3e9061d3ff85f7bcc2ce34eb1410489b20f456d",
+  "validation": "Byte equality across source and derived network-layer payloads and timestamps; not ground truth or extractor parity.",
+  "conversion_script_sha256": "a2e6c0dd3235cac4be4044b0d4dda5fcb13e7dae8993c7fec2c4de3830bdef6c",
+  "prototype": {
+    "source_commit": "98a5ebad0df579cc8b43eedd3421b3ae87699901",
+    "runtime": "Zulu OpenJDK 8u514 macOS ARM64",
+    "java_executable_sha256": "9f1789aa710237fcbcbac9ec01f019ba549b56ac0cc94f7520e218a558b13493",
+    "cicflowmeter_jar_sha256": "a526321eeeadd8e2244a09dc54457b0b314c67dac806e696b8a1e015eecc3c3e",
+    "native_library_sha256": "e104690d259062ac79807a87c325686b7e2d9cebeb3c4e3e4d2ff9e27d67c794",
+    "note": "Temporary prototype; modified native source and dynamic symbols; not frozen or validated."
+  },
+  "comparison": {
+    "source_capture_direct": {
+      "extractor_total_packets": 440052,
+      "extractor_valid": 10674,
+      "extractor_discarded": 429378,
+      "output_flow_rows": 87,
+      "csv_sha256": "3848c86633310887d009a735e8a17d3044895543230b31b40ff28a5e98cf83b7"
+    },
+    "diagnostic_framing": {
+      "extractor_total_packets": 440052,
+      "extractor_valid": 438876,
+      "extractor_discarded": 1176,
+      "output_flow_rows": 1071,
+      "output_flow_protocols": {
+        "6": 733,
+        "17": 320,
+        "0": 18
+      },
+      "csv_sha256": "b69d8874adebc156e5dd0d96d18e804ffa2c6ddefeac5d974fe5aebef5fe3b8c"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "captures": [
+    {
+      "path": "datasets/NetsLab-5GORAN-IDD-v2/raw/probe_portscan_tcp2.pcap",
+      "sha256": "3225f638d2b46c3345a7ceaa8c78747552ed3e1a71ee82770b36140a439a0a0c",
+      "linktype": 113,
+      "packet_counts": {
+        "ethertype_0x0806": 465,
+        "ethertype_0x86dd": 2,
+        "ethertype_0x88cc": 5,
+        "ipv4": 940340,
+        "ipv4_protocol_1": 123,
+        "ipv4_protocol_132": 158585,
+        "ipv4_protocol_17": 383654,
+        "ipv4_protocol_6": 397978,
+        "total": 940812
+      },
+      "earliest_utc": "2025-06-25T14:33:31.795186+00:00",
+      "latest_utc": "2025-06-25T14:35:43.658802+00:00"
+    },
+    {
+      "path": "datasets/NetsLab-5GORAN-IDD-v2/raw/probe_portscan_tcp3.pcap",
+      "sha256": "61074816642a02946061ab158106dd62bbf15c1473afb0bfd977aaeb8288fd8e",
+      "linktype": 113,
+      "packet_counts": {
+        "ethertype_0x0806": 227,
+        "ethertype_0x86dd": 131,
+        "ethertype_0x88cc": 2,
+        "ipv4": 95887,
+        "ipv4_protocol_1": 15,
+        "ipv4_protocol_132": 67324,
+        "ipv4_protocol_17": 11154,
+        "ipv4_protocol_6": 17394,
+        "total": 96247
+      },
+      "earliest_utc": "2025-06-25T14:54:20.915041+00:00",
+      "latest_utc": "2025-06-25T14:55:16.776041+00:00"
+    },
+    {
+      "path": "datasets/NetsLab-5GORAN-IDD-v2/raw/dos_tcp.pcap",
+      "sha256": "d5a62a0c58c02aa7dae1b8b725561ebac46a0486039273ae4052cbfb92ecec2d",
+      "linktype": 113,
+      "packet_counts": {
+        "ethertype_0x0806": 2115,
+        "ethertype_0x86dd": 10,
+        "ethertype_0x88cc": 18,
+        "ipv4": 500719,
+        "ipv4_protocol_1": 2870,
+        "ipv4_protocol_132": 318016,
+        "ipv4_protocol_17": 55253,
+        "ipv4_protocol_6": 124580,
+        "malformed_ipv4": 2,
+        "total": 502864
+      },
+      "earliest_utc": "2025-06-17T12:59:10.575835+00:00",
+      "latest_utc": "2025-06-17T13:07:57.396688+00:00"
+    }
+  ],
+  "warning": "Outer Linux SLL and IPv4 only; no tunnel decoding, feature extraction, labels, or session independence verified."
+}

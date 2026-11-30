@@ -1,0 +1,33 @@
+{
+  "inputs": [
+    {
+      "path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/bruteforce/bruteforce_dns.pcap",
+      "sha256": "7c2610a003d1fb10a3e385e667b31c6dad5994951fa7bd6390eacf49307cf614"
+    },
+    {
+      "path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/research/extractor_validation/dns_prototype_original.csv",
+      "sha256": "8b168737dbf123cb9cac6802efd54f067c26a9e2d4e448e406368e201304e33a"
+    },
+    {
+      "path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/research/extractor_validation/dns_prototype_singleton_patch.csv",
+      "sha256": "ee07f82c943fb61b1d1a6e51e24ca9c6eba821867e677420503e15c0aa1d9382"
+    }
+  ],
+  "input_packet_audit": {
+    "packets": 53996,
+    "truncated_packets": 0,
+    "ipv4_tcp_udp": 53996,
+    "ipv4_fragment": 0,
+    "ipv4_other": 0,
+    "non_ipv4": 0,
+    "malformed": 0
+  },
+  "original_flow_rows": 22179,
+  "candidate_flow_rows": 22182,
+  "original_flow_packet_count": 53993,
+  "candidate_flow_packet_count": 53996,
+  "added_rows": 3,
+  "removed_rows": 0,
+  "added_single_packet_rows": 3,
+  "limitations": "Counts and row equality do not prove packet-to-flow membership, feature correctness, labels, or general validation."
+}

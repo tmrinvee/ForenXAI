@@ -1,0 +1,7 @@
+# Research-only dependencies. Install from the project root with:
+# backend/.venv/bin/python -m pip install -r backend/research/requirements-multiclass.txt
+-r ../requirements.txt
+torch==2.8.0
+matplotlib>=3.9,<4
+notebook>=7,<8
+ipykernel>=6,<8

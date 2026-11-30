@@ -1,0 +1,25 @@
+{
+  "scope": "Unique candidate linkage only; does not prove labels, flow segmentation for reused tuples, other features, or train readiness.",
+  "pcap_sha256": "7c2610a003d1fb10a3e385e667b31c6dad5994951fa7bd6390eacf49307cf614",
+  "flow_csv_sha256": "c34364d1f579be7f336115d9b109592bcda191dc23ef17f83336ffa7afbd76ab",
+  "ledger_sha256": "e688bf4483176a57d3ae9a5423d6557fbfe4a5d7f1094f551c6bffe8cfdab978",
+  "timestamp_utc_offset_minutes_assumed": 360,
+  "counts": {
+    "packet_records": 53996,
+    "parsed_udp_packets": 53996,
+    "output_tuple_reused_rows": 9221,
+    "candidate_rows_checked": 12958,
+    "packet_fields_agree": 12958
+  },
+  "field_mismatches": {},
+  "publisher_source_labels_for_agreeing_rows": [
+    {
+      "label": "Malicious",
+      "type": "Bruteforce",
+      "subtype": "Bruteforce DNS",
+      "rows": 12958
+    }
+  ],
+  "first_mismatch_examples": [],
+  "matching_rows_sha256": "3a65a4c02aac5a4796b9fca8cde3dee43906c2164b0b0fba9aded04683c7666a"
+}

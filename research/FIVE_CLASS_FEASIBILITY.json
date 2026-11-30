@@ -1,0 +1,80 @@
+{
+  "status": "UNVERIFIED inventory only; no labels, splits or model are certified",
+  "scope": "TII ten-capture audit plus separately sampled information-gathering capture",
+  "input_sha256": {
+    "candidate_groups": "491fee128c5b247d73f9bb55490e687867e0af0613e0470f5ccac4b776c8c9ac",
+    "sample_pairs": "1076695a818ef5943e6de01009c08228b1a455e9aca7f575e64fb46236b5f0e8",
+    "sample_summary": "27401b85ab457e6f3d7b0ef609adb78b7df4437c1e9eb4806611ddb4525a410e",
+    "extraction_manifest": "df6abb74b889349e2bc1ea5192690a5f86482cfc7005c57af4a9002b28115af8"
+  },
+  "class_support": {
+    "Benign": {
+      "unverified_candidate_flows": 241,
+      "captures_upper_bound": 2,
+      "capture_ids": [
+        "background",
+        "text"
+      ],
+      "candidates_excluding_known_unsupported_capture": 241,
+      "captures_excluding_known_unsupported_upper_bound": 2
+    },
+    "DoS": {
+      "unverified_candidate_flows": 82288,
+      "captures_upper_bound": 2,
+      "capture_ids": [
+        "http_dos",
+        "mac_dos"
+      ],
+      "candidates_excluding_known_unsupported_capture": 82258,
+      "captures_excluding_known_unsupported_upper_bound": 1
+    },
+    "DDoS": {
+      "unverified_candidate_flows": 17989,
+      "captures_upper_bound": 2,
+      "capture_ids": [
+        "mirai_ddos_ack",
+        "mirai_ddos_syn"
+      ],
+      "candidates_excluding_known_unsupported_capture": 17989,
+      "captures_excluding_known_unsupported_upper_bound": 2
+    },
+    "Brute Force": {
+      "unverified_candidate_flows": 34544,
+      "captures_upper_bound": 4,
+      "capture_ids": [
+        "bruteforce_dns",
+        "bruteforce_ftp",
+        "bruteforce_ssh",
+        "bruteforce_telnet"
+      ],
+      "candidates_excluding_known_unsupported_capture": 34544,
+      "captures_excluding_known_unsupported_upper_bound": 4
+    },
+    "Reconnaissance": {
+      "unverified_candidate_flows": 10384,
+      "captures_upper_bound": 1,
+      "capture_ids": [
+        "information_gathering"
+      ],
+      "candidates_excluding_known_unsupported_capture": 10384,
+      "captures_excluding_known_unsupported_upper_bound": 1
+    }
+  },
+  "reconnaissance_sample": {
+    "sampling": "Every 100th prototype row from first, systematic; not necessarily representative",
+    "sample_candidate_flows": 10384,
+    "prototype_flow_rows": 1038393,
+    "unsampled_rows_with_unknown_association": 1028009,
+    "capture_sha256_as_recorded": "437ab1dc709c4f0ea0a4eaa0b0797e74ed58b0f4e5845694b57f24e3670cc13a",
+    "prototype_flow_csv_sha256_as_recorded": "8b5e3d15411859c182bcf85e72ca375d26cabcc4e7a31a9228c08989721ce41b",
+    "sample_csv_sha256_as_recorded": "22fcbc654a3babe263d7204ef5099ec2c2cb45d7238e7059c58f857a02b28854",
+    "published_zip_sha256_as_recorded": "0b8469e52cd2b0e4a34be93d6d991ccd7bd4cba745d0eae1e709c29173d47103"
+  },
+  "limitations": [
+    "Candidate matches omit timestamp and need independent ground-truth review.",
+    "Capture counts are upper bounds and do not prove independent sessions.",
+    "Only a systematic sample of information-gathering flows was matched; remaining rows have unknown associations.",
+    "The known unsupported mac_dos capture is excluded from eligibility counts; this does not certify the rest.",
+    "The common extractor has not been fully validated; no training performance or best class count is established."
+  ]
+}

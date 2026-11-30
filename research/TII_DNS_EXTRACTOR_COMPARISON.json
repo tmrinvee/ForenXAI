@@ -1,0 +1,30 @@
+{
+  "left_sha256": "c34364d1f579be7f336115d9b109592bcda191dc23ef17f83336ffa7afbd76ab",
+  "right_sha256": "fdf5447bc3ce40c236d842ddcb1b342a73545ae8e27900740c5ec95e5fc0c932",
+  "left_shape": [
+    22179,
+    84
+  ],
+  "right_shape": [
+    22179,
+    84
+  ],
+  "same_ordered_headers": true,
+  "comparison_complete": true,
+  "comparison": "row-order exact equality after pandas parsing",
+  "compared_columns": 82,
+  "compared_cells": 1818678,
+  "differing_cells_by_column": {},
+  "label_values_left": {
+    "NeedManualLabel": 22179
+  },
+  "label_values_right": {
+    "NeedManualLabel": 22179
+  },
+  "timestamp_difference_seconds_reference_minus_local": {
+    "unparsed_rows": 0,
+    "counts": {
+      "5400.0": 22179
+    }
+  }
+}

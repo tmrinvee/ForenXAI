@@ -1,0 +1,172 @@
+{
+  "warning": "EXPLORATORY ONLY: unverified candidate labels and extractor; every test row shares a capture with training; split previously inspected and class distribution sampled. Not independent performance.",
+  "selected": {
+    "model": "adaptive",
+    "tau": 3.0,
+    "benign_prior": 1.0,
+    "adaptive_fraction": 0.05
+  },
+  "baseline_test": {
+    "rows": 3268,
+    "accuracy": 0.9975520195838433,
+    "macro_precision": 0.9980111654718506,
+    "macro_recall": 0.9818529411764706,
+    "macro_f1": 0.9895218763163852,
+    "benign_false_positives": 6,
+    "benign_support": 68,
+    "benign_fpr": 0.08823529411764706,
+    "attacks_predicted_benign": 0,
+    "attack_support": 3200,
+    "confusion_matrix": [
+      [
+        62,
+        4,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        800,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        800,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        798,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        800
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 1.0,
+        "recall": 0.9117647058823529,
+        "f1": 0.9538461538461539,
+        "support": 68
+      },
+      "DoS": {
+        "precision": 0.9925558312655087,
+        "recall": 1.0,
+        "f1": 0.9962640099626401,
+        "support": 800
+      },
+      "DDoS": {
+        "precision": 0.9987515605493134,
+        "recall": 1.0,
+        "f1": 0.9993753903810119,
+        "support": 800
+      },
+      "Brute Force": {
+        "precision": 0.9987484355444305,
+        "recall": 0.9975,
+        "f1": 0.99812382739212,
+        "support": 800
+      },
+      "Reconnaissance": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 800
+      }
+    }
+  },
+  "selected_test": {
+    "rows": 3268,
+    "accuracy": 0.9978580171358629,
+    "macro_precision": 0.9982614783629644,
+    "macro_recall": 0.9847941176470588,
+    "macro_f1": 0.991243979391357,
+    "benign_false_positives": 5,
+    "benign_support": 68,
+    "benign_fpr": 0.07352941176470588,
+    "attacks_predicted_benign": 0,
+    "attack_support": 3200,
+    "confusion_matrix": [
+      [
+        63,
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        800,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        800,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        798,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        800
+      ]
+    ],
+    "per_class": {
+      "Benign": {
+        "precision": 1.0,
+        "recall": 0.9264705882352942,
+        "f1": 0.9618320610687023,
+        "support": 68
+      },
+      "DoS": {
+        "precision": 0.9925558312655087,
+        "recall": 1.0,
+        "f1": 0.9962640099626401,
+        "support": 800
+      },
+      "DDoS": {
+        "precision": 0.9987515605493134,
+        "recall": 1.0,
+        "f1": 0.9993753903810119,
+        "support": 800
+      },
+      "Brute Force": {
+        "precision": 1.0,
+        "recall": 0.9975,
+        "f1": 0.9987484355444305,
+        "support": 800
+      },
+      "Reconnaissance": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 800
+      }
+    }
+  },
+  "selection_sha256": "de6f8caccac2679d2c00188057d83b34d34e390be03b597d240edbf01de9701f"
+}

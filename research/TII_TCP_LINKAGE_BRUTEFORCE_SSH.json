@@ -1,0 +1,26 @@
+{
+  "scope": "TCP packet-field linkage only; attack labels, reused tuples, other features and independent sessions remain unverified.",
+  "capture_id": "bruteforce_ssh",
+  "pcap_sha256": "f257f87e19f569c6a90616555ca416bbb68eefb7f56e478f1af4b57a709b7d10",
+  "flow_csv_sha256": "0fd510f0cdea8d5e4dd626937e0bfe8a860ca0d96c2be7b632b907801398d75e",
+  "ledger_sha256": "e688bf4483176a57d3ae9a5423d6557fbfe4a5d7f1094f551c6bffe8cfdab978",
+  "timestamp_utc_offset_minutes_assumed": 360,
+  "counts": {
+    "packet_records": 112188,
+    "parsed_tcp_packets": 112188,
+    "output_tuple_reused_rows": 3952,
+    "candidate_rows_checked": 15,
+    "packet_fields_agree": 15
+  },
+  "field_mismatches": {},
+  "publisher_source_labels_for_agreeing_rows": [
+    {
+      "label": "Malicious",
+      "type": "Bruteforce",
+      "subtype": "Bruteforce SSH",
+      "rows": 15
+    }
+  ],
+  "first_mismatch_examples": [],
+  "matching_rows_sha256": "35fc7076be7b9f13a4f0f15e1b1f64ffa70efbaffdba92f2e4492201656b9ba2"
+}

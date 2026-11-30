@@ -1,0 +1,26 @@
+{
+  "scope": "TCP packet-field linkage only; attack labels, reused tuples, other features and independent sessions remain unverified.",
+  "capture_id": "bruteforce_telnet",
+  "pcap_sha256": "a0fe9307ef7f812836972a8bbb7efb549bbfc342cc837553652a969b38b0e344",
+  "flow_csv_sha256": "d91329b00a60e89943c204d8e69cb62e16b92efada74d1d51a1f27ef29ba06a2",
+  "ledger_sha256": "e688bf4483176a57d3ae9a5423d6557fbfe4a5d7f1094f551c6bffe8cfdab978",
+  "timestamp_utc_offset_minutes_assumed": 360,
+  "counts": {
+    "packet_records": 197977,
+    "parsed_tcp_packets": 197977,
+    "output_tuple_reused_rows": 4898,
+    "candidate_rows_checked": 19,
+    "packet_fields_agree": 19
+  },
+  "field_mismatches": {},
+  "publisher_source_labels_for_agreeing_rows": [
+    {
+      "label": "Malicious",
+      "type": "Bruteforce",
+      "subtype": "Bruteforce Telnet",
+      "rows": 19
+    }
+  ],
+  "first_mismatch_examples": [],
+  "matching_rows_sha256": "24d01bd70568e7129163e5206b5958cc5d58d986287988b06c97d2e11b8a3979"
+}

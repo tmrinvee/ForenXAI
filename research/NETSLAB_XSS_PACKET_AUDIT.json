@@ -1,0 +1,18 @@
+{
+  "capture": "datasets/NetsLab-5GORAN-IDD-v2/raw/web_xss.pcap",
+  "sha256": "1ab7562e44fd72c80a8850ae9e57512d95b9300f34d474b1a64fe1434ff0ddd5",
+  "format": "classic pcap 2.4, Linux cooked v1",
+  "snaplen": 262144,
+  "packet_records": 440052,
+  "structural_counts": {
+    "ipv4_protocol_1": 34,
+    "ipv4_protocol_132": 292607,
+    "ipv4_protocol_17": 60349,
+    "ipv4_protocol_6": 85886,
+    "other_ethertype_0x0806": 1162,
+    "other_ethertype_0x86dd": 6,
+    "other_ethertype_0x88cc": 8
+  },
+  "ipv4_fragmented_records": 80,
+  "limitations": "Structural protocol counts only; no label correctness, flow identity, inner tunnel decoding, or extractor coverage validated."
+}

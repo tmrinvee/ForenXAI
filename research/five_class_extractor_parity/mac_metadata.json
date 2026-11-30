@@ -1,0 +1,15 @@
+{
+  "engine": "pycicflowmeter 0.1.0 (FORENXAI patched)",
+  "source_revision": "4432a32e05491c110f78fe80a59ab733b145d2cb",
+  "feature_semantics_verified": false,
+  "notice": "Experimental macOS extractor: feature calculations have not been validated against the models' training extractor. Predictions and SHAP explanations are research outputs, not verified forensic findings.",
+  "model_variant": "exploratory-five",
+  "scope": "TCP/UDP only; fragmented and other packets are skipped.",
+  "counts": {
+    "total_packets": 8,
+    "processed_packets": 8,
+    "skipped_non_tcp_udp": 0,
+    "skipped_fragments": 0
+  },
+  "extracted_flows": 2
+}

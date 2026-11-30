@@ -1,0 +1,614 @@
+{
+  "format": 1,
+  "source_commit_claimed": "98a5ebad0df579cc8b43eedd3421b3ae87699901",
+  "source_note": "Source commit is a reported provenance assertion, not verified from binary.",
+  "build_notes": "Research-only Java ARM64 prototype with singleton and FIN retransmission diagnostic patches; native build modified and unvalidated",
+  "host": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "27.2.0",
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:46:57 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8103"
+  },
+  "jre_dir": "/private/tmp/forenxai-zulu8-arm64/zulu8.98.0.201-ca-jdk8.0.514-macosx_aarch64/Contents/Home/jre",
+  "jre_files": {
+    "ASSEMBLY_EXCEPTION": {
+      "sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb",
+      "size": 1522
+    },
+    "LICENSE": {
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+      "size": 19274
+    },
+    "THIRD_PARTY_README": {
+      "sha256": "a2a83c0373a8512c7b17ad1fff9e13b85221e9658995c732e8096593737ac89b",
+      "size": 194077
+    },
+    "bin/java": {
+      "sha256": "03e9711c3c208a1fc1061f2e79c0da63bf075de1987cd7e1825271ab708f2bb4",
+      "size": 166208
+    },
+    "bin/jfr": {
+      "sha256": "55a5395789435691ea81b028c7fb87057d7d5e8fa58bd0331d19451300635fca",
+      "size": 166224
+    },
+    "bin/jjs": {
+      "sha256": "7272ec08980ee4fbf2c722dfaa3c869b2ee164b7c2aa7f41b05af4726f6e6820",
+      "size": 166224
+    },
+    "bin/keytool": {
+      "sha256": "a68e24848313d1dd623689412cb272070b7544fbe9c38d73e27a81eab0b263b5",
+      "size": 166240
+    },
+    "bin/orbd": {
+      "sha256": "2daed2cc98e77b36a0411a97a926017596f2bfadf06befe678b73fff5016d5ca",
+      "size": 166224
+    },
+    "bin/pack200": {
+      "sha256": "d319300e56f3b7d32000a7fe20641f685e5b4393d989e22e33e69ff09e7e6c62",
+      "size": 166240
+    },
+    "bin/policytool": {
+      "sha256": "217a0072d728fb0159ffee3e40082c5d5402e7e26231f61b1069717a871303ea",
+      "size": 166256
+    },
+    "bin/rmid": {
+      "sha256": "12cbfd6c268d1bf1f1c6f3ab8204f7e3eaa19eb3091c211521ec2bfeedc4f56a",
+      "size": 166224
+    },
+    "bin/rmiregistry": {
+      "sha256": "8b301feb63b1a49e5293558d1d6a78300852a6ab28a82b2efbe555e655f75363",
+      "size": 166256
+    },
+    "bin/servertool": {
+      "sha256": "35798e0d4b02d5b49be9101d7cc8b46c79974c543199c990b409814b39f59c71",
+      "size": 166256
+    },
+    "bin/tnameserv": {
+      "sha256": "cb5ad86b8e6d88fb0e4cc3227c0861ec5cf969aeb4170f75d1fd7a5d281007c8",
+      "size": 166256
+    },
+    "bin/unpack200": {
+      "sha256": "7760dd6596c8a6e5033f663f485c5202e5902e0589c76100881ebe176ec16afa",
+      "size": 168880
+    },
+    "lib/JavaNativeFoundation.framework/JavaNativeFoundation": {
+      "sha256": "14cf20598b42ad68648f9dd350e16977b2ef8abb4b6789cbd58e6d718edc037d",
+      "size": 160160
+    },
+    "lib/JavaNativeFoundation.framework/Resources/Info.plist": {
+      "sha256": "3c5afec95e52421001c41d7430eac2f3e5401eaec568a3bc0c551d472fd4d340",
+      "size": 871
+    },
+    "lib/JavaNativeFoundation.framework/_CodeSignature/CodeResources": {
+      "sha256": "833d94652feae8a3b9f0ee142344115ef5b2451661e07e2993e9161ed7f001a1",
+      "size": 2442
+    },
+    "lib/calendars.properties": {
+      "sha256": "9b72cfad9723c8b33eed3e18bda69be3f50740f8c11456487d3098e288359bfa",
+      "size": 2479
+    },
+    "lib/charsets.jar": {
+      "sha256": "b76d0405467b8805d07523f9f80d379140a41ec2e4acce836a9664320999dbac",
+      "size": 3138910
+    },
+    "lib/classlist": {
+      "sha256": "66c4282e339a86e722025db067011acb42a9560a51c61ea0a3fe571f51e467c3",
+      "size": 72450
+    },
+    "lib/cmm/CIEXYZ.pf": {
+      "sha256": "98cf012f6122c833b1ff4fbbe37f43a808d769d9b10ba43f3411728e7bb58bea",
+      "size": 784
+    },
+    "lib/cmm/GRAY.pf": {
+      "sha256": "d3fd8cb41b7ef8c5ea53bfecb1ad6d4762197c8eab04444545e083dff6f86fa9",
+      "size": 556
+    },
+    "lib/cmm/LINEAR_RGB.pf": {
+      "sha256": "790da58ccc79d03658283652716ec9896ed31e0392d818e60f6832815ee79f4c",
+      "size": 488
+    },
+    "lib/cmm/PYCC.pf": {
+      "sha256": "0031aa2b8b4d490369a2a601ae0d95505df0cb86c0504f080c02ed87e84b3ddc",
+      "size": 234080
+    },
+    "lib/cmm/sRGB.pf": {
+      "sha256": "87e382b9336e6a0417a4d860173109ab319a029cf2972e19833a3327c65bd7e4",
+      "size": 6876
+    },
+    "lib/content-types.properties": {
+      "sha256": "ec5a1eb433f210b651c07989aba5ade1b0bf1153d223ebd60626b404645ff892",
+      "size": 5916
+    },
+    "lib/currency.data": {
+      "sha256": "a840a4b4ef284287697cb2496a208c4d95e0c59cb4759e3ba49bf443a1012e38",
+      "size": 4289
+    },
+    "lib/ext/cldrdata.jar": {
+      "sha256": "3086e8b5496addbe301f55ca4db1dd22be734b27eab731c9c2da07ed236e2c8b",
+      "size": 3861193
+    },
+    "lib/ext/dnsns.jar": {
+      "sha256": "92e5b99f5cbd8d17622a6a75f47640748c510316b7169f997f0b28483202da8f",
+      "size": 8354
+    },
+    "lib/ext/jaccess.jar": {
+      "sha256": "658e6571d1f6654a02853c1855b3f74621b31a8a236d2f251dd5e9d736ff14c2",
+      "size": 44518
+    },
+    "lib/ext/localedata.jar": {
+      "sha256": "c4836a86fc3fd231c98aaa5327d095b2fc254053e96008e72b51fe2860b10e6c",
+      "size": 1183432
+    },
+    "lib/ext/meta-index": {
+      "sha256": "5acc164629cb90b956b872da6c9108f0d822ecc4d3bc4946fdc624963976ab6d",
+      "size": 617
+    },
+    "lib/ext/nashorn.jar": {
+      "sha256": "f079f3e97d951291acaea7a4e9f8840f2f52bb8507d0299cb057daca7b8572b2",
+      "size": 2034428
+    },
+    "lib/ext/sunec.jar": {
+      "sha256": "551bb94581e9c73274b4feae7b9af545ed84f317a0e70ea6d035502a43f5c94f",
+      "size": 38962
+    },
+    "lib/ext/sunjce_provider.jar": {
+      "sha256": "42b8cd177f8bd650f65247b507f8c00c0c188367a24aed7f31d7fc62b7aa6edd",
+      "size": 275556
+    },
+    "lib/ext/sunpkcs11.jar": {
+      "sha256": "3f64bc3a382a37717475ab7871b4d254065172273264997f2a3147e2db587666",
+      "size": 281989
+    },
+    "lib/ext/zipfs.jar": {
+      "sha256": "df55ca9208025a3d80704aacc5fd07c1520945ac25da482866700adbc52b15e0",
+      "size": 72634
+    },
+    "lib/flavormap.properties": {
+      "sha256": "9caec8cef7f191ae9cd87fee0422ea1e26dfead060286b26d84cd425dbc6ee6f",
+      "size": 4211
+    },
+    "lib/fontconfig.bfc": {
+      "sha256": "5e2ce5c2c1f27f73e4ffa9ec756dc4ab358bb2a32f723ff7e4a2a9bd768480b4",
+      "size": 3058
+    },
+    "lib/fontconfig.properties.src": {
+      "sha256": "60a996d628499f42a997a4833dca1a1a0b1cf76e9334c98ee44cd2b59c0ee125",
+      "size": 9084
+    },
+    "lib/hijrah-config-umalqura.properties": {
+      "sha256": "3456982de9eba535337852f02852e26e4ed197ebd9d8356977e6da4ed9075538",
+      "size": 14959
+    },
+    "lib/images/cursors/cursors.properties": {
+      "sha256": "2159cd9e967f6935428bb140ef757d499916e30415afcb93d288da233bafa855",
+      "size": 1274
+    },
+    "lib/images/cursors/invalid32x32.gif": {
+      "sha256": "1a1d3079d49583837662b84e11d8c0870698511d9110e710eb8e7eb20df7ae3b",
+      "size": 153
+    },
+    "lib/images/cursors/motif_CopyDrop32x32.gif": {
+      "sha256": "9fc5e00caa9c92e16aa97ecf5f313b3a53712628fabd875512ef59512d27ba35",
+      "size": 158
+    },
+    "lib/images/cursors/motif_CopyNoDrop32x32.gif": {
+      "sha256": "1a1d3079d49583837662b84e11d8c0870698511d9110e710eb8e7eb20df7ae3b",
+      "size": 153
+    },
+    "lib/images/cursors/motif_LinkDrop32x32.gif": {
+      "sha256": "397744f8d5bc5158f235b55c62534d59bc437ff57f8bc4fd47917324fa430dd6",
+      "size": 162
+    },
+    "lib/images/cursors/motif_LinkNoDrop32x32.gif": {
+      "sha256": "1a1d3079d49583837662b84e11d8c0870698511d9110e710eb8e7eb20df7ae3b",
+      "size": 153
+    },
+    "lib/images/cursors/motif_MoveDrop32x32.gif": {
+      "sha256": "2592d70a052be96a45bf635ed314d641dd7275ed7976d4cc30027dad26fe65cf",
+      "size": 141
+    },
+    "lib/images/cursors/motif_MoveNoDrop32x32.gif": {
+      "sha256": "1a1d3079d49583837662b84e11d8c0870698511d9110e710eb8e7eb20df7ae3b",
+      "size": 153
+    },
+    "lib/jce.jar": {
+      "sha256": "da21dabdc7c9b21283676783b59887988236874dfcab0b3fb76c7ad31baf0783",
+      "size": 98058
+    },
+    "lib/jfr/default.jfc": {
+      "sha256": "c722481cff20b9e0a0dd9a44092673af354c71b554f0fc471a494f100f3c54bb",
+      "size": 30605
+    },
+    "lib/jfr/profile.jfc": {
+      "sha256": "38f58247acbe4b787020ad5075b52864cde306bb9398dfe500120c5f5f8d676d",
+      "size": 30563
+    },
+    "lib/jfr.jar": {
+      "sha256": "0dc35c5299006ac40218e08f0741821ddd5fa84710e46a7fc26b2c40d90f44a1",
+      "size": 891363
+    },
+    "lib/jli/libjli.dylib": {
+      "sha256": "957d4300671b5eae67950c5184771c65b32b6020aa1a6aa2faec1935d73673ea",
+      "size": 126048
+    },
+    "lib/jspawnhelper": {
+      "sha256": "ec5d8678ffe667180e11567dfc9aa3081e9523343b5eb5438f18c105d7a8c20f",
+      "size": 72944
+    },
+    "lib/jsse.jar": {
+      "sha256": "7d1c7fdd5172bb450691b04ab4e12a01595e8188bcdf4ce1bf38a91af5cc53c9",
+      "size": 1935527
+    },
+    "lib/jvm.cfg": {
+      "sha256": "17c4fe841a825e7cc05f2a32640d6a7e1bb1a5ab18635d5f201e2be9ad0409ce",
+      "size": 1621
+    },
+    "lib/jvm.hprof.txt": {
+      "sha256": "b055bf25b07e5ac70e99b897fb8152f288769065b5b84387362bb9cc2e6c9d38",
+      "size": 4226
+    },
+    "lib/libAppleScriptEngine.dylib": {
+      "sha256": "b6b21be61fc998eb35b06a249a9d7134f00b67034d063101c6151d6e1da04d9b",
+      "size": 115840
+    },
+    "lib/libattach.dylib": {
+      "sha256": "8c6863a1667786a1e4c10713abc4b92556e30e2dabc0ad8b11ffbff5f77ff0e4",
+      "size": 72592
+    },
+    "lib/libawt.dylib": {
+      "sha256": "fad5032ac9d36a070ce69e67206b78ea2223d34a2ed32ad41cf302067188ea12",
+      "size": 588848
+    },
+    "lib/libawt_lwawt.dylib": {
+      "sha256": "2b515302823e3d36b3c83affe00336feb1b42c47b01da14515db4415d2dedef9",
+      "size": 895360
+    },
+    "lib/libdt_socket.dylib": {
+      "sha256": "25060c6232b4c9a8a84a8212ef353646dca01d23adbfce3382c45d414b72ef6d",
+      "size": 77888
+    },
+    "lib/libfontmanager.dylib": {
+      "sha256": "edafb4999e8494584cd76d58b955f9cde5564d692faf56f36dc5456c55b63e68",
+      "size": 557568
+    },
+    "lib/libfreetype.dylib": {
+      "sha256": "6c08c9885773b53635afd89c5094197f02059025ac1f98f02d6a28121e7fcd00",
+      "size": 713568
+    },
+    "lib/libhprof.dylib": {
+      "sha256": "a6fd85c4edcdbd556d45f412e450fdc2efb35dc672b9969beec6fab507c3e2fe",
+      "size": 241168
+    },
+    "lib/libinstrument.dylib": {
+      "sha256": "78dd76b8181dd4f763da3a034569a11afb44227f32541a102b527b4c3d69fd64",
+      "size": 202256
+    },
+    "lib/libj2gss.dylib": {
+      "sha256": "34c4cbc255cf146fabdd794cf1fc279896aae0bd6d403acacfc29e4f24247b85",
+      "size": 102688
+    },
+    "lib/libj2pcsc.dylib": {
+      "sha256": "34f76ac32575e601ca74d7911ee4c694d37b60d31e35ccbfed270992e2fe32e3",
+      "size": 74544
+    },
+    "lib/libj2pkcs11.dylib": {
+      "sha256": "49528d5039b3f1ddfc1861b8e510a80864f4258bb813dec79f83b28c12b60556",
+      "size": 153024
+    },
+    "lib/libjaas_unix.dylib": {
+      "sha256": "bf3e19d601793dd03fee2faccd50877ccfa6c49eb2495bf780bd730bf0ee901b",
+      "size": 69728
+    },
+    "lib/libjava.dylib": {
+      "sha256": "5807e91492833fc0175107bdbfd91aa0ed03776d4327c0bf96b224edc4df33e2",
+      "size": 305712
+    },
+    "lib/libjava_crw_demo.dylib": {
+      "sha256": "8424a722e527a29324ca1d9a3b1b385c2f64929d21ca7d4071ef2dab77dc9052",
+      "size": 88896
+    },
+    "lib/libjawt.dylib": {
+      "sha256": "5beba41cef2571619df22fa24eeef600d62e2882db2a5c7d6644e50d2ec60e85",
+      "size": 52848
+    },
+    "lib/libjdwp.dylib": {
+      "sha256": "9a598d3b433020fdecdd80c25b6838db491d3d258f5736c628c412e9a32e587a",
+      "size": 324640
+    },
+    "lib/libjpeg.dylib": {
+      "sha256": "329548ebefd0a80ee7d771b6cb1911c93345e1baf644d63fbe57733c15c8fcaa",
+      "size": 239104
+    },
+    "lib/libjsdt.dylib": {
+      "sha256": "35ff0bd454daee555c01cbc47a4604d01460184b9e197f9f9bdc6876677fa636",
+      "size": 71008
+    },
+    "lib/libjsig.dylib": {
+      "sha256": "a4a97ae9fb2a2d67e9de64c0bff20781c9398afd84ef8306b3353647db42f2a2",
+      "size": 71664
+    },
+    "lib/libjsound.dylib": {
+      "sha256": "bc39b72223cadfe2c50188c8f2b3b5cf4ab6ca37b02b1ff0ffead3f4e29dbbb9",
+      "size": 145952
+    },
+    "lib/liblcms.dylib": {
+      "sha256": "557f58ca3f4f6b6f23d08b66f9df2d628ada56fed62f0d45f12e791068047ef2",
+      "size": 452768
+    },
+    "lib/libmanagement.dylib": {
+      "sha256": "d5078cedd8bf606c8f21306b9c03a7bd7d34f5602f2043d1590e4ebd94f45d8e",
+      "size": 98640
+    },
+    "lib/libmlib_image.dylib": {
+      "sha256": "2d726e56298a3e0121292aafebc72493b148aba884eb7ed37cbc41f523bc6fc9",
+      "size": 656288
+    },
+    "lib/libnet.dylib": {
+      "sha256": "0581fe2c9668573ff2a16a736f0f38698996b983f4fe15812537cb15cb9f55aa",
+      "size": 166736
+    },
+    "lib/libnio.dylib": {
+      "sha256": "32d183d8123084616a08f664fa97b229f07e9e846b90e830e50bd527f97487ee",
+      "size": 146880
+    },
+    "lib/libnpt.dylib": {
+      "sha256": "470bac0e85b5908d5b25c413eab549e5225878ede8bc8425d5aef65c3647f255",
+      "size": 72048
+    },
+    "lib/libosx.dylib": {
+      "sha256": "9ba6ce03767c2248f5ab2305a1164647fe49bcbdaac870a6d0319d27f96eec9e",
+      "size": 117392
+    },
+    "lib/libosxapp.dylib": {
+      "sha256": "1340559ae6cfd402a755532f3f59eb3fec0c376c24c7e65bd709f369f427195f",
+      "size": 424816
+    },
+    "lib/libosxkrb5.dylib": {
+      "sha256": "cb44e94ac03159cc170e13e2f3faeebd16e4d9bfd2ea4da1a854c2259f356fbf",
+      "size": 72544
+    },
+    "lib/libosxui.dylib": {
+      "sha256": "2a0b468499f003f3cfcefcf9b771cac7988379c5ae06f7f682882a3410c29633",
+      "size": 108400
+    },
+    "lib/libsplashscreen.dylib": {
+      "sha256": "5a5560cf0123f82e0ca447c818d1b49aecd012ae10810bd8c393cb5a560794ba",
+      "size": 421776
+    },
+    "lib/libsunec.dylib": {
+      "sha256": "fdf071b10d3cb62e1ccd1aa94afb3788e1ac1abb109be8ac64eb78e8de7d9c15",
+      "size": 223296
+    },
+    "lib/libunpack.dylib": {
+      "sha256": "508adbc864e0f6381523cc451e6bac864f1e24866803f8dfdd9ddf11d86f598a",
+      "size": 152112
+    },
+    "lib/libverify.dylib": {
+      "sha256": "a4e0082a86046749c0aba2ad06314295c2c705c37027414da36416eb2540eae8",
+      "size": 93696
+    },
+    "lib/libzip.dylib": {
+      "sha256": "6f7744186a531b4afad72d9af530cc7258e53f7bc07f1800ef01c862a58dbc83",
+      "size": 101088
+    },
+    "lib/logging.properties": {
+      "sha256": "ce1688fe641099954572ea856953035b5188e2ca228705001368250337b9b232",
+      "size": 2455
+    },
+    "lib/management/jmxremote.access": {
+      "sha256": "439158eb513525feda19e0e4153ccf36a08fe6a39c0c6ceeb9fcee86899dd33c",
+      "size": 3998
+    },
+    "lib/management/jmxremote.password.template": {
+      "sha256": "3d83e336c9a24d09a16063ea1355885e07f7a176a37543463596b5db8d82f8fa",
+      "size": 2856
+    },
+    "lib/management/management.properties": {
+      "sha256": "57b2702c8a4158ae72c3616300efdc81d690d617c1d1ce2a66b1c95e0dbe0d57",
+      "size": 14749
+    },
+    "lib/management/snmp.acl.template": {
+      "sha256": "f1dc97da5a5d220ed5d5b71110ce8200b16cac50622b33790bb03e329c751ced",
+      "size": 3376
+    },
+    "lib/management-agent.jar": {
+      "sha256": "9b2a670cc6f31e60e9cda148e64d3a48b29fb4bf63a440a5c2156f25a1b8ab4a",
+      "size": 382
+    },
+    "lib/meta-index": {
+      "sha256": "4d333b9484a38d21e83af41bf26e2730654a85c4b0c31c7536d44e426ad27919",
+      "size": 2028
+    },
+    "lib/net.properties": {
+      "sha256": "f4567500fd182e9912c7ed58633eba1737619ebefc79c52a583df54a0226127a",
+      "size": 6185
+    },
+    "lib/psfont.properties.ja": {
+      "sha256": "5a4bd51b969bf187ff86d94f4a71fdfbfa602762975fa3c73d264b4575f7c78f",
+      "size": 3793
+    },
+    "lib/psfontj2d.properties": {
+      "sha256": "780c565d5af3ee6f68b887b75c041cdf46a0592f67012f12eeb691283e92630a",
+      "size": 11390
+    },
+    "lib/resources.jar": {
+      "sha256": "5f1d90e66ef8aaca315c5a23d18340d463ae48cea14f785888c4e82f9e10c02d",
+      "size": 3545854
+    },
+    "lib/rt.jar": {
+      "sha256": "93cc6cba800a6cf09e5fa16210bfc41b0c9f898895c1732e08ff4b9aaab03fda",
+      "size": 66646013
+    },
+    "lib/security/blacklisted.certs": {
+      "sha256": "2596bb6dda83c66d96c5a252d7b2ae1f24cc1ae3f1890223b4f3591a8d52bf10",
+      "size": 5608
+    },
+    "lib/security/cacerts": {
+      "sha256": "7325bc58ccd85f915475c49f91890daea1ab328efc2c7f4bd206588d63e0fe89",
+      "size": 119463
+    },
+    "lib/security/java.policy": {
+      "sha256": "164dee2520126c729d9bbb80be71bc733720f9f6a6bfe1a40e9d45ea99edbb48",
+      "size": 2665
+    },
+    "lib/security/java.security": {
+      "sha256": "cacce8a591327f705192efc7f3f4215b47695a1cdb5f90b48053450fce79171b",
+      "size": 64714
+    },
+    "lib/security/policy/limited/US_export_policy.jar": {
+      "sha256": "a7cee3642c7daa18c60063838351168bf9bc0fb9e2babbb251f2a572a3f81698",
+      "size": 622
+    },
+    "lib/security/policy/limited/local_policy.jar": {
+      "sha256": "f5b13984ac7ff6518d498724c643b2b4789944865df1593d366e98b1e51495ef",
+      "size": 1042
+    },
+    "lib/security/policy/unlimited/US_export_policy.jar": {
+      "sha256": "a7cee3642c7daa18c60063838351168bf9bc0fb9e2babbb251f2a572a3f81698",
+      "size": 622
+    },
+    "lib/security/policy/unlimited/local_policy.jar": {
+      "sha256": "03b5cf7c4fd424285abb4499c27f22b30a2496c0a97ab954f56b4ae7a02cefc9",
+      "size": 640
+    },
+    "lib/server/Xusage.txt": {
+      "sha256": "a13b50a87e063d7fa72708e431755ea8821a73276a7291e5702151cc2ccf92a8",
+      "size": 1423
+    },
+    "lib/server/libjsig.dylib": {
+      "sha256": "1de73b87cd1301592019ed937a6710c3d1e24a07ec707b68c5f3393fb179e62d",
+      "size": 71664
+    },
+    "lib/server/libjvm.dylib": {
+      "sha256": "ce57fb93adfe6b4c81c1ebd8ff1ed9dcb16c95cbb2d905c0b9d51ed3c347ffb7",
+      "size": 13369136
+    },
+    "lib/sound.properties": {
+      "sha256": "299c2360b6155eb28990ec49cd21753f97e43442fe8fab03e04f3e213df43a66",
+      "size": 1210
+    },
+    "lib/tzdb.dat": {
+      "sha256": "004703aba21a62447804280117b11328dc6696c0734d2f82d3349f284a195e44",
+      "size": 104000
+    }
+  },
+  "jar_dir": "/private/tmp/forenxai-combined-research/lib",
+  "jar_files": {
+    "CICFlowMeter-4.0.jar": {
+      "sha256": "74694b0902b8c1f0edbbe13a138c592d5dcc01b4c1718ce50c179381920d1856",
+      "size": 198441
+    },
+    "animal-sniffer-annotations-1.14.jar": {
+      "sha256": "2068320bd6bad744c3673ab048f67e30bef8f518996fa380033556600669905d",
+      "size": 3482
+    },
+    "checker-compat-qual-2.0.0.jar": {
+      "sha256": "a40b2ce6d8551e5b90b1bf637064303f32944d61b52ab2014e38699df573941b",
+      "size": 31547
+    },
+    "commons-io-2.5.jar": {
+      "sha256": "a10418348d234968600ccb1d988efcbbd08716e1d96936ccc1880e7d22513474",
+      "size": 208700
+    },
+    "commons-lang3-3.6.jar": {
+      "sha256": "89c27f03fff18d0b06e7afd7ef25e209766df95b6c1269d6c3ebbdea48d5f284",
+      "size": 494856
+    },
+    "commons-math3-3.5.jar": {
+      "sha256": "dcf9768726b82e8d7b8a928447b08bca7cfe2773d5120a63a41ec224207c1a29",
+      "size": 2038489
+    },
+    "error_prone_annotations-2.1.3.jar": {
+      "sha256": "03d0329547c13da9e17c634d1049ea2ead093925e290567e1a364fd6b1fc7ff8",
+      "size": 13704
+    },
+    "guava-23.6-jre.jar": {
+      "sha256": "7d48e30849cb452629c53c41776f96db201145147bb71ac2c94e7345675faff7",
+      "size": 2708016
+    },
+    "hamcrest-core-1.3.jar": {
+      "sha256": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9",
+      "size": 45024
+    },
+    "j2objc-annotations-1.1.jar": {
+      "sha256": "2994a7eb78f2710bd3d3bfb639b2c94e219cedac0d4d084d516e78c16dddecf6",
+      "size": 8782
+    },
+    "java-cup-0.11a.jar": {
+      "sha256": "9afcfd0996dcc9a933e66749988428ad964d8c1b678107fe688a6fa55325e17e",
+      "size": 96121
+    },
+    "jfreechart-1.5.0.jar": {
+      "sha256": "ae3788e0977723ed6769d3569c6f2003df8735eca6fc108c67ad10a62a15bc5e",
+      "size": 1559088
+    },
+    "jnetpcap.jar": {
+      "sha256": "7dfff1e5abd453293415074dd09e10edbeb00cf37b8db9a07d44108e1a10c163",
+      "size": 655132
+    },
+    "jsr305-1.3.9.jar": {
+      "sha256": "905721a0eea90a81534abb7ee6ef4ea2e5e645fa1def0a5cd88402df1b46c9ed",
+      "size": 33015
+    },
+    "junit-4.12.jar": {
+      "sha256": "59721f0805e223d84b90677887d9ff567dc534d7c502ca903c0c2b17f05c116a",
+      "size": 314932
+    },
+    "log4j-1.2.17.jar": {
+      "sha256": "1d31696445697720527091754369082a6651bd49781b6005deb94e56753406f9",
+      "size": 489884
+    },
+    "log4j-api-2.11.0.jar": {
+      "sha256": "fa5828950269b0ae425c96d889f18f40b336e9fa886841ae06bb9225511f1217",
+      "size": 263109
+    },
+    "log4j-core-2.11.0.jar": {
+      "sha256": "c32029b32da3d8cf2feca0790a4bc2331ea7eb62ab368a8980b90c7d8c8101e0",
+      "size": 1600782
+    },
+    "native/jnetpcap-pcap100.dll": {
+      "sha256": "a48a3892c4a7bedb7e85a8fd01a060cee198ac7ac8795a603df0a7172e95bedc",
+      "size": 51854
+    },
+    "native/jnetpcap.dll": {
+      "sha256": "4288ee5676042e0cf7183af37b843fc3323c8a02d3b46bc9ce62a9ceceaf294a",
+      "size": 376580
+    },
+    "native/libjnetpcap-pcap100.so": {
+      "sha256": "b758a46ef7ff3cf39b2956de4c08e19a5585cbb6aefd6ce4416566227211aec9",
+      "size": 12268
+    },
+    "native/libjnetpcap.so": {
+      "sha256": "93d8c8c53a63e448f82e778791a0a725d1345a4c80c9d7334f7c9f8067688a49",
+      "size": 213496
+    },
+    "slf4j-api-1.7.25.jar": {
+      "sha256": "18c4a0095d5c1da6b817592e767bb23d29dd2f560ad74df75ff3961dbde25b79",
+      "size": 41203
+    },
+    "slf4j-log4j12-1.7.25.jar": {
+      "sha256": "ddb343954deb6f046f862606c534178730c02ed23d0b7f6ca1012c1e3fa74273",
+      "size": 12244
+    },
+    "tika-core-1.17.jar": {
+      "sha256": "77c0a63d7693dc968553f92ef061469979b04d458bb11996d7738c45c5f66b5c",
+      "size": 663109
+    },
+    "weka-stable-3.6.14.jar": {
+      "sha256": "3d5655755da257ab93f6254f887129da23d8068ec1efda7d6b9da9ee84af4e2a",
+      "size": 6606310
+    }
+  },
+  "native": "/private/tmp/forenxai-jnetpcap-build/jnetpcap-src-1.4.r1425-1/libjnetpcap.dylib",
+  "native_sha256": "e104690d259062ac79807a87c325686b7e2d9cebeb3c4e3e4d2ff9e27d67c794",
+  "settings": {
+    "entrypoint": "cic.cs.unb.ca.ifm.Cmd",
+    "timezone": "UTC",
+    "locale": "en_US",
+    "flow_timeout_us": 120000000,
+    "activity_timeout_us": 5000000,
+    "direction": "bidirectional",
+    "network": "IPv4"
+  },
+  "limitations": "Experimental build. Hashes do not validate features, labels, or capture coverage."
+}

@@ -1,0 +1,51 @@
+{
+  "source_path": "datasets/NetsLab-5GORAN-IDD-v2/Network_Dataset.csv",
+  "source_sha256": "656ff0fe4a5b2a4234a6916d2a24e57ba96a1302fb01f5ea3d32aea3090420f9",
+  "row_count": 1723817,
+  "source_columns": [
+    "uid",
+    "src_ip",
+    "src_port",
+    "dst_ip",
+    "dst_port",
+    "proto",
+    "service",
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "conn_state",
+    "missed_bytes",
+    "history",
+    "src_pkts",
+    "src_ip_bytes",
+    "dst_pkts",
+    "dst_ip_bytes",
+    "ip_proto",
+    "http_trans_depth",
+    "attack_category",
+    "attack_type",
+    "files_total_bytes",
+    "is_GET_mthd",
+    "http_status_error",
+    "is_file_transfered",
+    "traffic_type"
+  ],
+  "source_scenario": {
+    "attack_category": "web",
+    "attack_type": "xss"
+  },
+  "source_scenario_row_count": 3661,
+  "directed_tuple_fields": [
+    "src_ip",
+    "src_port",
+    "dst_ip",
+    "dst_port",
+    "proto"
+  ],
+  "distinct_scenario_tuples": 2433,
+  "scenario_tuples_repeated_in_any_label": 939,
+  "scenario_tuples_with_multiple_source_labels": 832,
+  "scenario_rows_on_multi_label_tuples": 1548,
+  "all_rows_on_scenario_tuples": 19385,
+  "warning": "Published CSV labels are not independently verified. No capture or timestamp was used. Unique tuple matches are not proof of a correct PCAP-to-label association."
+}

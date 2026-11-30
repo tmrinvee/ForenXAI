@@ -1,0 +1,1025 @@
+CaptureID,FlowCSVRow,Label,validation_index,predicted_class,predicted_probability
+text,7,Benign,13,Benign,0.9937848
+text,162,Benign,14,Benign,0.9931465
+text,170,Benign,16,Benign,0.9944829
+audio,50,Benign,17,Benign,0.9979334
+text,19,Benign,19,Benign,0.998123
+audio,135,Benign,23,Benign,0.9990086
+text,197,Benign,25,Benign,0.86933655
+audio,118,Benign,36,Benign,0.9948232
+audio,13,Benign,37,DoS,0.9443994
+text,209,Benign,44,Benign,0.3975986
+text,71,Benign,47,Benign,0.9977214
+audio,25,Benign,48,Benign,0.9756295
+text,192,Benign,49,Benign,0.99794596
+audio,27,Benign,54,Benign,0.9952893
+audio,99,Benign,57,Benign,0.99763095
+audio,170,Benign,58,Benign,0.992837
+text,83,Benign,67,Benign,0.998195
+bruteforce_telnet,2270,Brute Force,73,Brute Force,0.99976474
+bruteforce_dns,20904,Brute Force,82,Brute Force,0.9998412
+bruteforce_dns,9856,Brute Force,83,Brute Force,0.9998702
+bruteforce_dns,7477,Brute Force,87,Brute Force,0.9997284
+bruteforce_dns,21959,Brute Force,89,Brute Force,0.99964845
+bruteforce_dns,8000,Brute Force,96,Brute Force,0.99987185
+bruteforce_dns,21792,Brute Force,98,Brute Force,0.9996476
+bruteforce_dns,2319,Brute Force,100,Brute Force,0.99987257
+bruteforce_dns,346,Brute Force,102,Brute Force,0.99987173
+bruteforce_dns,12166,Brute Force,103,Brute Force,0.9997944
+bruteforce_dns,685,Brute Force,111,Brute Force,0.99975044
+bruteforce_dns,6203,Brute Force,115,Brute Force,0.9998677
+bruteforce_dns,14006,Brute Force,116,Brute Force,0.99984145
+bruteforce_telnet,3486,Brute Force,118,Brute Force,0.99976426
+bruteforce_dns,6430,Brute Force,121,Brute Force,0.99981695
+bruteforce_dns,7680,Brute Force,125,Brute Force,0.99987173
+bruteforce_dns,12408,Brute Force,132,Brute Force,0.9998361
+bruteforce_dns,8309,Brute Force,133,Brute Force,0.9998685
+bruteforce_dns,16302,Brute Force,134,Brute Force,0.9998412
+bruteforce_ftp,2252,Brute Force,135,Brute Force,0.88231313
+bruteforce_ssh,767,Brute Force,138,Brute Force,0.99957925
+bruteforce_telnet,3552,Brute Force,139,DoS,0.7729579
+bruteforce_ssh,3711,Brute Force,145,Brute Force,0.9959816
+bruteforce_dns,19973,Brute Force,146,Brute Force,0.99987566
+bruteforce_dns,794,Brute Force,147,Brute Force,0.9998652
+bruteforce_dns,6989,Brute Force,148,Brute Force,0.99987566
+bruteforce_ssh,1520,Brute Force,154,Brute Force,0.99961495
+bruteforce_ssh,1167,Brute Force,155,Brute Force,0.999617
+bruteforce_dns,5187,Brute Force,159,Brute Force,0.99987173
+bruteforce_dns,778,Brute Force,163,Brute Force,0.99983466
+bruteforce_dns,16048,Brute Force,166,Brute Force,0.99987185
+bruteforce_dns,3720,Brute Force,171,Brute Force,0.99973005
+bruteforce_dns,15475,Brute Force,175,Brute Force,0.99958307
+bruteforce_ftp,691,Brute Force,176,Brute Force,0.99972075
+bruteforce_dns,9405,Brute Force,177,Brute Force,0.9998697
+bruteforce_ssh,894,Brute Force,182,Brute Force,0.99956983
+bruteforce_telnet,2166,Brute Force,183,Brute Force,0.99979264
+bruteforce_dns,3608,Brute Force,187,Brute Force,0.9996861
+bruteforce_telnet,2619,Brute Force,193,Brute Force,0.9990103
+bruteforce_dns,1971,Brute Force,195,Brute Force,0.9998716
+bruteforce_dns,5533,Brute Force,200,Brute Force,0.99987185
+bruteforce_dns,16301,Brute Force,208,Brute Force,0.9998429
+bruteforce_ssh,2622,Brute Force,209,Brute Force,0.9986261
+bruteforce_dns,7756,Brute Force,210,Brute Force,0.9998517
+bruteforce_ftp,2967,Brute Force,212,Brute Force,0.9997181
+bruteforce_dns,4197,Brute Force,213,Brute Force,0.99987257
+bruteforce_dns,17677,Brute Force,215,Brute Force,0.9998387
+bruteforce_dns,17574,Brute Force,216,Brute Force,0.99987185
+bruteforce_dns,14661,Brute Force,217,Brute Force,0.99987197
+bruteforce_ftp,3240,Brute Force,220,Brute Force,0.9996805
+bruteforce_ssh,381,Brute Force,225,Brute Force,0.9995962
+bruteforce_dns,6396,Brute Force,226,Brute Force,0.99987245
+bruteforce_dns,19872,Brute Force,235,Brute Force,0.999818
+bruteforce_dns,19886,Brute Force,236,Brute Force,0.9998387
+bruteforce_telnet,3893,Brute Force,237,Brute Force,0.99976426
+bruteforce_dns,4589,Brute Force,246,Brute Force,0.99987173
+bruteforce_dns,7954,Brute Force,247,Brute Force,0.99986744
+bruteforce_dns,12158,Brute Force,256,Brute Force,0.9998734
+bruteforce_dns,2335,Brute Force,258,Brute Force,0.9998461
+bruteforce_telnet,395,Brute Force,260,Brute Force,0.999742
+bruteforce_dns,15116,Brute Force,263,Brute Force,0.99987185
+bruteforce_dns,17465,Brute Force,264,Brute Force,0.9998461
+bruteforce_telnet,489,Brute Force,268,Brute Force,0.99976474
+bruteforce_dns,15069,Brute Force,270,Brute Force,0.9995565
+bruteforce_ftp,640,Brute Force,276,Brute Force,0.999718
+bruteforce_ssh,2717,Brute Force,277,Brute Force,0.998604
+bruteforce_ssh,1484,Brute Force,279,Brute Force,0.9995407
+bruteforce_telnet,436,Brute Force,280,Brute Force,0.9995043
+bruteforce_dns,13030,Brute Force,286,Brute Force,0.9997311
+bruteforce_dns,16773,Brute Force,287,Brute Force,0.99983835
+bruteforce_dns,4211,Brute Force,288,Brute Force,0.9998416
+bruteforce_dns,8489,Brute Force,289,Brute Force,0.999686
+bruteforce_dns,15429,Brute Force,290,Brute Force,0.9998462
+bruteforce_dns,5403,Brute Force,297,Brute Force,0.9998472
+bruteforce_dns,20282,Brute Force,298,Brute Force,0.99987185
+bruteforce_dns,9202,Brute Force,301,Brute Force,0.9998357
+bruteforce_dns,16837,Brute Force,302,Brute Force,0.99966586
+bruteforce_dns,10530,Brute Force,303,Brute Force,0.9997706
+bruteforce_dns,18440,Brute Force,306,Brute Force,0.9998357
+bruteforce_dns,12340,Brute Force,312,Brute Force,0.9998511
+bruteforce_telnet,3774,Brute Force,313,Brute Force,0.9995529
+bruteforce_ftp,2539,Brute Force,314,Brute Force,0.99971336
+bruteforce_dns,12622,Brute Force,321,Brute Force,0.99966896
+bruteforce_telnet,4836,Brute Force,322,Brute Force,0.99973994
+bruteforce_dns,8703,Brute Force,324,Brute Force,0.99987197
+bruteforce_dns,1740,Brute Force,325,Brute Force,0.99985325
+bruteforce_telnet,4570,Brute Force,327,Brute Force,0.99976426
+bruteforce_dns,17745,Brute Force,330,Brute Force,0.99987304
+bruteforce_dns,20440,Brute Force,331,Brute Force,0.9998461
+bruteforce_dns,13252,Brute Force,337,Brute Force,0.99987185
+bruteforce_dns,15447,Brute Force,347,Brute Force,0.99987304
+bruteforce_dns,8426,Brute Force,348,Brute Force,0.99987566
+bruteforce_dns,20616,Brute Force,350,Brute Force,0.99987566
+bruteforce_dns,15134,Brute Force,354,Brute Force,0.9998615
+bruteforce_dns,1528,Brute Force,355,Brute Force,0.9998685
+bruteforce_dns,16765,Brute Force,357,Brute Force,0.99987185
+bruteforce_dns,19560,Brute Force,358,Brute Force,0.99970764
+bruteforce_dns,4821,Brute Force,361,Brute Force,0.99987566
+bruteforce_dns,2923,Brute Force,363,Brute Force,0.9998387
+bruteforce_dns,21810,Brute Force,369,Brute Force,0.99974436
+bruteforce_dns,18279,Brute Force,371,Brute Force,0.9998716
+bruteforce_dns,18544,Brute Force,373,Brute Force,0.9998735
+bruteforce_dns,3234,Brute Force,377,Brute Force,0.9998683
+bruteforce_telnet,3908,Brute Force,378,Brute Force,0.99978286
+bruteforce_ssh,1938,Brute Force,379,Brute Force,0.99956137
+bruteforce_ssh,300,Brute Force,380,Brute Force,0.999584
+bruteforce_dns,14743,Brute Force,381,Brute Force,0.99984145
+bruteforce_ssh,387,Brute Force,383,Brute Force,0.9996093
+bruteforce_ssh,592,Brute Force,384,Brute Force,0.9996118
+bruteforce_ssh,1813,Brute Force,389,Brute Force,0.99959713
+bruteforce_dns,1147,Brute Force,390,Brute Force,0.99986947
+bruteforce_dns,18719,Brute Force,394,Brute Force,0.99987257
+bruteforce_ftp,967,Brute Force,398,Brute Force,0.999718
+bruteforce_dns,1876,Brute Force,400,Brute Force,0.99960774
+bruteforce_ssh,766,Brute Force,402,Brute Force,0.9996201
+bruteforce_dns,21056,Brute Force,403,Brute Force,0.99987197
+bruteforce_dns,21389,Brute Force,404,Brute Force,0.99975055
+bruteforce_ftp,3401,Brute Force,407,Brute Force,0.9996432
+bruteforce_dns,21804,Brute Force,412,Brute Force,0.9998685
+bruteforce_dns,18846,Brute Force,413,Brute Force,0.99982125
+bruteforce_telnet,3866,Brute Force,416,Brute Force,0.9996991
+bruteforce_dns,3026,Brute Force,418,Brute Force,0.9996947
+bruteforce_ftp,3390,Brute Force,421,Brute Force,0.99971825
+bruteforce_dns,15194,Brute Force,426,Brute Force,0.9998716
+bruteforce_dns,9698,Brute Force,427,Brute Force,0.9998683
+bruteforce_telnet,101,Brute Force,428,Brute Force,0.99978215
+bruteforce_dns,13879,Brute Force,432,Brute Force,0.9998691
+bruteforce_dns,17359,Brute Force,437,Brute Force,0.9997428
+bruteforce_dns,8120,Brute Force,438,Brute Force,0.99987316
+bruteforce_ssh,2224,Brute Force,440,Brute Force,0.9986278
+bruteforce_telnet,2770,Brute Force,442,Brute Force,0.99971694
+bruteforce_ssh,718,Brute Force,446,Brute Force,0.9995752
+bruteforce_dns,834,Brute Force,447,Brute Force,0.999734
+bruteforce_dns,15133,Brute Force,449,Brute Force,0.999848
+bruteforce_dns,20719,Brute Force,453,Brute Force,0.9998683
+bruteforce_ssh,2150,Brute Force,459,Brute Force,0.99683774
+bruteforce_telnet,2753,Brute Force,462,Brute Force,0.99976474
+bruteforce_ftp,1485,Brute Force,468,Brute Force,0.9997191
+bruteforce_telnet,1847,Brute Force,469,Brute Force,0.9997824
+bruteforce_dns,20861,Brute Force,471,Brute Force,0.9997154
+bruteforce_dns,1309,Brute Force,472,Brute Force,0.99984026
+bruteforce_dns,8616,Brute Force,473,Brute Force,0.99987185
+bruteforce_dns,4498,Brute Force,476,Brute Force,0.99987185
+bruteforce_ssh,624,Brute Force,483,Brute Force,0.9995962
+bruteforce_dns,11582,Brute Force,485,Brute Force,0.9998672
+bruteforce_dns,21179,Brute Force,486,Brute Force,0.99987173
+bruteforce_telnet,3047,Brute Force,491,Brute Force,0.9997923
+bruteforce_telnet,2007,Brute Force,492,Brute Force,0.99976426
+bruteforce_ftp,1345,Brute Force,494,Brute Force,0.99971825
+bruteforce_dns,9969,Brute Force,496,Brute Force,0.9996786
+bruteforce_dns,11548,Brute Force,499,Brute Force,0.99987304
+bruteforce_dns,6508,Brute Force,502,Brute Force,0.9997193
+bruteforce_ftp,1957,Brute Force,504,Brute Force,0.99972147
+bruteforce_dns,4942,Brute Force,509,Brute Force,0.99984217
+bruteforce_dns,1419,Brute Force,511,Brute Force,0.99985313
+bruteforce_dns,12213,Brute Force,513,Brute Force,0.99987566
+bruteforce_dns,6563,Brute Force,517,Brute Force,0.99987566
+bruteforce_telnet,3231,Brute Force,518,Brute Force,0.99727315
+bruteforce_dns,7681,Brute Force,523,Brute Force,0.9998294
+bruteforce_telnet,4389,Brute Force,526,Brute Force,0.9997404
+bruteforce_ftp,1003,Brute Force,528,Brute Force,0.99972576
+bruteforce_dns,5052,Brute Force,532,Brute Force,0.99983716
+bruteforce_dns,16510,Brute Force,533,Brute Force,0.9998696
+bruteforce_telnet,2196,Brute Force,542,Brute Force,0.99965036
+bruteforce_ftp,976,Brute Force,545,Brute Force,0.999718
+bruteforce_dns,16938,Brute Force,559,Brute Force,0.999861
+bruteforce_dns,10793,Brute Force,560,Brute Force,0.9998336
+bruteforce_dns,14758,Brute Force,579,Brute Force,0.99984133
+bruteforce_dns,20457,Brute Force,580,Brute Force,0.99985063
+bruteforce_dns,18983,Brute Force,582,Brute Force,0.99971443
+bruteforce_dns,17645,Brute Force,586,Brute Force,0.999846
+bruteforce_ssh,2223,Brute Force,588,Brute Force,0.9985002
+bruteforce_dns,13869,Brute Force,591,Brute Force,0.99987257
+bruteforce_telnet,1858,Brute Force,604,Brute Force,0.9997646
+bruteforce_dns,3131,Brute Force,607,Brute Force,0.9997367
+bruteforce_dns,6544,Brute Force,609,Brute Force,0.99987566
+bruteforce_ftp,688,Brute Force,610,Brute Force,0.9996903
+bruteforce_dns,21756,Brute Force,620,Brute Force,0.999861
+bruteforce_dns,1126,Brute Force,624,Brute Force,0.999846
+bruteforce_dns,7710,Brute Force,628,Brute Force,0.99987185
+bruteforce_telnet,3054,Brute Force,631,Brute Force,0.99973994
+bruteforce_dns,21197,Brute Force,633,Brute Force,0.999877
+bruteforce_ftp,931,Brute Force,635,Brute Force,0.9996476
+bruteforce_dns,9119,Brute Force,637,Brute Force,0.9996679
+bruteforce_dns,2376,Brute Force,641,Brute Force,0.9998716
+bruteforce_dns,9158,Brute Force,646,Brute Force,0.99984133
+bruteforce_telnet,3716,Brute Force,651,Brute Force,0.99976474
+bruteforce_dns,2073,Brute Force,652,Brute Force,0.99987173
+bruteforce_ssh,1570,Brute Force,660,Brute Force,0.99961483
+bruteforce_dns,10888,Brute Force,662,Brute Force,0.99987185
+bruteforce_dns,1418,Brute Force,665,Brute Force,0.9998696
+bruteforce_dns,18175,Brute Force,667,Brute Force,0.999861
+bruteforce_telnet,3515,Brute Force,669,Brute Force,0.9997708
+bruteforce_ssh,3170,Brute Force,674,Brute Force,0.9960747
+bruteforce_dns,10578,Brute Force,677,Brute Force,0.9998423
+bruteforce_telnet,4816,Brute Force,678,Brute Force,0.9981713
+bruteforce_dns,15180,Brute Force,680,Brute Force,0.9998386
+bruteforce_dns,15812,Brute Force,682,Brute Force,0.9998685
+bruteforce_telnet,4625,Brute Force,683,Brute Force,0.9995034
+bruteforce_dns,21555,Brute Force,688,Brute Force,0.99984145
+bruteforce_dns,3290,Brute Force,689,Brute Force,0.99952066
+bruteforce_ssh,880,Brute Force,696,Brute Force,0.99961334
+bruteforce_dns,19606,Brute Force,698,Brute Force,0.99984574
+bruteforce_dns,19040,Brute Force,701,Brute Force,0.9998702
+bruteforce_dns,12612,Brute Force,704,Brute Force,0.99970835
+bruteforce_dns,9208,Brute Force,714,Brute Force,0.9998387
+bruteforce_dns,6611,Brute Force,719,Brute Force,0.99987173
+bruteforce_dns,14699,Brute Force,723,Brute Force,0.99987173
+bruteforce_dns,739,Brute Force,726,Brute Force,0.99987566
+bruteforce_dns,2938,Brute Force,728,Brute Force,0.99984765
+bruteforce_dns,15614,Brute Force,733,Brute Force,0.99984217
+bruteforce_dns,16854,Brute Force,739,Brute Force,0.99987257
+bruteforce_dns,20971,Brute Force,740,Brute Force,0.9998161
+bruteforce_dns,19772,Brute Force,741,Brute Force,0.999861
+bruteforce_ftp,1399,Brute Force,742,Brute Force,0.9997209
+bruteforce_dns,10961,Brute Force,744,Brute Force,0.9993537
+bruteforce_telnet,644,Brute Force,752,Brute Force,0.99972063
+bruteforce_dns,20287,Brute Force,753,Brute Force,0.9998652
+bruteforce_ssh,957,Brute Force,755,Brute Force,0.999584
+bruteforce_dns,11404,Brute Force,756,Brute Force,0.9998697
+bruteforce_telnet,900,Brute Force,759,Brute Force,0.999783
+bruteforce_ftp,1734,Brute Force,762,Brute Force,0.9995235
+bruteforce_dns,6426,Brute Force,766,Brute Force,0.99972624
+bruteforce_dns,21898,Brute Force,770,Brute Force,0.99775285
+bruteforce_dns,14203,Brute Force,771,Brute Force,0.999846
+bruteforce_dns,18130,Brute Force,774,Brute Force,0.9998715
+bruteforce_telnet,1919,Brute Force,775,Brute Force,0.9997236
+bruteforce_ftp,654,Brute Force,784,Brute Force,0.99971014
+bruteforce_telnet,2408,Brute Force,786,Brute Force,0.99973077
+bruteforce_dns,10058,Brute Force,789,Brute Force,0.9998417
+bruteforce_dns,18601,Brute Force,790,Brute Force,0.9998698
+bruteforce_dns,19584,Brute Force,793,Brute Force,0.99983037
+bruteforce_telnet,1726,Brute Force,795,Brute Force,0.99973994
+bruteforce_ssh,1096,Brute Force,796,Brute Force,0.9995098
+bruteforce_dns,18282,Brute Force,798,Brute Force,0.9998716
+bruteforce_ftp,1904,Brute Force,800,Brute Force,0.99971825
+bruteforce_dns,7039,Brute Force,804,Brute Force,0.99983823
+bruteforce_dns,21967,Brute Force,805,Brute Force,0.9998697
+bruteforce_dns,21554,Brute Force,806,Brute Force,0.99987185
+bruteforce_dns,12139,Brute Force,808,Brute Force,0.9997162
+bruteforce_ssh,3365,Brute Force,811,Brute Force,0.98364997
+bruteforce_dns,21670,Brute Force,818,Brute Force,0.9998683
+bruteforce_dns,12326,Brute Force,819,Brute Force,0.99987173
+bruteforce_dns,18639,Brute Force,820,Brute Force,0.9998716
+bruteforce_telnet,4427,Brute Force,822,DoS,0.54595417
+bruteforce_dns,8817,Brute Force,823,Brute Force,0.99976975
+bruteforce_dns,17459,Brute Force,825,Brute Force,0.99971884
+bruteforce_telnet,591,Brute Force,828,Brute Force,0.9997843
+bruteforce_ssh,443,Brute Force,835,Brute Force,0.9995894
+bruteforce_dns,12287,Brute Force,836,Brute Force,0.9998696
+bruteforce_ftp,2845,Brute Force,840,Brute Force,0.9997181
+bruteforce_ssh,989,Brute Force,841,Brute Force,0.99956864
+bruteforce_dns,6328,Brute Force,844,Brute Force,0.9998523
+bruteforce_ftp,3271,Brute Force,845,Brute Force,0.9997099
+bruteforce_telnet,3899,Brute Force,848,Brute Force,0.99976474
+bruteforce_dns,10691,Brute Force,855,Brute Force,0.99968076
+bruteforce_dns,19713,Brute Force,856,Brute Force,0.99987566
+bruteforce_dns,12983,Brute Force,859,Brute Force,0.9998696
+mirai_ddos_syn,6825,DDoS,868,DDoS,0.9997378
+mirai_ddos_syn,4191,DDoS,871,DDoS,0.9998196
+mirai_ddos_ack,1583,DDoS,874,DDoS,0.9998399
+mirai_ddos_syn,7708,DDoS,877,DDoS,0.9997956
+mirai_ddos_syn,4839,DDoS,882,DDoS,0.9998196
+mirai_ddos_syn,6686,DDoS,888,DDoS,0.9997924
+mirai_ddos_syn,2010,DDoS,889,DDoS,0.999243
+mirai_ddos_syn,8466,DDoS,891,DDoS,0.9998184
+mirai_ddos_ack,458,DDoS,895,DDoS,0.9998399
+mirai_ddos_syn,9709,DDoS,897,DDoS,0.999243
+mirai_ddos_syn,465,DDoS,905,DDoS,0.9997993
+mirai_ddos_syn,734,DDoS,910,DDoS,0.9997993
+mirai_ddos_syn,13799,DDoS,912,DDoS,0.99967194
+mirai_ddos_ack,3737,DDoS,913,DDoS,0.9996076
+mirai_ddos_syn,13462,DDoS,919,DDoS,0.9996606
+mirai_ddos_syn,12507,DDoS,921,DDoS,0.9996655
+mirai_ddos_ack,3760,DDoS,925,DDoS,0.9987785
+mirai_ddos_ack,3559,DDoS,926,DDoS,0.99969304
+mirai_ddos_ack,3123,DDoS,936,DDoS,0.99983656
+mirai_ddos_syn,7015,DDoS,940,DDoS,0.9997924
+mirai_ddos_ack,2341,DDoS,941,DDoS,0.9996996
+mirai_ddos_ack,2615,DDoS,948,DDoS,0.9998348
+mirai_ddos_syn,11960,DDoS,955,DDoS,0.99973387
+mirai_ddos_syn,8523,DDoS,959,DDoS,0.99980575
+mirai_ddos_syn,9792,DDoS,960,DDoS,0.9998555
+mirai_ddos_syn,12025,DDoS,968,DDoS,0.99974006
+mirai_ddos_syn,5850,DDoS,971,DDoS,0.9997378
+mirai_ddos_syn,7326,DDoS,973,DDoS,0.9975459
+mirai_ddos_syn,4221,DDoS,975,DDoS,0.9997378
+mirai_ddos_syn,4647,DDoS,978,DDoS,0.9997956
+mirai_ddos_syn,9522,DDoS,984,DDoS,0.9997422
+mirai_ddos_ack,3612,DDoS,986,DDoS,0.99928516
+mirai_ddos_ack,3488,DDoS,989,DDoS,0.9996996
+mirai_ddos_ack,3721,DDoS,994,DDoS,0.9997055
+mirai_ddos_syn,4311,DDoS,996,DDoS,0.9998307
+mirai_ddos_syn,8173,DDoS,1006,DDoS,0.9990878
+mirai_ddos_syn,3568,DDoS,1008,DDoS,0.9998307
+mirai_ddos_syn,13177,DDoS,1016,DDoS,0.9996606
+mirai_ddos_syn,7302,DDoS,1018,DDoS,0.9997924
+mirai_ddos_syn,13521,DDoS,1019,DDoS,0.9996331
+mirai_ddos_syn,6976,DDoS,1021,DDoS,0.9997378
+mirai_ddos_ack,55,DDoS,1022,DDoS,0.9998286
+mirai_ddos_ack,2793,DDoS,1024,DDoS,0.9998412
+mirai_ddos_syn,10152,DDoS,1026,DDoS,0.99980265
+mirai_ddos_syn,5407,DDoS,1036,DDoS,0.9997693
+mirai_ddos_ack,3321,DDoS,1039,DDoS,0.9998348
+mirai_ddos_ack,3033,DDoS,1041,DDoS,0.99983656
+mirai_ddos_syn,4515,DDoS,1053,DDoS,0.9998307
+mirai_ddos_syn,6608,DDoS,1055,DDoS,0.9997956
+mirai_ddos_syn,8969,DDoS,1067,DDoS,0.9997402
+mirai_ddos_syn,14078,DDoS,1072,DDoS,0.99234736
+mirai_ddos_syn,3353,DDoS,1073,DDoS,0.9998196
+mirai_ddos_syn,8457,DDoS,1082,DDoS,0.9998191
+mirai_ddos_ack,52,DDoS,1084,DDoS,0.999824
+mirai_ddos_syn,14173,DDoS,1085,DDoS,0.99968636
+mirai_ddos_syn,4494,DDoS,1086,DDoS,0.9998307
+mirai_ddos_syn,12896,DDoS,1088,DDoS,0.999496
+mirai_ddos_ack,543,DDoS,1092,DDoS,0.9998399
+mirai_ddos_syn,6427,DDoS,1100,DDoS,0.9998307
+mirai_ddos_syn,7471,DDoS,1101,DDoS,0.9970018
+mirai_ddos_ack,3701,DDoS,1103,DDoS,0.9997093
+mirai_ddos_ack,3597,DDoS,1104,DDoS,0.9996996
+mirai_ddos_syn,4638,DDoS,1108,DDoS,0.9997924
+mirai_ddos_syn,7505,DDoS,1109,DDoS,0.99961096
+mirai_ddos_syn,9716,DDoS,1113,DDoS,0.999243
+mirai_ddos_syn,13836,DDoS,1115,DDoS,0.9995859
+mirai_ddos_syn,8289,DDoS,1117,DDoS,0.94995004
+mirai_ddos_syn,3296,DDoS,1120,DDoS,0.9998307
+mirai_ddos_syn,3587,DDoS,1122,DDoS,0.99845505
+mirai_ddos_syn,1539,DDoS,1123,DDoS,0.9997422
+mirai_ddos_syn,2450,DDoS,1130,DDoS,0.9996549
+mirai_ddos_ack,1141,DDoS,1133,DDoS,0.99984086
+mirai_ddos_ack,617,DDoS,1134,DDoS,0.99981445
+mirai_ddos_syn,5406,DDoS,1143,DDoS,0.9998307
+mirai_ddos_syn,11175,DDoS,1144,DDoS,0.9998274
+mirai_ddos_syn,5816,DDoS,1146,DDoS,0.9997956
+mirai_ddos_syn,2223,DDoS,1149,DDoS,0.9997992
+mirai_ddos_syn,3729,DDoS,1150,DDoS,0.9998196
+mirai_ddos_syn,2047,DDoS,1160,DDoS,0.9980995
+mirai_ddos_syn,2778,DDoS,1162,DDoS,0.9997286
+mirai_ddos_ack,3434,DDoS,1168,DDoS,0.8879004
+mirai_ddos_ack,2721,DDoS,1169,DDoS,0.99983656
+mirai_ddos_syn,6583,DDoS,1170,DDoS,0.9998307
+mirai_ddos_ack,1328,DDoS,1172,DDoS,0.99984086
+mirai_ddos_syn,2721,DDoS,1173,DDoS,0.99965346
+mirai_ddos_syn,2844,DDoS,1177,DDoS,0.99973375
+mirai_ddos_syn,12457,DDoS,1186,DDoS,0.99973315
+mirai_ddos_syn,6348,DDoS,1187,DDoS,0.9997956
+mirai_ddos_syn,1113,DDoS,1188,DDoS,0.9997422
+mirai_ddos_syn,13777,DDoS,1192,DDoS,0.9996606
+mirai_ddos_syn,9662,DDoS,1193,DDoS,0.9997993
+mirai_ddos_syn,13352,DDoS,1195,DDoS,0.9996493
+mirai_ddos_syn,12262,DDoS,1198,DDoS,0.99973315
+mirai_ddos_syn,10093,DDoS,1199,DDoS,0.99980265
+mirai_ddos_syn,931,DDoS,1203,DDoS,0.99985135
+mirai_ddos_syn,7167,DDoS,1207,DDoS,0.9997956
+mirai_ddos_syn,6928,DDoS,1211,DDoS,0.9997924
+mirai_ddos_syn,6586,DDoS,1213,DDoS,0.9998307
+mirai_ddos_syn,2169,DDoS,1214,DDoS,0.99985135
+mirai_ddos_syn,4712,DDoS,1215,DDoS,0.9997956
+mirai_ddos_syn,8837,DDoS,1221,DDoS,0.9996624
+mirai_ddos_syn,7181,DDoS,1225,DDoS,0.9997924
+mirai_ddos_syn,8356,DDoS,1229,DDoS,0.9998191
+mirai_ddos_syn,12092,DDoS,1233,DDoS,0.99973375
+mirai_ddos_syn,455,DDoS,1239,DDoS,0.9997993
+mirai_ddos_syn,8076,DDoS,1240,DDoS,0.9997918
+mirai_ddos_syn,9160,DDoS,1242,DDoS,0.9997993
+mirai_ddos_ack,2165,DDoS,1245,DDoS,0.999824
+mirai_ddos_ack,3281,DDoS,1248,DDoS,0.9996996
+mirai_ddos_syn,2643,DDoS,1251,DDoS,0.9996655
+mirai_ddos_syn,922,DDoS,1257,DDoS,0.9997608
+mirai_ddos_syn,6111,DDoS,1263,DDoS,0.9997378
+mirai_ddos_ack,1342,DDoS,1267,DDoS,0.9998399
+mirai_ddos_syn,7645,DDoS,1270,DDoS,0.9998196
+mirai_ddos_ack,2590,DDoS,1280,DDoS,0.9998348
+mirai_ddos_ack,2392,DDoS,1282,DDoS,0.9998412
+mirai_ddos_syn,7586,DDoS,1287,DDoS,0.99961096
+mirai_ddos_syn,4147,DDoS,1296,DDoS,0.9998307
+mirai_ddos_syn,13662,DDoS,1305,DDoS,0.99973303
+mirai_ddos_syn,9518,DDoS,1309,DDoS,0.9997422
+mirai_ddos_ack,3659,DDoS,1310,DDoS,0.9996996
+mirai_ddos_ack,1742,DDoS,1311,DDoS,0.9998286
+mirai_ddos_ack,2633,DDoS,1313,DDoS,0.99983656
+mirai_ddos_syn,8656,DDoS,1315,DDoS,0.99981254
+mirai_ddos_syn,14200,DDoS,1319,DDoS,0.99972767
+mirai_ddos_syn,3385,DDoS,1321,DDoS,0.9997378
+mirai_ddos_syn,8142,DDoS,1322,DDoS,0.9997918
+mirai_ddos_syn,11455,DDoS,1326,DDoS,0.9990903
+mirai_ddos_syn,7164,DDoS,1327,DDoS,0.9998196
+mirai_ddos_syn,4761,DDoS,1329,DDoS,0.9998307
+mirai_ddos_syn,3123,DDoS,1331,DDoS,0.99961096
+mirai_ddos_syn,14164,DDoS,1332,DDoS,0.9996606
+mirai_ddos_syn,8222,DDoS,1337,DDoS,0.99897385
+mirai_ddos_ack,648,DDoS,1339,DDoS,0.9998399
+mirai_ddos_ack,1592,DDoS,1342,DDoS,0.9998399
+mirai_ddos_syn,10383,DDoS,1345,DDoS,0.9997993
+mirai_ddos_syn,11517,DDoS,1346,DDoS,0.9998273
+mirai_ddos_syn,1914,DDoS,1348,DDoS,0.9997993
+mirai_ddos_syn,13227,DDoS,1352,DDoS,0.9996493
+mirai_ddos_syn,13883,DDoS,1354,DDoS,0.9996606
+mirai_ddos_ack,2729,DDoS,1363,DDoS,0.99983656
+mirai_ddos_syn,2210,DDoS,1367,DDoS,0.9997992
+mirai_ddos_syn,9831,DDoS,1368,DDoS,0.9997993
+mirai_ddos_syn,7542,DDoS,1369,DDoS,0.99961
+mirai_ddos_syn,14034,DDoS,1373,DDoS,0.9996606
+mirai_ddos_syn,10598,DDoS,1376,DDoS,0.99977344
+mirai_ddos_syn,10542,DDoS,1379,DDoS,0.99985135
+mirai_ddos_syn,9565,DDoS,1383,DDoS,0.9997422
+mirai_ddos_ack,3496,DDoS,1384,DDoS,0.9996996
+mirai_ddos_ack,1828,DDoS,1388,DDoS,0.9998286
+mirai_ddos_syn,8420,DDoS,1390,DDoS,0.9993457
+mirai_ddos_syn,4607,DDoS,1394,DDoS,0.9998307
+mirai_ddos_syn,14099,DDoS,1396,DDoS,0.9996606
+mirai_ddos_ack,1390,DDoS,1403,DDoS,0.9998399
+mirai_ddos_syn,9787,DDoS,1405,DDoS,0.9997993
+mirai_ddos_syn,4091,DDoS,1407,DDoS,0.9997924
+mirai_ddos_syn,8724,DDoS,1408,DDoS,0.99985135
+mirai_ddos_syn,12621,DDoS,1412,DDoS,0.9994616
+mirai_ddos_syn,2255,DDoS,1413,DDoS,0.99924266
+mirai_ddos_syn,1331,DDoS,1414,DDoS,0.9997993
+mirai_ddos_ack,1334,DDoS,1416,DDoS,0.9998399
+mirai_ddos_syn,11663,DDoS,1421,DDoS,0.9997992
+mirai_ddos_syn,6692,DDoS,1428,DDoS,0.9997924
+mirai_ddos_syn,13749,DDoS,1431,DDoS,0.99966884
+mirai_ddos_syn,7000,DDoS,1435,DDoS,0.9997378
+mirai_ddos_syn,12825,DDoS,1441,DDoS,0.9996549
+mirai_ddos_syn,5510,DDoS,1442,DDoS,0.9997693
+mirai_ddos_syn,12995,DDoS,1443,DDoS,0.99961096
+mirai_ddos_syn,5996,DDoS,1445,DDoS,0.9998307
+mirai_ddos_ack,1249,DDoS,1447,DDoS,0.9998399
+mirai_ddos_syn,11476,DDoS,1448,DDoS,0.9998234
+mirai_ddos_syn,6920,DDoS,1449,DDoS,0.9998307
+mirai_ddos_syn,9445,DDoS,1450,DDoS,0.9997422
+mirai_ddos_syn,7612,DDoS,1451,DDoS,0.9998196
+mirai_ddos_syn,14055,DDoS,1452,DDoS,0.9995216
+mirai_ddos_syn,2802,DDoS,1457,DDoS,0.99965346
+mirai_ddos_syn,1846,DDoS,1458,DDoS,0.9997993
+mirai_ddos_syn,3459,DDoS,1460,DDoS,0.9998307
+mirai_ddos_syn,12489,DDoS,1461,DDoS,0.99973315
+mirai_ddos_syn,7191,DDoS,1465,DDoS,0.9997378
+mirai_ddos_syn,322,DDoS,1466,DDoS,0.99980265
+mirai_ddos_syn,3316,DDoS,1469,DDoS,0.9997924
+mirai_ddos_syn,1312,DDoS,1470,DDoS,0.9997993
+mirai_ddos_syn,6359,DDoS,1471,DDoS,0.9998307
+mirai_ddos_syn,12660,DDoS,1478,DDoS,0.99966073
+mirai_ddos_ack,1083,DDoS,1479,DDoS,0.99982256
+mirai_ddos_syn,6206,DDoS,1485,DDoS,0.99975663
+mirai_ddos_syn,6758,DDoS,1491,DDoS,0.9997924
+mirai_ddos_syn,10662,DDoS,1499,DDoS,0.9997422
+mirai_ddos_ack,3745,DDoS,1503,DDoS,0.9848689
+mirai_ddos_syn,8200,DDoS,1504,DDoS,0.99897385
+mirai_ddos_syn,6030,DDoS,1506,DDoS,0.9998307
+mirai_ddos_ack,1039,DDoS,1511,DDoS,0.9998399
+mirai_ddos_syn,7599,DDoS,1520,DDoS,0.99961096
+mirai_ddos_syn,4709,DDoS,1525,DDoS,0.9997956
+mirai_ddos_syn,10089,DDoS,1527,DDoS,0.99980265
+mirai_ddos_syn,11009,DDoS,1529,DDoS,0.9998274
+mirai_ddos_ack,2833,DDoS,1532,DDoS,0.99983656
+mirai_ddos_syn,8586,DDoS,1533,DDoS,0.9997774
+mirai_ddos_syn,10216,DDoS,1535,DDoS,0.9998274
+mirai_ddos_ack,3346,DDoS,1539,DDoS,0.9997116
+mirai_ddos_syn,8829,DDoS,1544,DDoS,0.99985135
+mirai_ddos_syn,10131,DDoS,1548,DDoS,0.99980265
+mirai_ddos_ack,3399,DDoS,1549,DDoS,0.9997081
+mirai_ddos_syn,11570,DDoS,1550,DDoS,0.9998273
+mirai_ddos_syn,9407,DDoS,1554,DDoS,0.99977344
+mirai_ddos_syn,9021,DDoS,1556,DDoS,0.99982625
+mirai_ddos_syn,5443,DDoS,1558,DDoS,0.9998196
+mirai_ddos_syn,1272,DDoS,1563,DDoS,0.9997993
+mirai_ddos_ack,1726,DDoS,1564,DDoS,0.9998405
+mirai_ddos_syn,10797,DDoS,1570,DDoS,0.9998274
+mirai_ddos_ack,2363,DDoS,1573,DDoS,0.99536335
+mirai_ddos_syn,2764,DDoS,1574,DDoS,0.99901617
+mirai_ddos_syn,10104,DDoS,1577,DDoS,0.9998185
+mirai_ddos_syn,8233,DDoS,1581,DDoS,0.99897385
+mirai_ddos_syn,5583,DDoS,1588,DDoS,0.9997924
+mirai_ddos_syn,678,DDoS,1591,DDoS,0.9998274
+mirai_ddos_syn,391,DDoS,1598,DDoS,0.9997993
+mirai_ddos_ack,1377,DDoS,1599,DDoS,0.99984086
+mirai_ddos_syn,360,DDoS,1602,DDoS,0.9997993
+mirai_ddos_syn,6247,DDoS,1603,DDoS,0.9998196
+mirai_ddos_syn,9248,DDoS,1604,DDoS,0.9997993
+mirai_ddos_syn,10620,DDoS,1607,DDoS,0.9997422
+mirai_ddos_syn,8833,DDoS,1608,DDoS,0.9997422
+mirai_ddos_syn,6729,DDoS,1611,DDoS,0.9997378
+mirai_ddos_syn,11772,DDoS,1616,DDoS,0.99924266
+mirai_ddos_syn,8770,DDoS,1618,DDoS,0.9997919
+mirai_ddos_syn,13957,DDoS,1620,DDoS,0.9995937
+mirai_ddos_syn,5650,DDoS,1631,DDoS,0.9998196
+mirai_ddos_syn,14196,DDoS,1637,DDoS,0.9995859
+mirai_ddos_syn,8341,DDoS,1639,DDoS,0.9996636
+mirai_ddos_syn,448,DDoS,1641,DDoS,0.9997993
+mirai_ddos_syn,2436,DDoS,1643,DDoS,0.99973375
+mirai_ddos_syn,12907,DDoS,1645,DDoS,0.9996655
+mirai_ddos_ack,1554,DDoS,1650,DDoS,0.9998286
+mirai_ddos_ack,2057,DDoS,1651,DDoS,0.9998286
+mirai_ddos_syn,7149,DDoS,1656,DDoS,0.9998307
+mirai_ddos_syn,10335,DDoS,1659,DDoS,0.9998555
+mirai_ddos_syn,3515,DDoS,1660,DDoS,0.9998307
+mirai_ddos_ack,3133,DDoS,1661,DDoS,0.9998386
+mirai_ddos_ack,3652,DDoS,1662,DDoS,0.9996996
+mirai_ddos_ack,3234,DDoS,1663,DDoS,0.9998222
+mirai_ddos_syn,2429,DDoS,1664,DDoS,0.9997322
+mirai_ddos_syn,6747,DDoS,1666,DDoS,0.9998307
+http_dos,23516,DoS,1684,DoS,0.99980265
+http_dos,65562,DoS,1685,DoS,0.99972194
+http_dos,80714,DoS,1688,DoS,0.9998895
+http_dos,57653,DoS,1689,DoS,0.99989045
+http_dos,47358,DoS,1690,DoS,0.9996032
+http_dos,9052,DoS,1692,DoS,0.9998877
+http_dos,14319,DoS,1694,DoS,0.999887
+http_dos,11800,DoS,1695,DoS,0.99960345
+http_dos,36335,DoS,1696,DoS,0.9995509
+http_dos,37382,DoS,1701,DoS,0.99981016
+http_dos,48709,DoS,1705,DoS,0.9998691
+http_dos,47627,DoS,1706,DoS,0.99983656
+http_dos,64564,DoS,1711,DoS,0.9998635
+http_dos,22445,DoS,1712,DoS,0.99977475
+http_dos,47970,DoS,1713,DoS,0.9972435
+http_dos,33661,DoS,1715,DoS,0.9998487
+http_dos,3987,DoS,1716,DoS,0.99970657
+http_dos,19369,DoS,1717,DoS,0.9998877
+http_dos,82536,DoS,1718,DoS,0.9895
+http_dos,22934,DoS,1724,DoS,0.9994823
+http_dos,3198,DoS,1730,DoS,0.99986565
+http_dos,38821,DoS,1732,DoS,0.9997812
+http_dos,57189,DoS,1733,DoS,0.9997993
+http_dos,24360,DoS,1735,DoS,0.99554634
+http_dos,15901,DoS,1736,DoS,0.999887
+http_dos,60964,DoS,1737,DoS,0.9997869
+http_dos,62457,DoS,1738,DoS,0.99850214
+http_dos,73496,DoS,1740,DoS,0.99983335
+http_dos,19380,DoS,1743,DoS,0.9998877
+http_dos,42052,DoS,1746,DoS,0.99967945
+http_dos,47288,DoS,1753,DoS,0.99986243
+http_dos,67552,DoS,1760,DoS,0.9994355
+http_dos,39090,DoS,1765,DoS,0.99205726
+http_dos,55175,DoS,1773,DoS,0.9992384
+http_dos,32959,DoS,1776,DoS,0.9997322
+http_dos,25577,DoS,1777,DoS,0.9998808
+http_dos,30475,DoS,1781,DoS,0.9993605
+http_dos,1360,DoS,1782,DoS,0.99979967
+http_dos,59007,DoS,1783,DoS,0.9994048
+http_dos,18314,DoS,1784,DoS,0.99803
+http_dos,3463,DoS,1785,DoS,0.99818134
+http_dos,70262,DoS,1790,DoS,0.9998863
+http_dos,1879,DoS,1791,DoS,0.99633527
+http_dos,60419,DoS,1802,DoS,0.9988306
+http_dos,20809,DoS,1806,DoS,0.9998876
+http_dos,647,DoS,1807,DoS,0.9998317
+http_dos,550,DoS,1812,DoS,0.99984133
+http_dos,80446,DoS,1814,DoS,0.9998833
+http_dos,44855,DoS,1815,DoS,0.9996032
+http_dos,14219,DoS,1824,DoS,0.99986756
+http_dos,68446,DoS,1827,DoS,0.9998635
+http_dos,71060,DoS,1829,DoS,0.9996693
+http_dos,8602,DoS,1834,DoS,0.99984455
+http_dos,39507,DoS,1836,DoS,0.83867043
+http_dos,47340,DoS,1839,DoS,0.99960345
+http_dos,42019,DoS,1841,DoS,0.9996935
+http_dos,6790,DoS,1844,DoS,0.9995715
+http_dos,46214,DoS,1849,DoS,0.99960345
+http_dos,51156,DoS,1850,DoS,0.99845076
+http_dos,56128,DoS,1855,DoS,0.9980546
+http_dos,64339,DoS,1862,DoS,0.9998877
+http_dos,17617,DoS,1864,DoS,0.9998877
+http_dos,35920,DoS,1869,DoS,0.9997682
+http_dos,39168,DoS,1870,DoS,0.99977237
+http_dos,37447,DoS,1871,DoS,0.99960285
+http_dos,32009,DoS,1873,DoS,0.9998367
+http_dos,32107,DoS,1874,DoS,0.99986804
+http_dos,59966,DoS,1879,DoS,0.9998392
+http_dos,58207,DoS,1884,DoS,0.99818134
+http_dos,11372,DoS,1886,DoS,0.9982279
+http_dos,75196,DoS,1888,DoS,0.98208433
+http_dos,41477,DoS,1889,DoS,0.99983084
+http_dos,3311,DoS,1891,DoS,0.9997756
+http_dos,6359,DoS,1895,DoS,0.9988464
+http_dos,11174,DoS,1899,DoS,0.9995788
+http_dos,54578,DoS,1900,DoS,0.99915504
+http_dos,56865,DoS,1901,DoS,0.99983525
+http_dos,29463,DoS,1911,DoS,0.99491346
+http_dos,3892,DoS,1912,DoS,0.9996032
+http_dos,65753,DoS,1920,DoS,0.9997799
+http_dos,33017,DoS,1927,DoS,0.9979844
+http_dos,72937,DoS,1930,DoS,0.99957615
+http_dos,36843,DoS,1931,DoS,0.99958473
+http_dos,30116,DoS,1935,DoS,0.9998462
+http_dos,57001,DoS,1937,DoS,0.98208433
+http_dos,32230,DoS,1938,DoS,0.9998024
+http_dos,57860,DoS,1942,DoS,0.9899074
+http_dos,46830,DoS,1949,DoS,0.99964607
+http_dos,26713,DoS,1951,DoS,0.70931906
+http_dos,78401,DoS,1952,DoS,0.9998882
+http_dos,38836,DoS,1955,DoS,0.9989287
+http_dos,67291,DoS,1956,DoS,0.99617505
+http_dos,20328,DoS,1957,DoS,0.9997726
+http_dos,46033,DoS,1958,DoS,0.9997906
+http_dos,74540,DoS,1961,DoS,0.99981743
+http_dos,24742,DoS,1965,DoS,0.9996393
+http_dos,70721,DoS,1966,DoS,0.9995715
+http_dos,50676,DoS,1967,DoS,0.9998568
+http_dos,17660,DoS,1968,DoS,0.9998838
+http_dos,2089,DoS,1970,DoS,0.9974275
+http_dos,43802,DoS,1974,DoS,0.9998616
+http_dos,20542,DoS,1977,DoS,0.99971
+http_dos,53276,DoS,1987,DoS,0.999271
+http_dos,70760,DoS,1992,DoS,0.9995376
+http_dos,78811,DoS,1994,DoS,0.99908125
+http_dos,70935,DoS,1998,DoS,0.99818265
+http_dos,27636,DoS,2000,DoS,0.99982977
+http_dos,36201,DoS,2004,DoS,0.99983203
+http_dos,51714,DoS,2007,DoS,0.9998367
+http_dos,35483,DoS,2013,DoS,0.9998605
+http_dos,72106,DoS,2018,DoS,0.99972516
+http_dos,52647,DoS,2021,DoS,0.9998877
+http_dos,38678,DoS,2023,DoS,0.9997291
+http_dos,44315,DoS,2025,DoS,0.9963654
+http_dos,70774,DoS,2027,DoS,0.9981511
+http_dos,24321,DoS,2028,DoS,0.99878925
+http_dos,6055,DoS,2032,DoS,0.99986565
+http_dos,64642,DoS,2039,DoS,0.9963301
+http_dos,23340,DoS,2040,DoS,0.98868996
+http_dos,80444,DoS,2043,DoS,0.9995801
+http_dos,41357,DoS,2047,DoS,0.9998658
+http_dos,82775,DoS,2049,DoS,0.9781651
+http_dos,33863,DoS,2056,DoS,0.9996032
+http_dos,46274,DoS,2057,DoS,0.9996032
+http_dos,71886,DoS,2061,DoS,0.9997844
+http_dos,6266,DoS,2063,DoS,0.99983096
+http_dos,51966,DoS,2076,DoS,0.9998242
+http_dos,59434,DoS,2080,DoS,0.9998024
+http_dos,6078,DoS,2085,DoS,0.99986243
+http_dos,72900,DoS,2090,DoS,0.99562174
+http_dos,25268,DoS,2091,DoS,0.99960285
+http_dos,39606,DoS,2092,DoS,0.9997701
+http_dos,1750,DoS,2100,DoS,0.99985445
+http_dos,17426,DoS,2101,DoS,0.99971133
+http_dos,50736,DoS,2103,DoS,0.99988735
+http_dos,32564,DoS,2104,DoS,0.98635155
+http_dos,77802,DoS,2107,DoS,0.9997992
+http_dos,13849,DoS,2115,DoS,0.99953973
+http_dos,12296,DoS,2118,DoS,0.99988747
+http_dos,12230,DoS,2119,DoS,0.99988437
+http_dos,31452,DoS,2120,DoS,0.99770606
+http_dos,9399,DoS,2122,DoS,0.995086
+http_dos,82669,DoS,2126,DoS,0.99915504
+http_dos,37626,DoS,2134,DoS,0.9998869
+http_dos,64943,DoS,2135,DoS,0.99818134
+http_dos,80119,DoS,2139,DoS,0.9998877
+http_dos,42939,DoS,2142,DoS,0.9991554
+http_dos,13938,DoS,2148,DoS,0.99988353
+http_dos,31872,DoS,2151,DoS,0.99712026
+http_dos,56483,DoS,2159,DoS,0.99818134
+http_dos,59780,DoS,2166,DoS,0.9998037
+http_dos,57705,DoS,2168,DoS,0.9986871
+http_dos,71796,DoS,2171,DoS,0.9985293
+http_dos,31982,DoS,2173,DoS,0.999848
+http_dos,32538,DoS,2175,DoS,0.9998042
+http_dos,74254,DoS,2177,DoS,0.9933074
+http_dos,17213,DoS,2182,DoS,0.99985194
+http_dos,82944,DoS,2184,DoS,0.9697327
+http_dos,20370,DoS,2186,DoS,0.99982965
+http_dos,22544,DoS,2187,DoS,0.9998869
+http_dos,60483,DoS,2191,DoS,0.99915504
+http_dos,21325,DoS,2194,DoS,0.99884015
+http_dos,64374,DoS,2199,DoS,0.99985194
+http_dos,53126,DoS,2200,DoS,0.9994018
+http_dos,34705,DoS,2201,DoS,0.9962658
+http_dos,22623,DoS,2202,DoS,0.9997757
+http_dos,6271,DoS,2211,DoS,0.99983096
+http_dos,50508,DoS,2213,DoS,0.9998796
+http_dos,2255,DoS,2215,DoS,0.99984133
+http_dos,33841,DoS,2217,DoS,0.99980265
+http_dos,41571,DoS,2221,DoS,0.9995788
+http_dos,48699,DoS,2222,DoS,0.999884
+http_dos,49711,DoS,2224,DoS,0.99818265
+http_dos,13632,DoS,2225,DoS,0.9998528
+http_dos,29072,DoS,2226,DoS,0.99986315
+http_dos,66510,DoS,2233,DoS,0.9998797
+http_dos,78755,DoS,2235,DoS,0.99981064
+http_dos,13815,DoS,2240,DoS,0.99960285
+http_dos,5413,DoS,2244,DoS,0.9998317
+http_dos,77935,DoS,2250,DoS,0.9975926
+http_dos,82930,DoS,2252,DoS,0.99818265
+http_dos,79354,DoS,2259,DoS,0.99229115
+http_dos,69835,DoS,2261,DoS,0.99960285
+http_dos,44459,DoS,2264,DoS,0.9995065
+http_dos,26704,DoS,2269,DoS,0.99965405
+http_dos,43993,DoS,2272,DoS,0.99986124
+http_dos,7957,DoS,2274,DoS,0.9993857
+http_dos,64696,DoS,2276,DoS,0.9998635
+http_dos,27398,DoS,2277,DoS,0.9998877
+http_dos,10633,DoS,2282,DoS,0.99986994
+http_dos,18243,DoS,2283,DoS,0.9995454
+http_dos,7826,DoS,2285,DoS,0.99947244
+http_dos,13018,DoS,2296,DoS,0.9993923
+http_dos,11319,DoS,2299,DoS,0.9981511
+http_dos,31901,DoS,2304,DoS,0.5457825
+http_dos,42023,DoS,2305,DoS,0.9785257
+http_dos,63335,DoS,2308,DoS,0.99938977
+http_dos,65452,DoS,2316,DoS,0.9997656
+http_dos,67779,DoS,2317,DoS,0.9998387
+http_dos,8870,DoS,2318,DoS,0.99985135
+http_dos,32260,DoS,2320,DoS,0.99970704
+http_dos,37205,DoS,2321,DoS,0.99901557
+http_dos,26896,DoS,2326,DoS,0.99852353
+http_dos,55557,DoS,2330,DoS,0.99977535
+http_dos,64683,DoS,2331,DoS,0.9998323
+http_dos,28837,DoS,2333,DoS,0.99960285
+http_dos,58098,DoS,2334,DoS,0.9998684
+http_dos,72729,DoS,2340,DoS,0.9994917
+http_dos,24903,DoS,2343,DoS,0.70931906
+http_dos,56461,DoS,2344,DoS,0.9998431
+http_dos,27176,DoS,2346,DoS,0.99960285
+http_dos,69525,DoS,2348,DoS,0.99982303
+http_dos,61373,DoS,2350,DoS,0.99341375
+http_dos,42933,DoS,2352,DoS,0.9991554
+http_dos,81500,DoS,2353,DoS,0.9998472
+http_dos,21274,DoS,2355,DoS,0.9968478
+http_dos,39790,DoS,2365,DoS,0.9308937
+http_dos,64733,DoS,2371,DoS,0.99982685
+http_dos,30324,DoS,2372,DoS,0.9993605
+http_dos,15542,DoS,2374,DoS,0.9997986
+http_dos,42775,DoS,2376,DoS,0.9998872
+http_dos,29582,DoS,2379,DoS,0.9984819
+http_dos,41326,DoS,2380,DoS,0.9998584
+http_dos,22829,DoS,2382,DoS,0.99631554
+http_dos,34329,DoS,2383,DoS,0.9963266
+http_dos,83229,DoS,2385,DoS,0.9994048
+http_dos,5377,DoS,2386,DoS,0.99980086
+http_dos,56639,DoS,2390,DoS,0.9998889
+http_dos,62564,DoS,2391,DoS,0.99944454
+http_dos,61267,DoS,2392,DoS,0.9998586
+http_dos,42015,DoS,2395,DoS,0.9917681
+http_dos,68718,DoS,2398,DoS,0.99818295
+http_dos,27923,DoS,2399,DoS,0.9995454
+http_dos,77271,DoS,2404,DoS,0.994919
+http_dos,65738,DoS,2405,DoS,0.99984694
+http_dos,32852,DoS,2406,DoS,0.9846564
+http_dos,37619,DoS,2413,DoS,0.99960285
+http_dos,19825,DoS,2419,DoS,0.99818534
+http_dos,46515,DoS,2426,DoS,0.9998056
+http_dos,1913,DoS,2430,DoS,0.99491346
+http_dos,33207,DoS,2432,DoS,0.99818534
+http_dos,23987,DoS,2434,DoS,0.9998684
+http_dos,30835,DoS,2439,DoS,0.9998877
+http_dos,14082,DoS,2442,DoS,0.9998894
+http_dos,28856,DoS,2445,DoS,0.99960285
+http_dos,65612,DoS,2447,DoS,0.9991289
+http_dos,31472,DoS,2451,DoS,0.99981266
+http_dos,83500,DoS,2455,DoS,0.7729579
+http_dos,68676,DoS,2456,DoS,0.999848
+http_dos,1488,DoS,2460,DoS,0.9998702
+http_dos,35831,DoS,2462,DoS,0.99982697
+http_dos,21145,DoS,2466,DoS,0.99056363
+information_gathering,727102,Reconnaissance,2471,Reconnaissance,0.99978787
+information_gathering,767202,Reconnaissance,2477,Reconnaissance,0.9997814
+information_gathering,293202,Reconnaissance,2478,Reconnaissance,0.99978787
+information_gathering,756302,Reconnaissance,2479,Reconnaissance,0.99978787
+information_gathering,862902,Reconnaissance,2481,Reconnaissance,0.99982196
+information_gathering,784902,Reconnaissance,2482,Reconnaissance,0.99978787
+information_gathering,97802,Reconnaissance,2483,Reconnaissance,0.999811
+information_gathering,233502,Reconnaissance,2486,Reconnaissance,0.99978787
+information_gathering,735002,Reconnaissance,2487,Reconnaissance,0.99978465
+information_gathering,392402,Reconnaissance,2489,Reconnaissance,0.99981135
+information_gathering,277302,Reconnaissance,2490,Reconnaissance,0.99978787
+information_gathering,896202,Reconnaissance,2492,Reconnaissance,0.9998178
+information_gathering,335502,Reconnaissance,2493,Reconnaissance,0.99978787
+information_gathering,236002,Reconnaissance,2497,Reconnaissance,0.99978787
+information_gathering,669502,Reconnaissance,2502,Reconnaissance,0.9997008
+information_gathering,502802,Reconnaissance,2505,Reconnaissance,0.9997651
+information_gathering,895802,Reconnaissance,2506,Reconnaissance,0.99971455
+information_gathering,989302,Reconnaissance,2507,Reconnaissance,0.9998006
+information_gathering,153602,Reconnaissance,2513,Reconnaissance,0.99971145
+information_gathering,648702,Reconnaissance,2519,Reconnaissance,0.99970883
+information_gathering,452202,Reconnaissance,2522,Reconnaissance,0.99971145
+information_gathering,156002,Reconnaissance,2528,Reconnaissance,0.99971145
+information_gathering,835902,Reconnaissance,2532,Reconnaissance,0.9998135
+information_gathering,513302,Reconnaissance,2534,Reconnaissance,0.9998
+information_gathering,37302,Reconnaissance,2536,Reconnaissance,0.9994671
+information_gathering,440002,Reconnaissance,2538,Reconnaissance,0.99971205
+information_gathering,281902,Reconnaissance,2541,Reconnaissance,0.99978787
+information_gathering,684502,Reconnaissance,2542,Reconnaissance,0.9998155
+information_gathering,238802,Reconnaissance,2543,Reconnaissance,0.99978787
+information_gathering,28602,Reconnaissance,2544,Reconnaissance,0.9994609
+information_gathering,209302,Reconnaissance,2546,Reconnaissance,0.99977916
+information_gathering,527402,Reconnaissance,2548,Reconnaissance,0.99976045
+information_gathering,501402,Reconnaissance,2550,Reconnaissance,0.99985135
+information_gathering,901902,Reconnaissance,2552,Reconnaissance,0.9998186
+information_gathering,270902,Reconnaissance,2554,Reconnaissance,0.99978787
+information_gathering,914602,Reconnaissance,2555,Reconnaissance,0.9997061
+information_gathering,21002,Reconnaissance,2556,Reconnaissance,0.99949694
+information_gathering,784602,Reconnaissance,2558,Reconnaissance,0.99978787
+information_gathering,780302,Reconnaissance,2559,Reconnaissance,0.99978787
+information_gathering,364902,Reconnaissance,2560,Reconnaissance,0.99978787
+information_gathering,151902,Reconnaissance,2568,Reconnaissance,0.99979717
+information_gathering,353402,Reconnaissance,2572,Reconnaissance,0.99978787
+information_gathering,987902,Reconnaissance,2573,Reconnaissance,0.9997837
+information_gathering,997602,Reconnaissance,2579,Reconnaissance,0.9998006
+information_gathering,425902,Reconnaissance,2580,Reconnaissance,0.99983585
+information_gathering,951102,Reconnaissance,2585,Reconnaissance,0.9998161
+information_gathering,966402,Reconnaissance,2587,Reconnaissance,0.9998129
+information_gathering,849702,Reconnaissance,2592,Reconnaissance,0.99979717
+information_gathering,956002,Reconnaissance,2594,Reconnaissance,0.9998129
+information_gathering,41602,Reconnaissance,2601,Reconnaissance,0.9994671
+information_gathering,112902,Reconnaissance,2604,Reconnaissance,0.999821
+information_gathering,58502,Reconnaissance,2607,Reconnaissance,0.9994665
+information_gathering,845202,Reconnaissance,2611,Reconnaissance,0.99971145
+information_gathering,123102,Reconnaissance,2612,Reconnaissance,0.99979585
+information_gathering,693902,Reconnaissance,2617,Reconnaissance,0.9998431
+information_gathering,874202,Reconnaissance,2618,Reconnaissance,0.9998166
+information_gathering,453902,Reconnaissance,2622,Reconnaissance,0.99971145
+information_gathering,690002,Reconnaissance,2630,Reconnaissance,0.99981445
+information_gathering,302,Reconnaissance,2633,Reconnaissance,0.99931943
+information_gathering,372902,Reconnaissance,2634,Reconnaissance,0.99978787
+information_gathering,323902,Reconnaissance,2637,Reconnaissance,0.99978787
+information_gathering,701202,Reconnaissance,2639,Reconnaissance,0.99981433
+information_gathering,274102,Reconnaissance,2642,Reconnaissance,0.99978787
+information_gathering,695002,Reconnaissance,2644,Reconnaissance,0.9998111
+information_gathering,803202,Reconnaissance,2646,Reconnaissance,0.99978787
+information_gathering,129602,Reconnaissance,2648,Reconnaissance,0.9998047
+information_gathering,402102,Reconnaissance,2651,Reconnaissance,0.99979883
+information_gathering,378302,Reconnaissance,2653,Reconnaissance,0.99978787
+information_gathering,336502,Reconnaissance,2655,Reconnaissance,0.99978787
+information_gathering,227802,Reconnaissance,2660,Reconnaissance,0.99978787
+information_gathering,634302,Reconnaissance,2670,Reconnaissance,0.99979585
+information_gathering,280802,Reconnaissance,2676,Reconnaissance,0.99978787
+information_gathering,587102,Reconnaissance,2677,Reconnaissance,0.9998348
+information_gathering,532102,Reconnaissance,2680,Reconnaissance,0.99970967
+information_gathering,797102,Reconnaissance,2684,Reconnaissance,0.99978787
+information_gathering,592802,Reconnaissance,2686,Reconnaissance,0.9994954
+information_gathering,109602,Reconnaissance,2694,Reconnaissance,0.9998123
+information_gathering,376402,Reconnaissance,2697,Reconnaissance,0.99978787
+information_gathering,749602,Reconnaissance,2708,Reconnaissance,0.9997814
+information_gathering,176602,Reconnaissance,2709,Reconnaissance,0.99979717
+information_gathering,24802,Reconnaissance,2711,Reconnaissance,0.9994671
+information_gathering,652102,Reconnaissance,2721,Reconnaissance,0.99972254
+information_gathering,1021302,Reconnaissance,2722,Reconnaissance,0.9998006
+information_gathering,1020402,Reconnaissance,2728,Reconnaissance,0.99978346
+information_gathering,277202,Reconnaissance,2729,Reconnaissance,0.99978787
+information_gathering,799302,Reconnaissance,2735,Reconnaissance,0.99978787
+information_gathering,412302,Reconnaissance,2736,Reconnaissance,0.99981385
+information_gathering,947502,Reconnaissance,2739,Reconnaissance,0.9998006
+information_gathering,947102,Reconnaissance,2740,Reconnaissance,0.9997136
+information_gathering,218602,Reconnaissance,2742,Reconnaissance,0.9997814
+information_gathering,892502,Reconnaissance,2743,Reconnaissance,0.99981827
+information_gathering,261902,Reconnaissance,2751,Reconnaissance,0.999783
+information_gathering,188702,Reconnaissance,2753,Reconnaissance,0.9997669
+information_gathering,495702,Reconnaissance,2755,Reconnaissance,0.99984753
+information_gathering,895302,Reconnaissance,2758,Reconnaissance,0.99981064
+information_gathering,542302,Reconnaissance,2762,Reconnaissance,0.99981767
+information_gathering,237202,Reconnaissance,2764,Reconnaissance,0.99978787
+information_gathering,480702,Reconnaissance,2765,Reconnaissance,0.9997291
+information_gathering,768302,Reconnaissance,2768,Reconnaissance,0.99984753
+information_gathering,143002,Reconnaissance,2776,Reconnaissance,0.9997118
+information_gathering,342102,Reconnaissance,2778,Reconnaissance,0.99978787
+information_gathering,937402,Reconnaissance,2779,Reconnaissance,0.9998161
+information_gathering,648102,Reconnaissance,2780,Reconnaissance,0.99980944
+information_gathering,148202,Reconnaissance,2783,Reconnaissance,0.9997303
+information_gathering,22202,Reconnaissance,2784,Reconnaissance,0.9994672
+information_gathering,708502,Reconnaissance,2791,Reconnaissance,0.99963593
+information_gathering,279302,Reconnaissance,2796,Reconnaissance,0.99978787
+information_gathering,402502,Reconnaissance,2799,Reconnaissance,0.99980766
+information_gathering,762502,Reconnaissance,2800,Reconnaissance,0.99978787
+information_gathering,669602,Reconnaissance,2806,Reconnaissance,0.9997079
+information_gathering,548802,Reconnaissance,2807,Reconnaissance,0.99980956
+information_gathering,535002,Reconnaissance,2808,Reconnaissance,0.9998159
+information_gathering,70302,Reconnaissance,2809,Reconnaissance,0.9997092
+information_gathering,701702,Reconnaissance,2810,Reconnaissance,0.99979824
+information_gathering,889802,Reconnaissance,2814,Reconnaissance,0.99982184
+information_gathering,831302,Reconnaissance,2815,Reconnaissance,0.9997254
+information_gathering,960802,Reconnaissance,2819,Reconnaissance,0.9998369
+information_gathering,659802,Reconnaissance,2826,Reconnaissance,0.99979717
+information_gathering,201502,Reconnaissance,2829,Reconnaissance,0.9987233
+information_gathering,40802,Reconnaissance,2832,Reconnaissance,0.99946755
+information_gathering,62002,Reconnaissance,2837,Reconnaissance,0.9997086
+information_gathering,626302,Reconnaissance,2840,Reconnaissance,0.9997943
+information_gathering,921502,Reconnaissance,2842,Reconnaissance,0.9996915
+information_gathering,55702,Reconnaissance,2851,Reconnaissance,0.9994672
+information_gathering,855402,Reconnaissance,2853,Reconnaissance,0.99980766
+information_gathering,846202,Reconnaissance,2857,Reconnaissance,0.9998104
+information_gathering,942602,Reconnaissance,2858,Reconnaissance,0.9998128
+information_gathering,511402,Reconnaissance,2863,Reconnaissance,0.99975735
+information_gathering,1015102,Reconnaissance,2872,Reconnaissance,0.9997925
+information_gathering,786002,Reconnaissance,2873,Reconnaissance,0.99978787
+information_gathering,129102,Reconnaissance,2876,Reconnaissance,0.9993105
+information_gathering,140602,Reconnaissance,2878,Reconnaissance,0.9997249
+information_gathering,729502,Reconnaissance,2879,Reconnaissance,0.9997814
+information_gathering,750902,Reconnaissance,2881,Reconnaissance,0.99978787
+information_gathering,291502,Reconnaissance,2885,Reconnaissance,0.99978787
+information_gathering,403002,Reconnaissance,2889,Reconnaissance,0.99971145
+information_gathering,53902,Reconnaissance,2895,Reconnaissance,0.9997342
+information_gathering,457902,Reconnaissance,2900,Reconnaissance,0.99971145
+information_gathering,687102,Reconnaissance,2902,Reconnaissance,0.9998062
+information_gathering,141502,Reconnaissance,2903,Reconnaissance,0.99979717
+information_gathering,179602,Reconnaissance,2911,Reconnaissance,0.9997008
+information_gathering,853502,Reconnaissance,2912,Reconnaissance,0.99981433
+information_gathering,322602,Reconnaissance,2915,Reconnaissance,0.99978787
+information_gathering,406302,Reconnaissance,2917,Reconnaissance,0.9997079
+information_gathering,850502,Reconnaissance,2923,Reconnaissance,0.99971145
+information_gathering,330602,Reconnaissance,2925,Reconnaissance,0.99978787
+information_gathering,676402,Reconnaissance,2930,Reconnaissance,0.99981385
+information_gathering,525202,Reconnaissance,2934,Reconnaissance,0.99980325
+information_gathering,185902,Reconnaissance,2935,Reconnaissance,0.9997751
+information_gathering,726802,Reconnaissance,2936,Reconnaissance,0.9997825
+information_gathering,284302,Reconnaissance,2937,Reconnaissance,0.99978787
+information_gathering,105002,Reconnaissance,2941,Reconnaissance,0.99981874
+information_gathering,858402,Reconnaissance,2944,Reconnaissance,0.9998111
+information_gathering,377502,Reconnaissance,2945,Reconnaissance,0.99978787
+information_gathering,616002,Reconnaissance,2948,Reconnaissance,0.99979585
+information_gathering,690402,Reconnaissance,2955,Reconnaissance,0.9998129
+information_gathering,222302,Reconnaissance,2957,Reconnaissance,0.99978787
+information_gathering,167702,Reconnaissance,2965,Reconnaissance,0.9997751
+information_gathering,793502,Reconnaissance,2967,Reconnaissance,0.99978787
+information_gathering,153902,Reconnaissance,2972,Reconnaissance,0.99980026
+information_gathering,646802,Reconnaissance,2973,Reconnaissance,0.9998109
+information_gathering,491302,Reconnaissance,2975,Reconnaissance,0.99980325
+information_gathering,800202,Reconnaissance,2982,Reconnaissance,0.99978787
+information_gathering,422502,Reconnaissance,2987,Reconnaissance,0.9996183
+information_gathering,66702,Reconnaissance,2988,Reconnaissance,0.9997086
+information_gathering,71002,Reconnaissance,2990,Reconnaissance,0.99981755
+information_gathering,390102,Reconnaissance,2991,Reconnaissance,0.9997079
+information_gathering,379902,Reconnaissance,2993,Reconnaissance,0.99978787
+information_gathering,612102,Reconnaissance,2994,Reconnaissance,0.99981445
+information_gathering,769002,Reconnaissance,2996,Reconnaissance,0.99984753
+information_gathering,699202,Reconnaissance,2998,Reconnaissance,0.9997751
+information_gathering,520502,Reconnaissance,2999,Reconnaissance,0.99981207
+information_gathering,1012502,Reconnaissance,3002,Reconnaissance,0.9998006
+information_gathering,584102,Reconnaissance,3006,Reconnaissance,0.99971265
+information_gathering,464802,Reconnaissance,3009,Reconnaissance,0.9998166
+information_gathering,8102,Reconnaissance,3013,Reconnaissance,0.99940753
+information_gathering,435502,Reconnaissance,3018,Reconnaissance,0.99971145
+information_gathering,487602,Reconnaissance,3023,Reconnaissance,0.9997731
+information_gathering,844702,Reconnaissance,3026,Reconnaissance,0.999811
+information_gathering,779602,Reconnaissance,3027,Reconnaissance,0.99978787
+information_gathering,912202,Reconnaissance,3032,Reconnaissance,0.99975353
+information_gathering,6502,Reconnaissance,3033,Reconnaissance,0.99946755
+information_gathering,553102,Reconnaissance,3034,Reconnaissance,0.99979204
+information_gathering,47302,Reconnaissance,3037,Reconnaissance,0.99946755
+information_gathering,447602,Reconnaissance,3043,Reconnaissance,0.99983585
+information_gathering,721402,Reconnaissance,3044,Reconnaissance,0.99978787
+information_gathering,678002,Reconnaissance,3045,Reconnaissance,0.9997751
+information_gathering,165502,Reconnaissance,3046,Reconnaissance,0.99979717
+information_gathering,992802,Reconnaissance,3050,Reconnaissance,0.9997925
+information_gathering,676702,Reconnaissance,3053,Reconnaissance,0.9998129
+information_gathering,240002,Reconnaissance,3055,Reconnaissance,0.99978787
+information_gathering,747702,Reconnaissance,3056,Reconnaissance,0.99978787
+information_gathering,460302,Reconnaissance,3061,Reconnaissance,0.9998167
+information_gathering,749802,Reconnaissance,3062,Reconnaissance,0.9997814
+information_gathering,736802,Reconnaissance,3063,Reconnaissance,0.999783
+information_gathering,465102,Reconnaissance,3064,Reconnaissance,0.9997292
+information_gathering,748902,Reconnaissance,3068,Reconnaissance,0.99978787
+information_gathering,259502,Reconnaissance,3069,Reconnaissance,0.99978465
+information_gathering,831502,Reconnaissance,3071,Reconnaissance,0.999811
+information_gathering,94902,Reconnaissance,3075,Reconnaissance,0.9998047
+information_gathering,55402,Reconnaissance,3076,Reconnaissance,0.99946815
+information_gathering,655602,Reconnaissance,3085,Reconnaissance,0.99979585
+information_gathering,423302,Reconnaissance,3086,Reconnaissance,0.99971205
+information_gathering,23002,Reconnaissance,3089,Reconnaissance,0.99940753
+information_gathering,672702,Reconnaissance,3094,Reconnaissance,0.9998111
+information_gathering,648902,Reconnaissance,3095,Reconnaissance,0.99982005
+information_gathering,271702,Reconnaissance,3096,Reconnaissance,0.99978787
+information_gathering,706502,Reconnaissance,3097,Reconnaissance,0.9998129
+information_gathering,272902,Reconnaissance,3098,Reconnaissance,0.99978787
+information_gathering,189702,Reconnaissance,3101,Reconnaissance,0.99980456
+information_gathering,888802,Reconnaissance,3103,Reconnaissance,0.99981827
+information_gathering,946902,Reconnaissance,3106,Reconnaissance,0.9998159
+information_gathering,958702,Reconnaissance,3108,Reconnaissance,0.9998128
+information_gathering,21402,Reconnaissance,3111,Reconnaissance,0.99946815
+information_gathering,347702,Reconnaissance,3119,Reconnaissance,0.99978787
+information_gathering,840002,Reconnaissance,3122,Reconnaissance,0.9998111
+information_gathering,299702,Reconnaissance,3126,Reconnaissance,0.99978787
+information_gathering,334002,Reconnaissance,3133,Reconnaissance,0.99978787
+information_gathering,1005802,Reconnaissance,3138,Reconnaissance,0.9997837
+information_gathering,104202,Reconnaissance,3144,Reconnaissance,0.9998109
+information_gathering,638202,Reconnaissance,3153,Reconnaissance,0.99981385
+information_gathering,292902,Reconnaissance,3158,Reconnaissance,0.99978787
+information_gathering,995702,Reconnaissance,3164,Reconnaissance,0.99979144
+information_gathering,456602,Reconnaissance,3165,Reconnaissance,0.99971145
+information_gathering,392002,Reconnaissance,3167,Reconnaissance,0.9997303
+information_gathering,557102,Reconnaissance,3169,Reconnaissance,0.9997991
+information_gathering,518602,Reconnaissance,3170,Reconnaissance,0.99975735
+information_gathering,711602,Reconnaissance,3171,Reconnaissance,0.99981385
+information_gathering,751702,Reconnaissance,3173,Reconnaissance,0.99978465
+information_gathering,599802,Reconnaissance,3175,Reconnaissance,0.9998128
+information_gathering,378902,Reconnaissance,3176,Reconnaissance,0.99978787
+information_gathering,1010902,Reconnaissance,3181,Reconnaissance,0.9998006
+information_gathering,138402,Reconnaissance,3188,Reconnaissance,0.9997304
+information_gathering,204002,Reconnaissance,3190,Reconnaissance,0.9997079
+information_gathering,459402,Reconnaissance,3195,Reconnaissance,0.9998166
+information_gathering,951702,Reconnaissance,3196,Reconnaissance,0.9998161
+information_gathering,750602,Reconnaissance,3205,Reconnaissance,0.99978787
+information_gathering,566102,Reconnaissance,3207,Reconnaissance,0.99983215
+information_gathering,957402,Reconnaissance,3209,Reconnaissance,0.9997991
+information_gathering,250702,Reconnaissance,3210,Reconnaissance,0.99978787
+information_gathering,821902,Reconnaissance,3216,Reconnaissance,0.99978787
+information_gathering,415902,Reconnaissance,3221,Reconnaissance,0.99971145
+information_gathering,551702,Reconnaissance,3222,Reconnaissance,0.9997321
+information_gathering,957002,Reconnaissance,3224,Reconnaissance,0.9998128
+information_gathering,759102,Reconnaissance,3227,Reconnaissance,0.99978787
+information_gathering,1018002,Reconnaissance,3228,Reconnaissance,0.9997837
+information_gathering,267402,Reconnaissance,3235,Reconnaissance,0.99978787
+information_gathering,419702,Reconnaissance,3246,Reconnaissance,0.99979717
+information_gathering,129502,Reconnaissance,3247,Reconnaissance,0.9998233
+information_gathering,852502,Reconnaissance,3257,Reconnaissance,0.99981433
+information_gathering,597502,Reconnaissance,3258,Reconnaissance,0.99970967
+information_gathering,381302,Reconnaissance,3261,Reconnaissance,0.99978787
+information_gathering,563902,Reconnaissance,3265,Reconnaissance,0.99980956

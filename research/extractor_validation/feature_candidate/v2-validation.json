@@ -1,0 +1,277 @@
+{
+  "checks": 19,
+  "passed": 19,
+  "failed": 0,
+  "csv_sha256": {
+    "known": "acdb3a454450fd56ed491204d2946b8428cae81a951ae4afdb4d97df7c024b6a",
+    "asymmetric": "361243b7e5ebd0c72294ab2ea10327f33ca088f15ec13759e39f11a2bd845591"
+  },
+  "results": [
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Packet Length Mean",
+      "expected": 2.5,
+      "actual": 2.5,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Packet Length Std",
+      "expected": 1.2909944487358056,
+      "actual": 1.2909944487358056,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Packet Length Variance",
+      "expected": 1.6666666666666667,
+      "actual": 1.6666666666666667,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Average Packet Size",
+      "expected": 2.5,
+      "actual": 2.5,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Fwd Act Data Pkts",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Down/Up Ratio",
+      "expected": 1,
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Packet Length Mean",
+      "expected": 2.25,
+      "actual": 2.25,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Packet Length Std",
+      "expected": 1.707825127659933,
+      "actual": 1.707825127659933,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Packet Length Variance",
+      "expected": 2.9166666666666665,
+      "actual": 2.9166666666666665,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Average Packet Size",
+      "expected": 2.25,
+      "actual": 2.25,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Fwd Act Data Pkts",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Down/Up Ratio",
+      "expected": 1,
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "fixture": "known",
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Bwd PSH Flags",
+      "expected": 1,
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "fixture": "asymmetric",
+      "flow": [
+        "192.0.2.20",
+        "53000",
+        "198.51.100.20",
+        "53",
+        "17"
+      ],
+      "feature": "Packet Length Mean",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "fixture": "asymmetric",
+      "flow": [
+        "192.0.2.20",
+        "53000",
+        "198.51.100.20",
+        "53",
+        "17"
+      ],
+      "feature": "Packet Length Std",
+      "expected": 1,
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "fixture": "asymmetric",
+      "flow": [
+        "192.0.2.20",
+        "53000",
+        "198.51.100.20",
+        "53",
+        "17"
+      ],
+      "feature": "Packet Length Variance",
+      "expected": 1,
+      "actual": 1.0,
+      "passed": true
+    },
+    {
+      "fixture": "asymmetric",
+      "flow": [
+        "192.0.2.20",
+        "53000",
+        "198.51.100.20",
+        "53",
+        "17"
+      ],
+      "feature": "Average Packet Size",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "fixture": "asymmetric",
+      "flow": [
+        "192.0.2.20",
+        "53000",
+        "198.51.100.20",
+        "53",
+        "17"
+      ],
+      "feature": "Fwd Act Data Pkts",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "fixture": "asymmetric",
+      "flow": [
+        "192.0.2.20",
+        "53000",
+        "198.51.100.20",
+        "53",
+        "17"
+      ],
+      "feature": "Down/Up Ratio",
+      "expected": 0.5,
+      "actual": 0.5,
+      "passed": true
+    }
+  ]
+}

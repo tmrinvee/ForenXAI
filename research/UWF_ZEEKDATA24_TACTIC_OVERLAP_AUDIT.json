@@ -1,0 +1,65 @@
+{
+  "source_file": "datasets/UWF-ZeekData24/2024-03-17_week.published.snappy.parquet",
+  "source_bytes": 27802118,
+  "source_sha256": "97dda852f7240375ec76afcfc96964b4edcda3516ebc0f45a9cd92ae60319f63",
+  "source_rows": 378821,
+  "publisher_tactic_counts": {
+    "Credential Access": 341945,
+    "Reconnaissance": 24233,
+    "Initial Access": 4602,
+    "Defense Evasion": 2591,
+    "Persistence": 2591,
+    "Privilege Escalation": 2591,
+    "Exfiltration": 268
+  },
+  "exfiltration_rows": 268,
+  "exfiltration_rows_with_missing_uid": 0,
+  "exfiltration_distinct_nonmissing_uid": 268,
+  "exfiltration_technique_counts": {
+    "T1048": 268
+  },
+  "exfiltration_binary_label_counts": {
+    "True": 268
+  },
+  "other_tactic_rows_sharing_exfil_uid": {
+    "Defense Evasion": 268,
+    "Initial Access": 268,
+    "Persistence": 268,
+    "Privilege Escalation": 268,
+    "Reconnaissance": 64
+  },
+  "exfil_uid_counts_also_seen_with_other_tactics": {
+    "Defense Evasion": 268,
+    "Initial Access": 268,
+    "Persistence": 268,
+    "Privilege Escalation": 268,
+    "Reconnaissance": 64
+  },
+  "non_label_field_comparison": {
+    "joined_rows": 1136,
+    "mismatches_by_non_label_field": {
+      "community_id": 0,
+      "conn_state": 0,
+      "duration": 0,
+      "history": 0,
+      "src_ip_zeek": 0,
+      "src_port_zeek": 0,
+      "dest_ip_zeek": 0,
+      "dest_port_zeek": 0,
+      "local_orig": 0,
+      "local_resp": 0,
+      "missed_bytes": 0,
+      "orig_bytes": 0,
+      "orig_ip_bytes": 0,
+      "orig_pkts": 0,
+      "proto": 0,
+      "resp_bytes": 0,
+      "resp_ip_bytes": 0,
+      "resp_pkts": 0,
+      "service": 0,
+      "ts": 0,
+      "datetime": 0
+    }
+  },
+  "limitations": "Publisher Zeek records, not raw packets. UID equality is a diagnostic, not proof of packet identity or ground-truth correctness. Class overlaps require an explicitly specified single-label mapping or exclusions; no PCAP links are established."
+}

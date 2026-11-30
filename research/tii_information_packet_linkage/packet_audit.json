@@ -1,0 +1,19 @@
+{
+  "scope": "TCP packet-field linkage only; attack labels, reused tuples, other features and independent sessions remain unverified.",
+  "capture_id": "information_gathering",
+  "pcap_sha256": "437ab1dc709c4f0ea0a4eaa0b0797e74ed58b0f4e5845694b57f24e3670cc13a",
+  "flow_csv_sha256": "717b4eefc85da4967a8f8e28e06ee632e2d9ecf489904d20469354282ae60cda",
+  "ledger_sha256": "56af4b4ca90ae571f9b1a8b41bcd9950365227121fcbb520304cca768e5f62a5",
+  "timestamp_utc_offset_minutes_assumed": 360,
+  "counts": {
+    "packet_records": 3959267,
+    "parsed_tcp_packets": 2421261,
+    "non_tcp_packets": 89641,
+    "fragmented_tcp_packets": 1448365,
+    "ip_pair_has_fragmented_tcp_packets": 4369
+  },
+  "field_mismatches": {},
+  "publisher_source_labels_for_agreeing_rows": [],
+  "first_mismatch_examples": [],
+  "matching_rows_sha256": "36095028f6cc17bda4e2bc1159c0509bb63091ca9820536c5d3ee3b68a6410ea"
+}

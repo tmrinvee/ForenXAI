@@ -1,0 +1,11 @@
+capture_id,Label,Traffic Type,Traffic Subtype,unique_candidate_flows
+background,Benign,Background,Background,32
+bruteforce_dns,Malicious,Bruteforce,Bruteforce DNS,22179
+bruteforce_ftp,Malicious,Bruteforce,Bruteforce FTP,3485
+bruteforce_ssh,Malicious,Bruteforce,Bruteforce SSH,3967
+bruteforce_telnet,Malicious,Bruteforce,Bruteforce Telnet,4913
+http_dos,Malicious,DoS,DoS HTTP,82258
+mac_dos,Malicious,DoS,DoS MAC,30
+mirai_ddos_ack,Malicious,Mirai,Mirai DDoS ACK,3779
+mirai_ddos_syn,Malicious,Mirai,Mirai DDoS SYN,14210
+text,Benign,Text,Text,209

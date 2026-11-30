@@ -1,0 +1,56 @@
+{
+  "warning": "EXPLORATORY ONLY: candidate flow labels are unverified; extractor has known defects; folds share captures and may share sessions; validation has been reused and inspected. Not evidence of superiority on new captures.",
+  "candidate_configs": [
+    {
+      "n_estimators": 32,
+      "max_depth": 4,
+      "learning_rate": 0.1
+    },
+    {
+      "n_estimators": 64,
+      "max_depth": 4,
+      "learning_rate": 0.1
+    },
+    {
+      "n_estimators": 128,
+      "max_depth": 4,
+      "learning_rate": 0.1
+    },
+    {
+      "n_estimators": 64,
+      "max_depth": 6,
+      "learning_rate": 0.1
+    },
+    {
+      "n_estimators": 128,
+      "max_depth": 6,
+      "learning_rate": 0.05
+    },
+    {
+      "n_estimators": 128,
+      "max_depth": 5,
+      "learning_rate": 0.08
+    },
+    {
+      "n_estimators": 96,
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "min_child_weight": 3
+    },
+    {
+      "n_estimators": 128,
+      "max_depth": 5,
+      "learning_rate": 0.08,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85
+    }
+  ],
+  "selection_rule": "Highest aggregate out-of-fold macro-F1 among candidates with no more benign false positives and no more attack-as-benign errors than original on the same out-of-fold rows. Baseline wins ties, otherwise first listed candidate wins.",
+  "cv": "3-fold StratifiedGroupKFold by exact feature hash, shuffle=True, seed=9823; preprocessing fit per fold",
+  "test_data_used_for_scoring": false,
+  "validation_used_for_selection": false,
+  "previous_test_already_inspected": true,
+  "input_sha256": "c739fbc81e8334656a5d025f2221e766490a804475a35cea527b3925e421e74e",
+  "split_sha256": "146c36ff2d62938043d85061051ac5d0fd917d809994dfdea9285852c9bc2e16",
+  "script_sha256": "f7227290d72a6ec1ed21c2697c8fa3c758a5a5d20e6cba3a8913f85e187980fb"
+}

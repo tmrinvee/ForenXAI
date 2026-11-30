@@ -1,0 +1,4 @@
+Synthetic training cases only; no real attack or model inference.
+
+1. Which source IP appears in flows to destination ports 22 and 443?
+2. What is the candidate packet number for that source and destination port 22? Verify the record using the supplied evidence and hash. A tuple candidate alone does not prove ML-flow membership.

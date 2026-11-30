@@ -1,0 +1,6 @@
+{
+  "candidate_pairs_sha256": "b9fdf039aae5fdeae730fe297512e8eb9d7ea6e952e41a6bae14d9e81baaa35d",
+  "audit_summary_sha256": "6d7dcdb4bb98d8343185bd77408754afefcfdc895e9f10662ea105db22e76d65",
+  "batch_csv_sha256": "441416cd058807da499d6c7a89e9ee57f92ad567c3f66492111f336d3e126e91",
+  "note": "One-to-one feature matches excluding timestamps; candidate counts and labels are not verified ground truth."
+}

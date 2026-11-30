@@ -1,0 +1,128 @@
+{
+  "scope": "TCP packet-field linkage only; attack labels, reused tuples, other features and independent sessions remain unverified.",
+  "capture_id": "bruteforce_ftp",
+  "pcap_sha256": "22e2a2d09c8a6e01f77add589ae4882b6905e5787df35ede5f50098057571fed",
+  "flow_csv_sha256": "78569dba190d6b76060860c6eba359cb33dc985a1552d0c70d9ad9618aa0471d",
+  "ledger_sha256": "e688bf4483176a57d3ae9a5423d6557fbfe4a5d7f1094f551c6bffe8cfdab978",
+  "timestamp_utc_offset_minutes_assumed": 360,
+  "counts": {
+    "packet_records": 49739,
+    "parsed_tcp_packets": 49739,
+    "candidate_rows_checked": 2736,
+    "rows_with_mismatch": 2719,
+    "output_tuple_reused_rows": 749,
+    "packet_fields_agree": 17
+  },
+  "field_mismatches": {
+    "Total Fwd Packet": 2719,
+    "Fwd Header Length": 2719,
+    "Flow Duration": 2719
+  },
+  "publisher_source_labels_for_agreeing_rows": [
+    {
+      "label": "Malicious",
+      "type": "Bruteforce",
+      "subtype": "Bruteforce FTP",
+      "rows": 17
+    }
+  ],
+  "first_mismatch_examples": [
+    {
+      "flow_csv_row": 2,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 4,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 5,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 6,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 7,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 8,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 9,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 10,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 11,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 12,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 13,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 14,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    }
+  ],
+  "matching_rows_sha256": "8028fbb8744883d1de614adba36b389b15b0aa07670e83a3f2c6c2cc3ff03f3c"
+}

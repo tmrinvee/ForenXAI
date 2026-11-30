@@ -1,0 +1,10 @@
+{
+  "scope": "32 previously inspected validation flows; compatibility check only",
+  "shap_shape": [
+    32,
+    76,
+    5
+  ],
+  "max_margin_additivity_error": 3.814697265625e-06,
+  "max_probability_difference": 2.384185791015625e-07
+}

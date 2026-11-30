@@ -1,0 +1,11 @@
+audit_capture_id,unique_candidate,ambiguous,unmatched,local_flows
+background,32,0,1,33
+bruteforce_dns,22179,0,0,22179
+bruteforce_ftp,3485,0,0,3485
+bruteforce_ssh,3967,0,0,3967
+bruteforce_telnet,4913,0,4,4917
+http_dos,82258,93,1800,84151
+mac_dos,30,0,0,30
+mirai_ddos_ack,3779,0,0,3779
+mirai_ddos_syn,14210,0,0,14210
+text,209,0,0,209

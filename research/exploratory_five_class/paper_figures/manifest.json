@@ -1,0 +1,213 @@
+[
+  {
+    "figure": "01_split_class_counts",
+    "description": "Sampled five-class support for the original train, validation and test partitions.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "01_split_class_counts.png",
+    "svg": "01_split_class_counts.svg"
+  },
+  {
+    "figure": "02_five_baselines_comparison",
+    "description": "Five baseline accuracy, macro-F1 and benign false-positive rate on both splits; test was previously inspected.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "02_five_baselines_comparison.png",
+    "svg": "02_five_baselines_comparison.svg"
+  },
+  {
+    "figure": "03_random_forest__original_test",
+    "description": "Random Forest: test confusion matrix and precision, recall and F1 for each class.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "03_random_forest__original_test.png",
+    "svg": "03_random_forest__original_test.svg"
+  },
+  {
+    "figure": "04_xgboost__original_test",
+    "description": "XGBoost: test confusion matrix and precision, recall and F1 for each class.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "04_xgboost__original_test.png",
+    "svg": "04_xgboost__original_test.svg"
+  },
+  {
+    "figure": "05_mlp__original_test",
+    "description": "MLP: test confusion matrix and precision, recall and F1 for each class.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "05_mlp__original_test.png",
+    "svg": "05_mlp__original_test.svg"
+  },
+  {
+    "figure": "06_cnn1d__original_test",
+    "description": "CNN-1D: test confusion matrix and precision, recall and F1 for each class.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "06_cnn1d__original_test.png",
+    "svg": "06_cnn1d__original_test.svg"
+  },
+  {
+    "figure": "07_lstm__original_test",
+    "description": "LSTM: test confusion matrix and precision, recall and F1 for each class.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "07_lstm__original_test.png",
+    "svg": "07_lstm__original_test.svg"
+  },
+  {
+    "figure": "08_weighted_variants",
+    "description": "Original and class-weighted Random Forest and XGBoost variants, with macro-F1 and benign false-positive rates.",
+    "sources": [
+      "model_results/comparison.csv"
+    ],
+    "png": "08_weighted_variants.png",
+    "svg": "08_weighted_variants.svg"
+  },
+  {
+    "figure": "09_xgb_followup_trials",
+    "description": "Validation macro-F1 for the original XGBoost and all eight same-training-row tuning trials.",
+    "sources": [
+      "xgb_followup/metrics.json",
+      "xgb_followup/trials.csv"
+    ],
+    "png": "09_xgb_followup_trials.png",
+    "svg": "09_xgb_followup_trials.svg"
+  },
+  {
+    "figure": "10_training_cv_trial_search",
+    "description": "Round-two training-only CV trial results; different evaluation protocol from held-out rows.",
+    "sources": [
+      "xgb_followup_round2/training_cv_trials.csv"
+    ],
+    "png": "10_training_cv_trial_search.png",
+    "svg": "10_training_cv_trial_search.svg"
+  },
+  {
+    "figure": "11_training_cv_folds",
+    "description": "Original versus previously tuned XGBoost by training-only CV fold; folds share captures.",
+    "sources": [
+      "training_cv_original_vs_previous/metrics.json"
+    ],
+    "png": "11_training_cv_folds.png",
+    "svg": "11_training_cv_folds.svg"
+  },
+  {
+    "figure": "12_score_shift_validation",
+    "description": "Validation-only decision-score multiplier diagnostic; not a separate test or a calibrated probability.",
+    "sources": [
+      "score_shift_validation/validation_diagnostic.json"
+    ],
+    "png": "12_score_shift_validation.png",
+    "svg": "12_score_shift_validation.svg"
+  },
+  {
+    "figure": "13_expanded_validation_trials",
+    "description": "All expanded XGBoost training trials vs original validation baseline; models have unequal training sizes.",
+    "sources": [
+      "xgb_expanded/metrics.json"
+    ],
+    "png": "13_expanded_validation_trials.png",
+    "svg": "13_expanded_validation_trials.svg"
+  },
+  {
+    "figure": "14_expanded_test_comparison",
+    "description": "Original versus expanded selected model, aggregate test metrics and per-class recall; test previously inspected.",
+    "sources": [
+      "xgb_expanded/independent_audit.json"
+    ],
+    "png": "14_expanded_test_comparison.png",
+    "svg": "14_expanded_test_comparison.svg"
+  },
+  {
+    "figure": "15_expanded_model_test",
+    "description": "Selected expanded model test confusion matrix and per-class statistics.",
+    "sources": [
+      "xgb_expanded/independent_audit.json"
+    ],
+    "png": "15_expanded_model_test.png",
+    "svg": "15_expanded_model_test.svg"
+  },
+  {
+    "figure": "16_shap_global",
+    "description": "Mean absolute TreeSHAP contributions for 1,024 validation flows.",
+    "sources": [
+      "xgb_expanded_shap/shap_metadata.json",
+      "xgb_expanded_shap/shap_values.npz"
+    ],
+    "png": "16_shap_global.png",
+    "svg": "16_shap_global.svg"
+  },
+  {
+    "figure": "17_shap_local",
+    "description": "TreeSHAP contributions for the predicted class of one validation flow.",
+    "sources": [
+      "xgb_expanded_shap/shap_metadata.json",
+      "xgb_expanded_shap/shap_values.npz"
+    ],
+    "png": "17_shap_local.png",
+    "svg": "17_shap_local.svg"
+  },
+  {
+    "figure": "18_xgboost__sqrt_balanced_test",
+    "description": "XGBoost square-root weighted: test confusion matrix and per-class precision, recall and F1.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "18_xgboost__sqrt_balanced_test.png",
+    "svg": "18_xgboost__sqrt_balanced_test.svg"
+  },
+  {
+    "figure": "19_xgboost__balanced_test",
+    "description": "XGBoost balanced: test confusion matrix and per-class precision, recall and F1.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "19_xgboost__balanced_test.png",
+    "svg": "19_xgboost__balanced_test.svg"
+  },
+  {
+    "figure": "20_random_forest__sqrt_balanced_test",
+    "description": "Random Forest square-root weighted: test confusion matrix and per-class precision, recall and F1.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "20_random_forest__sqrt_balanced_test.png",
+    "svg": "20_random_forest__sqrt_balanced_test.svg"
+  },
+  {
+    "figure": "21_random_forest__balanced_test",
+    "description": "Random Forest balanced: test confusion matrix and per-class precision, recall and F1.",
+    "sources": [
+      "model_results/metrics.json"
+    ],
+    "png": "21_random_forest__balanced_test.png",
+    "svg": "21_random_forest__balanced_test.svg"
+  },
+  {
+    "figure": "22_followup_diagnostics",
+    "description": "Previously inspected test for the first follow-up and reused validation for the separate round-two CV selection.",
+    "sources": [
+      "xgb_followup/test_metrics.json",
+      "xgb_followup_round2/validation_diagnostic.json"
+    ],
+    "png": "22_followup_diagnostics.png",
+    "svg": "22_followup_diagnostics.svg"
+  },
+  {
+    "figure": "23_score_shift_search",
+    "description": "Distribution of all score-shift trial macro-F1 scores; selection and scoring reuse validation labels.",
+    "sources": [
+      "score_shift_validation/validation_grid.csv"
+    ],
+    "png": "23_score_shift_search.png",
+    "svg": "23_score_shift_search.svg"
+  }
+]

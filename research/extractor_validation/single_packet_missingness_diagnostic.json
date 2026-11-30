@@ -1,0 +1,99 @@
+{
+  "purpose": "Synthetic packet fixtures only; no trained model or extractor validation",
+  "training_fixture_sha256": "b29957b80025ddfe0ab81c138b853af68dc666220badc5a5002021a79af52935",
+  "heldout_fixture_sha256": "a12173044f9a9173c1c333d078cd557baeef57c9e26cf7924fc87745d82c8cfd",
+  "training_rows": 2,
+  "heldout_rows": 2,
+  "training_missing_count": {
+    "Flow Bytes/s": 0,
+    "Flow Packets/s": 0,
+    "Flow IAT Mean": 0,
+    "Flow IAT Std": 0,
+    "Flow IAT Max": 0,
+    "Flow IAT Min": 0
+  },
+  "heldout_missing_count": {
+    "Flow Bytes/s": 2,
+    "Flow Packets/s": 2,
+    "Flow IAT Mean": 2,
+    "Flow IAT Std": 2,
+    "Flow IAT Max": 2,
+    "Flow IAT Min": 2
+  },
+  "training_medians": {
+    "Flow Bytes/s": 31.666666666666668,
+    "Flow Packets/s": 13.333333333333334,
+    "Flow IAT Mean": 100000.0,
+    "Flow IAT Std": 0.0,
+    "Flow IAT Max": 100000.0,
+    "Flow IAT Min": 100000.0
+  },
+  "training_imputed_means": {
+    "Flow Bytes/s": 31.666666666666668,
+    "Flow Packets/s": 13.333333333333334,
+    "Flow IAT Mean": 100000.0,
+    "Flow IAT Std": 0.0,
+    "Flow IAT Max": 100000.0,
+    "Flow IAT Min": 100000.0
+  },
+  "training_scales": {
+    "Flow Bytes/s": 1.6666666666666679,
+    "Flow Packets/s": 1.0,
+    "Flow IAT Mean": 1.0,
+    "Flow IAT Std": 1.0,
+    "Flow IAT Max": 1.0,
+    "Flow IAT Min": 1.0
+  },
+  "heldout_rows_detail": [
+    {
+      "duration_zero": true,
+      "one_packet": true,
+      "missing_fields": [
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Flow IAT Min"
+      ],
+      "scaled_fields": {
+        "Flow Bytes/s": 0.0,
+        "Flow Packets/s": 0.0,
+        "Flow IAT Mean": 0.0,
+        "Flow IAT Std": 0.0,
+        "Flow IAT Max": 0.0,
+        "Flow IAT Min": 0.0
+      }
+    },
+    {
+      "duration_zero": true,
+      "one_packet": true,
+      "missing_fields": [
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Flow IAT Min"
+      ],
+      "scaled_fields": {
+        "Flow Bytes/s": 0.0,
+        "Flow Packets/s": 0.0,
+        "Flow IAT Mean": 0.0,
+        "Flow IAT Std": 0.0,
+        "Flow IAT Max": 0.0,
+        "Flow IAT Min": 0.0
+      }
+    }
+  ],
+  "proposed_indicators_only": [
+    "duration_zero",
+    "one_packet",
+    "missing_fields"
+  ],
+  "limitations": [
+    "Indicators are not used by the current runner or application.",
+    "The two training rows are synthetic and cannot establish imputation quality.",
+    "Do not use this diagnostic to approve the extractor or a model."
+  ]
+}

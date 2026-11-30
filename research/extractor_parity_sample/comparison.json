@@ -1,0 +1,33 @@
+{
+  "mac_sha256": "48a6960736215ea1b2e145f5e26fa6c73253abf383638f998b5e480fa382f9e5",
+  "java_sha256": "1006588c94f548378c97b260be9b5192caa67103c8593b992266f198684080f8",
+  "mac_flows": 10,
+  "java_flows": 10,
+  "matched_directed_tuples": 10,
+  "shared_features_compared": 72,
+  "features_with_differences": 17,
+  "different_flow_count_by_feature": {
+    "Active Max": 10,
+    "Active Mean": 10,
+    "Active Min": 10,
+    "Average Packet Size": 4,
+    "Bwd Header Length": 10,
+    "Bwd PSH Flags": 6,
+    "Bwd Packet Length Std": 6,
+    "Down/Up Ratio": 6,
+    "Fwd Header Length": 10,
+    "Fwd PSH Flags": 6,
+    "Fwd Packet Length Std": 6,
+    "Idle Max": 9,
+    "Idle Mean": 9,
+    "Idle Min": 9,
+    "Packet Length Mean": 6,
+    "Packet Length Std": 6,
+    "Packet Length Variance": 6
+  },
+  "tolerances": {
+    "relative": 1e-06,
+    "absolute": 1e-09
+  },
+  "limitation": "Unique directed five-tuples on one synthetic capture only; timestamps excluded. Does not validate either extractor or represent general field or traffic coverage."
+}

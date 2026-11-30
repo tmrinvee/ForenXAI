@@ -1,0 +1,234 @@
+{
+  "scope": "Capture names only; this audit cannot establish independence or verify labels.",
+  "split_assignment_sha256": "146c36ff2d62938043d85061051ac5d0fd917d809994dfdea9285852c9bc2e16",
+  "total_rows": 16339,
+  "rows_per_split": {
+    "test": 3268,
+    "train": 9803,
+    "validation": 3268
+  },
+  "captures_shared_by_all_three_splits": [
+    "audio",
+    "bruteforce_dns",
+    "bruteforce_ftp",
+    "bruteforce_ssh",
+    "bruteforce_telnet",
+    "http_dos",
+    "information_gathering",
+    "mirai_ddos_ack",
+    "mirai_ddos_syn",
+    "text"
+  ],
+  "test_rows_from_a_training_capture": 3268,
+  "capture_ids_per_class": {
+    "Benign": [
+      "audio",
+      "background",
+      "text"
+    ],
+    "Brute Force": [
+      "bruteforce_dns",
+      "bruteforce_ftp",
+      "bruteforce_ssh",
+      "bruteforce_telnet"
+    ],
+    "DDoS": [
+      "mirai_ddos_ack",
+      "mirai_ddos_syn"
+    ],
+    "DoS": [
+      "http_dos"
+    ],
+    "Reconnaissance": [
+      "information_gathering"
+    ]
+  },
+  "counts_by_class_capture_split": [
+    {
+      "class": "Benign",
+      "capture": "audio",
+      "split": "test",
+      "rows": 36
+    },
+    {
+      "class": "Benign",
+      "capture": "audio",
+      "split": "train",
+      "rows": 91
+    },
+    {
+      "class": "Benign",
+      "capture": "audio",
+      "split": "validation",
+      "rows": 32
+    },
+    {
+      "class": "Benign",
+      "capture": "background",
+      "split": "train",
+      "rows": 3
+    },
+    {
+      "class": "Benign",
+      "capture": "text",
+      "split": "test",
+      "rows": 32
+    },
+    {
+      "class": "Benign",
+      "capture": "text",
+      "split": "train",
+      "rows": 109
+    },
+    {
+      "class": "Benign",
+      "capture": "text",
+      "split": "validation",
+      "rows": 36
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_dns",
+      "split": "test",
+      "rows": 513
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_dns",
+      "split": "train",
+      "rows": 1550
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_dns",
+      "split": "validation",
+      "rows": 510
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_ftp",
+      "split": "test",
+      "rows": 80
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_ftp",
+      "split": "train",
+      "rows": 226
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_ftp",
+      "split": "validation",
+      "rows": 87
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_ssh",
+      "split": "test",
+      "rows": 109
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_ssh",
+      "split": "train",
+      "rows": 278
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_ssh",
+      "split": "validation",
+      "rows": 83
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_telnet",
+      "split": "test",
+      "rows": 98
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_telnet",
+      "split": "train",
+      "rows": 346
+    },
+    {
+      "class": "Brute Force",
+      "capture": "bruteforce_telnet",
+      "split": "validation",
+      "rows": 120
+    },
+    {
+      "class": "DDoS",
+      "capture": "mirai_ddos_ack",
+      "split": "test",
+      "rows": 159
+    },
+    {
+      "class": "DDoS",
+      "capture": "mirai_ddos_ack",
+      "split": "train",
+      "rows": 510
+    },
+    {
+      "class": "DDoS",
+      "capture": "mirai_ddos_ack",
+      "split": "validation",
+      "rows": 170
+    },
+    {
+      "class": "DDoS",
+      "capture": "mirai_ddos_syn",
+      "split": "test",
+      "rows": 641
+    },
+    {
+      "class": "DDoS",
+      "capture": "mirai_ddos_syn",
+      "split": "train",
+      "rows": 1890
+    },
+    {
+      "class": "DDoS",
+      "capture": "mirai_ddos_syn",
+      "split": "validation",
+      "rows": 630
+    },
+    {
+      "class": "DoS",
+      "capture": "http_dos",
+      "split": "test",
+      "rows": 800
+    },
+    {
+      "class": "DoS",
+      "capture": "http_dos",
+      "split": "train",
+      "rows": 2400
+    },
+    {
+      "class": "DoS",
+      "capture": "http_dos",
+      "split": "validation",
+      "rows": 800
+    },
+    {
+      "class": "Reconnaissance",
+      "capture": "information_gathering",
+      "split": "test",
+      "rows": 800
+    },
+    {
+      "class": "Reconnaissance",
+      "capture": "information_gathering",
+      "split": "train",
+      "rows": 2400
+    },
+    {
+      "class": "Reconnaissance",
+      "capture": "information_gathering",
+      "split": "validation",
+      "rows": 800
+    }
+  ]
+}

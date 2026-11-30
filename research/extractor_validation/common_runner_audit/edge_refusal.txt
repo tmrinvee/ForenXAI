@@ -1,0 +1,1 @@
+Refused: capture contains truncated or unsupported packet types; review before extraction: {"ipv4_fragment": 3, "non_ipv4": 1}

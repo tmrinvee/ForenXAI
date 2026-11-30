@@ -1,0 +1,53 @@
+--- a/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java
++++ b/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java
+@@ -139,12 +139,14 @@
+ 		if(Arrays.equals(this.src, packet.getSrc())){
+ 			this.min_seg_size_forward = packet.getHeaderBytes();
+ 			Init_Win_bytes_forward = packet.getTCPWindow();
+-			this.flowLengthStats.addValue((double)packet.getPayloadBytes());
+ 			this.fwdPktStats.addValue((double)packet.getPayloadBytes());
+ 			this.fHeaderBytes = packet.getHeaderBytes();
+ 			this.forwardLastSeen = packet.getTimeStamp();
+ 			this.forwardBytes+=packet.getPayloadBytes();
+ 			this.forward.add(packet);
++			if(packet.getPayloadBytes() >= 1) {
++				this.Act_data_pkt_forward++;
++			}
+ 			if(packet.hasFlagPSH()){
+ 				this.fPSH_cnt++;
+ 			}
+@@ -153,7 +155,6 @@
+ 			}
+ 		}else{
+ 			Init_Win_bytes_backward = packet.getTCPWindow();
+-			this.flowLengthStats.addValue((double)packet.getPayloadBytes());
+ 			this.bwdPktStats.addValue((double)packet.getPayloadBytes());
+ 			this.bHeaderBytes = packet.getHeaderBytes();
+ 			this.backwardLastSeen = packet.getTimeStamp();
+@@ -182,6 +183,8 @@
+ 				if(packet.getPayloadBytes() >=1){
+ 					this.Act_data_pkt_forward++;
+ 				}
++				if(packet.hasFlagPSH()) this.fPSH_cnt++;
++				if(packet.hasFlagURG()) this.fURG_cnt++;
+ 				this.fwdPktStats.addValue((double)packet.getPayloadBytes());
+ 				this.fHeaderBytes +=packet.getHeaderBytes();
+     			this.forward.add(packet);   
+@@ -192,6 +195,8 @@
+ 				this.min_seg_size_forward = Math.min(packet.getHeaderBytes(),this.min_seg_size_forward);
+ 
+     		}else{
++				if(packet.hasFlagPSH()) this.bPSH_cnt++;
++				if(packet.hasFlagURG()) this.bURG_cnt++;
+ 				this.bwdPktStats.addValue((double)packet.getPayloadBytes());
+ 				Init_Win_bytes_backward = packet.getTCPWindow();
+ 				this.bHeaderBytes+=packet.getHeaderBytes();
+@@ -240,7 +245,7 @@
+ 
+ 	public double getDownUpRatio(){
+ 		if(this.forward.size() > 0){
+-			return (double)(this.backward.size()/this.forward.size());
++			return ((double)this.backward.size()/this.forward.size());
+ 		}
+ 		return 0;
+ 	}

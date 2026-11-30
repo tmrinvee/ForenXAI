@@ -1,0 +1,15 @@
+{
+  "scope": "Unique tuple means once in full TCP flow CSV; sample associations and labels remain unverified.",
+  "capture_sha256": "437ab1dc709c4f0ea0a4eaa0b0797e74ed58b0f4e5845694b57f24e3670cc13a",
+  "full_flow_csv_sha256": "8b5e3d15411859c182bcf85e72ca375d26cabcc4e7a31a9228c08989721ce41b",
+  "candidate_pairs_sha256": "1076695a818ef5943e6de01009c08228b1a455e9aca7f575e64fb46236b5f0e8",
+  "candidate_summary_sha256": "27401b85ab457e6f3d7b0ef609adb78b7df4437c1e9eb4806611ddb4525a410e",
+  "extraction_manifest_sha256": "df6abb74b889349e2bc1ea5192690a5f86482cfc7005c57af4a9002b28115af8",
+  "systematic_sample_sha256": "22fcbc654a3babe263d7204ef5099ec2c2cb45d7238e7059c58f857a02b28854",
+  "sample_rows": 10384,
+  "sample_tcp_rows": 10384,
+  "sample_tcp_rows_with_unique_tuple_in_full_csv": 4369,
+  "sample_tcp_rows_excluded_reused_tuple": 6015,
+  "flow_subset_sha256": "717b4eefc85da4967a8f8e28e06ee632e2d9ecf489904d20469354282ae60cda",
+  "review_ledger_sha256": "56af4b4ca90ae571f9b1a8b41bcd9950365227121fcbb520304cca768e5f62a5"
+}

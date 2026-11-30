@@ -1,0 +1,59 @@
+{
+  "scope": "Rule-free protocol metadata smoke test on selected captures; not attack detection, flow-ground-truth validation, or Windows testing.",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "executable": "/opt/homebrew/Cellar/suricata/8.0.7/bin/suricata",
+  "executable_sha256": "c24d8b17356e262367399f87932eb687d4b93a2eca723380a2c87100985a540b",
+  "adapter_sha256": "6c03718be236158800252e23c6f49ba85cb92f2b275ad085e167136ac3585f2e",
+  "script_sha256": "8cb2d8f660e2beb209e0c0996a6621474703526173b74cc81a470b2024e35dcf",
+  "captures": [
+    {
+      "capture": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/benign/background/background.pcap",
+      "sha256_before": "600d1feb2326317e4ad20ae04809ccc5ab0a2fafbaaec09e54366c93d7aaa391",
+      "sha256_after": "600d1feb2326317e4ad20ae04809ccc5ab0a2fafbaaec09e54366c93d7aaa391",
+      "unchanged": true,
+      "result": {
+        "status": "completed",
+        "mode": "protocol-only-no-signatures-v1",
+        "capture_sha256": "600d1feb2326317e4ad20ae04809ccc5ab0a2fafbaaec09e54366c93d7aaa391",
+        "engine_version": "8.0.7",
+        "event_counts": {
+          "flow": 21
+        },
+        "reason": "Protocol metadata only; signature detection was disabled."
+      }
+    },
+    {
+      "capture": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/benign/text/text.pcap",
+      "sha256_before": "d34d14136e8b5f90fbb12af5eb7c51f79a2b9eb49b7f539004a530c6e6282b0c",
+      "sha256_after": "d34d14136e8b5f90fbb12af5eb7c51f79a2b9eb49b7f539004a530c6e6282b0c",
+      "unchanged": true,
+      "result": {
+        "status": "completed",
+        "mode": "protocol-only-no-signatures-v1",
+        "capture_sha256": "d34d14136e8b5f90fbb12af5eb7c51f79a2b9eb49b7f539004a530c6e6282b0c",
+        "engine_version": "8.0.7",
+        "event_counts": {
+          "tls": 68,
+          "flow": 120
+        },
+        "reason": "Protocol metadata only; signature detection was disabled."
+      }
+    },
+    {
+      "capture": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/bruteforce/bruteforce_ftp.pcap",
+      "sha256_before": "22e2a2d09c8a6e01f77add589ae4882b6905e5787df35ede5f50098057571fed",
+      "sha256_after": "22e2a2d09c8a6e01f77add589ae4882b6905e5787df35ede5f50098057571fed",
+      "unchanged": true,
+      "result": {
+        "status": "completed",
+        "mode": "protocol-only-no-signatures-v1",
+        "capture_sha256": "22e2a2d09c8a6e01f77add589ae4882b6905e5787df35ede5f50098057571fed",
+        "engine_version": "8.0.7",
+        "event_counts": {
+          "flow": 3470
+        },
+        "reason": "Protocol metadata only; signature detection was disabled."
+      }
+    }
+  ]
+}

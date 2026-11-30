@@ -1,0 +1,245 @@
+{
+  "capture_sha256": "1f60c05e8684b8b98f44f81f1f5716810222def6981f6161f4140ce3c15f69ea",
+  "flow_csv_sha256": "acdb3a454450fd56ed491204d2946b8428cae81a951ae4afdb4d97df7c024b6a",
+  "expected_flow_count": 2,
+  "actual_flow_count": 2,
+  "checks": 18,
+  "failed_checks": 0,
+  "results": [
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Flow Duration",
+      "expected": 300000,
+      "actual": 300000.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Total Fwd Packet",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Total Bwd packets",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Total Length of Fwd Packet",
+      "expected": 4,
+      "actual": 4.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Total Length of Bwd Packet",
+      "expected": 6,
+      "actual": 6.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Fwd Header Length",
+      "expected": 16,
+      "actual": 16.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Bwd Header Length",
+      "expected": 16,
+      "actual": 16.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Flow Bytes/s",
+      "expected": 33.333333333333336,
+      "actual": 33.333333333333336,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.2",
+        "53000",
+        "198.51.100.53",
+        "53",
+        "17"
+      ],
+      "feature": "Flow Packets/s",
+      "expected": 13.333333333333334,
+      "actual": 13.333333333333334,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Flow Duration",
+      "expected": 300000,
+      "actual": 300000.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Total Fwd Packet",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Total Bwd packets",
+      "expected": 2,
+      "actual": 2.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Total Length of Fwd Packet",
+      "expected": 6,
+      "actual": 6.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Total Length of Bwd Packet",
+      "expected": 3,
+      "actual": 3.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Fwd Header Length",
+      "expected": 40,
+      "actual": 40.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Bwd Header Length",
+      "expected": 40,
+      "actual": 40.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Flow Bytes/s",
+      "expected": 30,
+      "actual": 30.0,
+      "passed": true
+    },
+    {
+      "flow": [
+        "192.0.2.1",
+        "50000",
+        "198.51.100.10",
+        "443",
+        "6"
+      ],
+      "feature": "Flow Packets/s",
+      "expected": 13.333333333333334,
+      "actual": 13.333333333333334,
+      "passed": true
+    }
+  ],
+  "scope": "Synthetic Ethernet IPv4 TCP/UDP fixture; selected columns only. Does not validate other protocols, flow boundaries, packet memberships, timeouts or real-world data."
+}

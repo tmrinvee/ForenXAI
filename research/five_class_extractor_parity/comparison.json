@@ -1,0 +1,38 @@
+{
+  "mac_sha256": "93109a4d8b80f0aea71d7ce2b5388722306665fbbd84f8ae4760b793ef0c25f9",
+  "java_sha256": "acdb3a454450fd56ed491204d2946b8428cae81a951ae4afdb4d97df7c024b6a",
+  "mac_flows": 2,
+  "java_flows": 2,
+  "matched_directed_tuples": 2,
+  "shared_features_compared": 76,
+  "features_with_differences": 18,
+  "different_flow_count_by_feature": {
+    "Fwd Packet Length Std": 2,
+    "Bwd Packet Length Std": 2,
+    "Fwd Header Length": 2,
+    "Bwd Header Length": 2,
+    "Packet Length Std": 2,
+    "Packet Length Variance": 2,
+    "Bwd Bytes/Bulk Avg": 1,
+    "Bwd Packet/Bulk Avg": 1,
+    "Bwd Bulk Rate Avg": 1,
+    "FWD Init Win Bytes": 1,
+    "Bwd Init Win Bytes": 1,
+    "Fwd Seg Size Min": 2,
+    "Active Mean": 2,
+    "Active Max": 2,
+    "Active Min": 2,
+    "Idle Mean": 1,
+    "Idle Max": 1,
+    "Idle Min": 1
+  },
+  "tolerances": {
+    "relative": 1e-06,
+    "absolute": 1e-09
+  },
+  "limitation": "Unique directed five-tuples on one synthetic capture only; timestamps excluded. Does not validate either extractor or represent general field or traffic coverage.",
+  "fixture_sha256": "1f60c05e8684b8b98f44f81f1f5716810222def6981f6161f4140ce3c15f69ea",
+  "reference_run_sha256": "2890866eb02a6117e35e7f5d56d141251d30ddf0b953b738e58d7311ef23538d",
+  "script_sha256": "1eb1fdf7457e35a3e074b8946bb77f709f5084dbcc36bfa6164ad0ab5709d599",
+  "scope": "Two synthetic flows. Java is a patched host-specific diagnostic, not a validated Windows build or the original training extractor. Numerical agreement does not validate either implementation."
+}

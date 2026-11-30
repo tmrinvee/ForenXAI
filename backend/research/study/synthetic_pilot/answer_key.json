@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "case_id": "A",
+      "task_id": "host",
+      "expected": "192.0.2.10"
+    },
+    {
+      "case_id": "A",
+      "task_id": "packet",
+      "expected": "1"
+    },
+    {
+      "case_id": "B",
+      "task_id": "host",
+      "expected": "192.0.2.11"
+    },
+    {
+      "case_id": "B",
+      "task_id": "packet",
+      "expected": "1"
+    }
+  ]
+}

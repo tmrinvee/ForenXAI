@@ -1,0 +1,86 @@
+{
+  "captures": [
+    {
+      "capture_id": "background",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/benign/background/background.pcap",
+      "pcap_sha256": "600d1feb2326317e4ad20ae04809ccc5ab0a2fafbaaec09e54366c93d7aaa391",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/background.pcap_Flow.csv",
+      "local_csv_sha256": "9567c024ea1e41028459f5e944ff6fb3edee92c486b7bb8e57430a1baba6ef65",
+      "flow_rows": 33
+    },
+    {
+      "capture_id": "text",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/benign/text/text.pcap",
+      "pcap_sha256": "d34d14136e8b5f90fbb12af5eb7c51f79a2b9eb49b7f539004a530c6e6282b0c",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/text.pcap_Flow.csv",
+      "local_csv_sha256": "83f892e910464ce60ba649111069b423db89a1fb3f76db679d2ea7a619402a66",
+      "flow_rows": 209
+    },
+    {
+      "capture_id": "bruteforce_dns",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/bruteforce/bruteforce_dns.pcap",
+      "pcap_sha256": "7c2610a003d1fb10a3e385e667b31c6dad5994951fa7bd6390eacf49307cf614",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/bruteforce_dns.pcap_Flow.csv",
+      "local_csv_sha256": "c34364d1f579be7f336115d9b109592bcda191dc23ef17f83336ffa7afbd76ab",
+      "flow_rows": 22179
+    },
+    {
+      "capture_id": "bruteforce_ftp",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/bruteforce/bruteforce_ftp.pcap",
+      "pcap_sha256": "22e2a2d09c8a6e01f77add589ae4882b6905e5787df35ede5f50098057571fed",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/bruteforce_ftp.pcap_Flow.csv",
+      "local_csv_sha256": "78569dba190d6b76060860c6eba359cb33dc985a1552d0c70d9ad9618aa0471d",
+      "flow_rows": 3485
+    },
+    {
+      "capture_id": "bruteforce_ssh",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/bruteforce/bruteforce_ssh.pcap",
+      "pcap_sha256": "f257f87e19f569c6a90616555ca416bbb68eefb7f56e478f1af4b57a709b7d10",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/bruteforce_ssh.pcap_Flow.csv",
+      "local_csv_sha256": "0fd510f0cdea8d5e4dd626937e0bfe8a860ca0d96c2be7b632b907801398d75e",
+      "flow_rows": 3967
+    },
+    {
+      "capture_id": "bruteforce_telnet",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/bruteforce/bruteforce_telnet.pcap",
+      "pcap_sha256": "a0fe9307ef7f812836972a8bbb7efb549bbfc342cc837553652a969b38b0e344",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/bruteforce_telnet.pcap_Flow.csv",
+      "local_csv_sha256": "d91329b00a60e89943c204d8e69cb62e16b92efada74d1d51a1f27ef29ba06a2",
+      "flow_rows": 4917
+    },
+    {
+      "capture_id": "http_dos",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/dos/http_dos.pcap",
+      "pcap_sha256": "0fb969407aaa9e1f2c2fdd62dc42eb8b5a3c452f38dcdfd96e80e6c7839c7577",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/http_dos.pcap_Flow.csv",
+      "local_csv_sha256": "488b261198a90595496382fce0792764100e30cf5560d2d32b8634312b3dd49d",
+      "flow_rows": 84151
+    },
+    {
+      "capture_id": "mac_dos",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/dos/mac_dos.pcap",
+      "pcap_sha256": "760db1824a4266465d3e96f5348707175cfb44422b21799fc316437e4e4dde26",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/mac_dos.pcap_Flow.csv",
+      "local_csv_sha256": "5ca8d416ecf90dbc8da70c8e8c23a95b73cfb38f50957756288cd0227f19d35e",
+      "flow_rows": 30
+    },
+    {
+      "capture_id": "mirai_ddos_ack",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/mirai-botnet/mirai_ddos_ack.pcap",
+      "pcap_sha256": "48a55c5f282f426e30c9b7203ed340f4d266736d9bb802fbe140765ceff9825b",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/mirai_ddos_ack.pcap_Flow.csv",
+      "local_csv_sha256": "318e79c857bcd1a1adb6502a26cea52e3e475e6bc315800a5e93fc4c43ed0bae",
+      "flow_rows": 3779
+    },
+    {
+      "capture_id": "mirai_ddos_syn",
+      "pcap_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/pcap/malicious/mirai-botnet/mirai_ddos_syn.pcap",
+      "pcap_sha256": "caede297dd48915e70ca06646626245023eceae2beb1354477ba87111039e859",
+      "local_csv_path": "/Users/rinvee/Downloads/FORENXAI-Desktop-main/datasets/TII-SSRC-23/derived/cicflowmeter_prototype/mirai_ddos_syn.pcap_Flow.csv",
+      "local_csv_sha256": "2b6061e155b7f85d2c2eb3028895757804580c4bec189adaab21cc961704eaa5",
+      "flow_rows": 14210
+    }
+  ],
+  "combined_csv_sha256": "441416cd058807da499d6c7a89e9ee57f92ad567c3f66492111f336d3e126e91",
+  "note": "Declarations and hashes do not verify that each extractor output came from its stated PCAP."
+}

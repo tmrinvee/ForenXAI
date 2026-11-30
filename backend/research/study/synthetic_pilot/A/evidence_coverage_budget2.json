@@ -1,0 +1,46 @@
+{
+  "selected_packets": [
+    {
+      "packet_number": 1,
+      "new_candidate_flow_ids": [
+        0
+      ],
+      "marginal_weight": 1.0
+    },
+    {
+      "packet_number": 2,
+      "new_candidate_flow_ids": [
+        1
+      ],
+      "marginal_weight": 1.0
+    }
+  ],
+  "weighted_candidate_coverage": 2.0,
+  "covered_candidate_flow_ids": [
+    0,
+    1
+  ],
+  "uncovered_flow_ids": [
+    2
+  ],
+  "unavailable_candidates": [],
+  "budget": 2,
+  "limitation": "Candidate-graph coverage only: packet identity verification does not verify packet-to-flow membership or attack labels.",
+  "packet_identity_checks": [
+    {
+      "packet_number": 1,
+      "status": "verified_packet_identity"
+    },
+    {
+      "packet_number": 2,
+      "status": "verified_packet_identity"
+    },
+    {
+      "packet_number": 3,
+      "status": "verified_packet_identity"
+    }
+  ],
+  "truncated_flow_ids": [],
+  "weights": "One per included flow; no model probability or threat claim.",
+  "scope": "Only existing incident timeline findings and saved candidate references; omitted flows are not assessed."
+}

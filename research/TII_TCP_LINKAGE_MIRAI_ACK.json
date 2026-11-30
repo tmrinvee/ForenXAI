@@ -1,0 +1,89 @@
+{
+  "scope": "TCP packet-field linkage only; attack labels, reused tuples, other features and independent sessions remain unverified.",
+  "capture_id": "mirai_ddos_ack",
+  "pcap_sha256": "48a55c5f282f426e30c9b7203ed340f4d266736d9bb802fbe140765ceff9825b",
+  "flow_csv_sha256": "318e79c857bcd1a1adb6502a26cea52e3e475e6bc315800a5e93fc4c43ed0bae",
+  "ledger_sha256": "e688bf4483176a57d3ae9a5423d6557fbfe4a5d7f1094f551c6bffe8cfdab978",
+  "timestamp_utc_offset_minutes_assumed": 360,
+  "counts": {
+    "non_tcp_output_rows": 17,
+    "packet_records": 18059,
+    "non_tcp_packets": 81,
+    "parsed_tcp_packets": 17976,
+    "non_ipv4_packets": 2,
+    "candidate_rows_checked": 3756,
+    "packet_fields_agree": 3750,
+    "output_tuple_reused_rows": 6,
+    "rows_with_mismatch": 6
+  },
+  "field_mismatches": {
+    "Total Bwd packets": 3,
+    "Bwd Header Length": 3,
+    "Flow Duration": 6,
+    "Total Fwd Packet": 3,
+    "Total Length of Fwd Packet": 3,
+    "Fwd Header Length": 3
+  },
+  "publisher_source_labels_for_agreeing_rows": [
+    {
+      "label": "Malicious",
+      "type": "Mirai",
+      "subtype": "Mirai DDoS ACK",
+      "rows": 3750
+    }
+  ],
+  "first_mismatch_examples": [
+    {
+      "flow_csv_row": 2469,
+      "mismatched_fields": [
+        "Total Bwd packets",
+        "Bwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 2846,
+      "mismatched_fields": [
+        "Total Bwd packets",
+        "Bwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 2903,
+      "mismatched_fields": [
+        "Total Bwd packets",
+        "Bwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 2952,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 3187,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 3608,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    }
+  ],
+  "matching_rows_sha256": "a52fc0a0083f4dfc596fe8231efcbb6866fffee6f4b81c2162f5a7010df512ee"
+}

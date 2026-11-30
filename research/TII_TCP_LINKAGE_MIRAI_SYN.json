@@ -1,0 +1,133 @@
+{
+  "scope": "TCP packet-field linkage only; attack labels, reused tuples, other features and independent sessions remain unverified.",
+  "capture_id": "mirai_ddos_syn",
+  "pcap_sha256": "caede297dd48915e70ca06646626245023eceae2beb1354477ba87111039e859",
+  "flow_csv_sha256": "2b6061e155b7f85d2c2eb3028895757804580c4bec189adaab21cc961704eaa5",
+  "ledger_sha256": "e688bf4483176a57d3ae9a5423d6557fbfe4a5d7f1094f551c6bffe8cfdab978",
+  "timestamp_utc_offset_minutes_assumed": 360,
+  "counts": {
+    "non_tcp_output_rows": 48,
+    "packet_records": 45750,
+    "parsed_tcp_packets": 45545,
+    "non_tcp_packets": 193,
+    "non_ipv4_packets": 12,
+    "output_tuple_reused_rows": 4563,
+    "candidate_rows_checked": 9599,
+    "packet_fields_agree": 8278,
+    "rows_with_mismatch": 1321
+  },
+  "field_mismatches": {
+    "Total Fwd Packet": 781,
+    "Fwd Header Length": 781,
+    "Flow Duration": 1302,
+    "Total Bwd packets": 543,
+    "Bwd Header Length": 543
+  },
+  "publisher_source_labels_for_agreeing_rows": [
+    {
+      "label": "Malicious",
+      "type": "Mirai",
+      "subtype": "Mirai DDoS SYN",
+      "rows": 8278
+    }
+  ],
+  "first_mismatch_examples": [
+    {
+      "flow_csv_row": 89,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 92,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 95,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 106,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 109,
+      "mismatched_fields": [
+        "Total Bwd packets",
+        "Bwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 110,
+      "mismatched_fields": [
+        "Total Bwd packets",
+        "Bwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 113,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 118,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 126,
+      "mismatched_fields": [
+        "Total Fwd Packet",
+        "Fwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 135,
+      "mismatched_fields": [
+        "Total Bwd packets",
+        "Bwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 139,
+      "mismatched_fields": [
+        "Total Bwd packets",
+        "Bwd Header Length",
+        "Flow Duration"
+      ]
+    },
+    {
+      "flow_csv_row": 141,
+      "mismatched_fields": [
+        "Total Bwd packets",
+        "Bwd Header Length",
+        "Flow Duration"
+      ]
+    }
+  ],
+  "matching_rows_sha256": "528102e1119237ffd44f46c759694ff44727c3a1ff6e3296344eafae8242d7b6"
+}

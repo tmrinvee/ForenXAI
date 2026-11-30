@@ -1,0 +1,20 @@
+--- a/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java
++++ b/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java
+@@ -91,7 +91,7 @@
+     		// 2.- we eliminate the flow from the current flow list
+     		// 3.- we create a new flow with the packet-in-process
+     		if((currentTimestamp -flow.getFlowStartTime())>flowTimeOut){
+-    			if(flow.packetCount()>1){
++    			if(flow.packetCount()>0){
+ 					if (mListener != null) {
+ 						mListener.onFlowGenerated(flow);
+ 					    }
+@@ -321,7 +321,7 @@
+             }
+ 
+             for (BasicFlow flow : currentFlows.values()) {
+-                if(flow.packetCount()>1) {
++                if(flow.packetCount()>0) {
+                     output.write((flow.dumpFlowBasedFeaturesEx() + LINE_SEP).getBytes());
+                     total++;
+                 }else{

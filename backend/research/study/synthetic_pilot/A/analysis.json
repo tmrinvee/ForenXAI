@@ -1,0 +1,199 @@
+{
+  "case_id": "A",
+  "file_name": "evidence.pcap",
+  "sha256": "bee923be444957007423f09101ba7ed761252886feafdf4ec835ad44c84fc7ae",
+  "ml_analysis": {
+    "findings": [
+      {
+        "flow_index": 0,
+        "predicted_class": "Synthetic finding",
+        "confidence": 0.8,
+        "is_threat": true,
+        "probabilities": {
+          "synthetic": 0.8,
+          "other": 0.2
+        },
+        "metadata": {
+          "Timestamp": "2023-11-14T22:13:20+00:00",
+          "Src IP": "192.0.2.10",
+          "Dst IP": "198.51.100.20",
+          "Src Port": 12001,
+          "Dst Port": 22,
+          "Protocol": 6
+        }
+      },
+      {
+        "flow_index": 1,
+        "predicted_class": "Synthetic finding",
+        "confidence": 0.8,
+        "is_threat": true,
+        "probabilities": {
+          "synthetic": 0.8,
+          "other": 0.2
+        },
+        "metadata": {
+          "Timestamp": "2023-11-14T22:13:22+00:00",
+          "Src IP": "192.0.2.60",
+          "Dst IP": "198.51.100.20",
+          "Src Port": 12002,
+          "Dst Port": 80,
+          "Protocol": 6
+        }
+      },
+      {
+        "flow_index": 2,
+        "predicted_class": "Synthetic finding",
+        "confidence": 0.8,
+        "is_threat": true,
+        "probabilities": {
+          "synthetic": 0.8,
+          "other": 0.2
+        },
+        "metadata": {
+          "Timestamp": "2023-11-14T22:13:24+00:00",
+          "Src IP": "192.0.2.10",
+          "Dst IP": "198.51.100.20",
+          "Src Port": 12003,
+          "Dst Port": 443,
+          "Protocol": 6
+        }
+      }
+    ]
+  },
+  "packets": [
+    {
+      "packet_number": 1,
+      "captured_packet_sha256": "d1ce269ebbd28d379cc2bcec853c08b5f2dec556f4c64c97124bf8d5080a0af7",
+      "timestamp": 1700000000.0,
+      "source_ip": "192.0.2.10",
+      "destination_ip": "198.51.100.20",
+      "protocol": "TCP",
+      "protocol_number": 6,
+      "source_port": 12001,
+      "destination_port": 22,
+      "packet_length": 55,
+      "tcp_flags": "S"
+    },
+    {
+      "packet_number": 2,
+      "captured_packet_sha256": "4de2178ffda8ce0345bce2692dd20c91f9e1310e02ef803f283373c6855d60e7",
+      "timestamp": 1700000002.0,
+      "source_ip": "192.0.2.60",
+      "destination_ip": "198.51.100.20",
+      "protocol": "TCP",
+      "protocol_number": 6,
+      "source_port": 12002,
+      "destination_port": 80,
+      "packet_length": 55,
+      "tcp_flags": "S"
+    },
+    {
+      "packet_number": 3,
+      "captured_packet_sha256": "e73e16b90e01a4dfeb980c0500e2f7f8ef9213666b836b64a08252ec5b08303c",
+      "timestamp": 1700000004.0,
+      "source_ip": "192.0.2.10",
+      "destination_ip": "198.51.100.20",
+      "protocol": "TCP",
+      "protocol_number": 6,
+      "source_port": 12003,
+      "destination_port": 443,
+      "packet_length": 55,
+      "tcp_flags": "S"
+    }
+  ],
+  "incident_analysis": {
+    "version": "1.0",
+    "evidence_sha256": "bee923be444957007423f09101ba7ed761252886feafdf4ec835ad44c84fc7ae",
+    "incident_count": 2,
+    "review_flow_count": 0,
+    "incidents": [
+      {
+        "incident_id": "INC-0001",
+        "source_ip": "192.0.2.10",
+        "flow_count": 2,
+        "threat_count": 2,
+        "review_count": 0,
+        "priority_score": 40,
+        "classes": {
+          "Synthetic finding": 2
+        },
+        "timeline": [
+          {
+            "flow_index": 0,
+            "timestamp": "2023-11-14T22:13:20+00:00",
+            "source_ip": "192.0.2.10",
+            "source_port": 12001,
+            "destination_ip": "198.51.100.20",
+            "destination_port": 22,
+            "protocol": 6,
+            "predicted_class": "Synthetic finding",
+            "confidence": 0.8,
+            "is_threat": true,
+            "review_required": false,
+            "review_reasons": [],
+            "candidate_packet_numbers": [
+              1
+            ],
+            "candidate_packet_count": 1
+          },
+          {
+            "flow_index": 2,
+            "timestamp": "2023-11-14T22:13:24+00:00",
+            "source_ip": "192.0.2.10",
+            "source_port": 12003,
+            "destination_ip": "198.51.100.20",
+            "destination_port": 443,
+            "protocol": 6,
+            "predicted_class": "Synthetic finding",
+            "confidence": 0.8,
+            "is_threat": true,
+            "review_required": false,
+            "review_reasons": [],
+            "candidate_packet_numbers": [
+              3
+            ],
+            "candidate_packet_count": 1
+          }
+        ]
+      },
+      {
+        "incident_id": "INC-0002",
+        "source_ip": "192.0.2.60",
+        "flow_count": 1,
+        "threat_count": 1,
+        "review_count": 0,
+        "priority_score": 30,
+        "classes": {
+          "Synthetic finding": 1
+        },
+        "timeline": [
+          {
+            "flow_index": 1,
+            "timestamp": "2023-11-14T22:13:22+00:00",
+            "source_ip": "192.0.2.60",
+            "source_port": 12002,
+            "destination_ip": "198.51.100.20",
+            "destination_port": 80,
+            "protocol": 6,
+            "predicted_class": "Synthetic finding",
+            "confidence": 0.8,
+            "is_threat": true,
+            "review_required": false,
+            "review_reasons": [],
+            "candidate_packet_numbers": [
+              2
+            ],
+            "candidate_packet_count": 1
+          }
+        ]
+      }
+    ],
+    "method": {
+      "window_seconds": 300,
+      "max_idle_seconds": 120,
+      "confidence_threshold": 0.7,
+      "margin_threshold": 0.15
+    },
+    "limitations": "Candidate packet references match only the bidirectional IP/port/protocol tuple; they are not verified flow-to-packet mappings. Timestamps are shown as provided; timezone may be unknown. Grouping and priority are heuristics, not proof of an attack, causation, or calibrated risk."
+  }
+}

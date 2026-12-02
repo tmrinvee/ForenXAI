@@ -852,13 +852,13 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Border Background="#334155"
-                                        CornerRadius="10"
-                                        Padding="6,2"
+                                        CornerRadius="7"
+                                        Padding="2,0"
                                         HorizontalAlignment="Center"
                                         ToolTip="{Binding PriorityReason}">
                                     <TextBlock Text="{Binding PriorityDisplay}"
                                                Foreground="#CBD5E1"
-                                               FontSize="11"
+                                               FontSize="10"
                                                FontWeight="SemiBold"
                                                TextAlignment="Center"/>
                                 </Border>

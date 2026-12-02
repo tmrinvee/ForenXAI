@@ -16,6 +16,8 @@ public partial class MainWindow : Window
     private string CurrentCaseId =
         string.Empty;
 
+    private EvidenceView? evidenceView;
+
 
     // =========================================================
     // NAVIGATION COLORS
@@ -156,8 +158,9 @@ public partial class MainWindow : Window
 
     private void ShowEvidence()
     {
-        MainContent.Content =
-            new EvidenceView();
+        evidenceView ??= new EvidenceView();
+        MainContent.Content = evidenceView;
+        evidenceView.LoadCurrentCase(CurrentCaseId);
 
 
         SetActiveNavigation(

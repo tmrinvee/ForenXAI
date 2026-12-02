@@ -48,7 +48,7 @@
                        TextWrapping="Wrap" Visibility="Collapsed"/>
         </ScrollViewer>
         <Button x:Name="ActionButton" Grid.Row="5" Width="148" Height="38"
-                HorizontalAlignment="Right" Margin="0,14,0,0" Content="View Results"
+                HorizontalAlignment="Center" Margin="0,14,0,0" Content="View Results"
                 Background="#16A34A" Foreground="White" FontWeight="SemiBold"
                 BorderThickness="0" Cursor="Hand" Visibility="Collapsed"
                 Click="ActionButton_Click">

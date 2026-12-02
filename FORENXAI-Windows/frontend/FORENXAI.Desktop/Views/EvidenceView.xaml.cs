@@ -3,12 +3,15 @@ using Microsoft.Win32;
 using System;
 using System.IO;
 using System.Net.Http;
+using System.Linq;
 using System.Security.Cryptography;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
 using FORENXAI.Desktop.Services;
+using FORENXAI.Desktop.Models;
 
 namespace FORENXAI.Desktop.Views;
 
@@ -20,6 +23,8 @@ public partial class EvidenceView : UserControl
     private string? caseId;
 
     private bool isBusy;
+
+    private int caseLoadVersion;
 
 
     private readonly BackendApiService backendApi;
@@ -36,6 +41,103 @@ public partial class EvidenceView : UserControl
 
         backendApi =
             new BackendApiService();
+    }
+
+
+    public async void LoadCurrentCase(string currentCaseId)
+    {
+        int requestVersion = ++caseLoadVersion;
+        string requestedCaseId = currentCaseId?.Trim() ?? string.Empty;
+
+        if (string.IsNullOrWhiteSpace(requestedCaseId))
+        {
+            return;
+        }
+
+        if (string.Equals(caseId, requestedCaseId, StringComparison.OrdinalIgnoreCase) &&
+            !string.IsNullOrWhiteSpace(selectedFilePath) &&
+            File.Exists(selectedFilePath))
+        {
+            return;
+        }
+
+        StartAnalysisButton.IsEnabled = false;
+        StatusText.Text = "Loading current case evidence...";
+        StatusText.Foreground = new SolidColorBrush(Colors.LightBlue);
+
+        try
+        {
+            CaseListResponse? response = await backendApi.GetCasesAsync();
+            CaseSummary? currentCase = response?.Cases.FirstOrDefault(item =>
+                string.Equals(item.CaseId, requestedCaseId, StringComparison.OrdinalIgnoreCase));
+
+            if (requestVersion != caseLoadVersion)
+            {
+                return;
+            }
+
+            if (currentCase == null || string.IsNullOrWhiteSpace(currentCase.EvidenceFile))
+            {
+                ClearCaseSelection("Evidence for the current case is unavailable.");
+                return;
+            }
+
+            string casesDirectory = await backendApi.GetCasesDirectoryAsync();
+            string evidenceDirectory = Path.Combine(casesDirectory, requestedCaseId, "evidence");
+            string evidencePath = Path.Combine(evidenceDirectory, currentCase.EvidenceFile);
+            var evidenceInfo = new FileInfo(evidencePath);
+
+            if (!evidenceInfo.Exists)
+            {
+                throw new FileNotFoundException("The current case evidence file was not found.", evidencePath);
+            }
+
+            string sha256 = await Task.Run(() => CalculateSha256(evidencePath));
+
+            if (requestVersion != caseLoadVersion)
+            {
+                return;
+            }
+
+            caseId = requestedCaseId;
+            selectedFilePath = evidencePath;
+            CaseIdText.Text = requestedCaseId;
+            FileNameText.Text = evidenceInfo.Name;
+            FileSizeText.Text = FormatFileSize(evidenceInfo.Length);
+            HashText.Text = sha256;
+            CaseLocationText.Text = $"Evidence stored in:{Environment.NewLine}{evidenceDirectory}";
+
+            bool analysisExists = currentCase.AnalysisExists;
+            StatusText.Text = analysisExists ? "Analysis complete" : "Evidence acquired";
+            StatusText.Foreground = new SolidColorBrush(Colors.LightGreen);
+            StartAnalysisButton.Content = analysisExists
+                ? "ANALYSIS COMPLETE"
+                : "START FORENSIC ANALYSIS";
+            StartAnalysisButton.IsEnabled = !analysisExists;
+        }
+        catch
+        {
+            if (requestVersion == caseLoadVersion)
+            {
+                ClearCaseSelection("Could not load the current case evidence.");
+            }
+        }
+    }
+
+
+    private void ClearCaseSelection(string status)
+    {
+        caseId = null;
+        selectedFilePath = null;
+        CaseIdText.Text = "—";
+        FileNameText.Text = "—";
+        FileSizeText.Text = "—";
+        HashText.Text = "—";
+        CaseLocationText.Text = string.Empty;
+        StatusText.Text = status;
+        StatusText.Foreground = new SolidColorBrush(Colors.OrangeRed);
+        StartAnalysisButton.Content = "START FORENSIC ANALYSIS";
+        StartAnalysisButton.IsEnabled = false;
     }
 
 
@@ -224,8 +326,14 @@ public partial class EvidenceView : UserControl
                 );
 
             // Commit the new selection only after its evidence copy has been hashed.
+            caseLoadVersion++;
             caseId = newCaseId;
             selectedFilePath = destinationPath;
+
+            if (Window.GetWindow(this) is MainWindow mainWindow)
+            {
+                mainWindow.SetCurrentCase(newCaseId);
+            }
 
 
             // =================================================

@@ -17,16 +17,29 @@ public partial class App : Application
     protected override async void OnStartup(
         StartupEventArgs e)
     {
+        base.OnStartup(e);
+
         backendProcessService =
             new BackendProcessService();
+
+        var startupWindow = new StartupWindow();
+        startupWindow.Show();
 
         try
         {
             await backendProcessService
                 .EnsureBackendRunningAsync();
+
+            var mainWindow = new MainWindow();
+            MainWindow = mainWindow;
+            mainWindow.Show();
+            ShutdownMode = ShutdownMode.OnMainWindowClose;
+            startupWindow.Close();
         }
         catch (Exception ex)
         {
+            startupWindow.Close();
+
             MessageBox.Show(
                 "FORENXAI could not start its backend service.\n\n" +
                 ex.Message,
@@ -38,8 +51,6 @@ public partial class App : Application
             Shutdown();
             return;
         }
-
-        base.OnStartup(e);
     }
 
 

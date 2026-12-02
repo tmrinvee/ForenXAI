@@ -75,6 +75,18 @@
                     Value="Center"/>
         </Style>
 
+        <Style x:Key="ReportCenteredCellTextStyle"
+               TargetType="TextBlock">
+            <Setter Property="TextAlignment"
+                    Value="Center"/>
+            <Setter Property="HorizontalAlignment"
+                    Value="Stretch"/>
+            <Setter Property="VerticalAlignment"
+                    Value="Center"/>
+            <Setter Property="TextTrimming"
+                    Value="CharacterEllipsis"/>
+        </Style>
+
         <Style x:Key="ReportCellStyle"
                TargetType="DataGridCell">
             <Setter Property="Background"
@@ -86,6 +98,8 @@
             <Setter Property="Padding"
                     Value="10,7"/>
             <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+            <Setter Property="HorizontalContentAlignment"
                     Value="Center"/>
             <Setter Property="FocusVisualStyle"
                     Value="{x:Null}"/>
@@ -716,6 +730,9 @@
                             <Setter Property="BorderThickness"
                                     Value="0,0,0,1"/>
 
+                            <Setter Property="HorizontalContentAlignment"
+                                    Value="Center"/>
+
                         </Style>
 
                     </DataGrid.ColumnHeaderStyle>
@@ -725,22 +742,27 @@
 
                         <DataGridTextColumn Header="Flow"
                                             Binding="{Binding FlowIndex}"
+                                            ElementStyle="{StaticResource ReportCenteredCellTextStyle}"
                                             Width="80"/>
 
                         <DataGridTextColumn Header="Prediction"
                                             Binding="{Binding PredictedClass}"
+                                            ElementStyle="{StaticResource ReportCenteredCellTextStyle}"
                                             Width="160"/>
 
                         <DataGridTextColumn Header="Confidence"
                                             Binding="{Binding ConfidenceDisplay}"
+                                            ElementStyle="{StaticResource ReportCenteredCellTextStyle}"
                                             Width="120"/>
 
                         <DataGridTextColumn Header="Review"
                                             Binding="{Binding ReviewDecision}"
+                                            ElementStyle="{StaticResource ReportCenteredCellTextStyle}"
                                             Width="130"/>
 
                         <DataGridTextColumn Header="Recommendation"
                                             Binding="{Binding RecommendationSummary}"
+                                            ElementStyle="{StaticResource ReportCenteredCellTextStyle}"
                                             Width="*"/>
 
                     </DataGrid.Columns>

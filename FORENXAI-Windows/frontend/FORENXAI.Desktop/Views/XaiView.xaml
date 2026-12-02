@@ -26,6 +26,9 @@
             <Setter Property="BorderThickness"
                     Value="0,0,1,1"/>
 
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Center"/>
+
         </Style>
 
 
@@ -80,6 +83,9 @@
             <Setter Property="VerticalContentAlignment"
                     Value="Center"/>
 
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Center"/>
+
             <Setter Property="FocusVisualStyle"
                     Value="{x:Null}"/>
 
@@ -115,6 +121,15 @@
 
             </Style.Triggers>
 
+        </Style>
+
+
+        <Style x:Key="XaiCenteredCellTextStyle"
+               TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
         </Style>
 
 
@@ -384,14 +399,17 @@
 
                             <DataGridTextColumn Header="Flow"
                                                 Binding="{Binding FlowIndex}"
+                                                ElementStyle="{StaticResource XaiCenteredCellTextStyle}"
                                                 Width="70"/>
 
                             <DataGridTextColumn Header="Class"
                                                 Binding="{Binding PredictedClass}"
+                                                ElementStyle="{StaticResource XaiCenteredCellTextStyle}"
                                                 Width="*"/>
 
                             <DataGridTextColumn Header="Confidence"
                                                 Binding="{Binding ConfidenceDisplay}"
+                                                ElementStyle="{StaticResource XaiCenteredCellTextStyle}"
                                                 Width="120"/>
 
                         </DataGrid.Columns>
@@ -612,22 +630,27 @@
 
                                     <DataGridTextColumn Header="#"
                                                         Binding="{Binding Rank}"
+                                                        ElementStyle="{StaticResource XaiCenteredCellTextStyle}"
                                                         Width="45"/>
 
                                     <DataGridTextColumn Header="Feature"
                                                         Binding="{Binding Feature}"
+                                                        ElementStyle="{StaticResource XaiCenteredCellTextStyle}"
                                                         Width="*"/>
 
                                     <DataGridTextColumn Header="Observed Value"
                                                         Binding="{Binding RawValue}"
+                                                        ElementStyle="{StaticResource XaiCenteredCellTextStyle}"
                                                         Width="125"/>
 
                                     <DataGridTextColumn Header="SHAP Value"
                                                         Binding="{Binding ShapValue}"
+                                                        ElementStyle="{StaticResource XaiCenteredCellTextStyle}"
                                                         Width="110"/>
 
                                     <DataGridTextColumn Header="Direction"
                                                         Binding="{Binding DirectionDisplay}"
+                                                        ElementStyle="{StaticResource XaiCenteredCellTextStyle}"
                                                         Width="150"/>
 
                                 </DataGrid.Columns>

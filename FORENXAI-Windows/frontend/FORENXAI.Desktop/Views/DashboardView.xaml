@@ -489,12 +489,23 @@
                                     <Setter Property="Padding" Value="12,10"/>
                                     <Setter Property="BorderBrush" Value="#1E293B"/>
                                     <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                 </Style>
                             </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Resources>
+                                <Style x:Key="CenteredCellTextStyle"
+                                       TargetType="TextBlock">
+                                    <Setter Property="TextAlignment" Value="Center"/>
+                                    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                </Style>
+                            </DataGrid.Resources>
                             <DataGrid.CellStyle>
                                 <Style TargetType="DataGridCell">
                                     <Setter Property="Padding" Value="10,7"/>
                                     <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                     <Setter Property="VerticalContentAlignment" Value="Center"/>
                                     <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                                 </Style>
@@ -521,18 +532,23 @@
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Flow"
                                                     Binding="{Binding FlowIndex}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="60"/>
                                 <DataGridTextColumn Header="Source"
                                                     Binding="{Binding Source}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="*"/>
                                 <DataGridTextColumn Header="Destination"
                                                     Binding="{Binding Destination}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="*"/>
                                 <DataGridTextColumn Header="Class"
                                                     Binding="{Binding PredictedClass}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="110"/>
                                 <DataGridTextColumn Header="Confidence"
                                                     Binding="{Binding ConfidenceDisplay}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="100"/>
                             </DataGrid.Columns>
 
@@ -720,12 +736,23 @@
                                     <Setter Property="Padding" Value="12,10"/>
                                     <Setter Property="BorderBrush" Value="#1E293B"/>
                                     <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                 </Style>
                             </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Resources>
+                                <Style x:Key="CenteredCellTextStyle"
+                                       TargetType="TextBlock">
+                                    <Setter Property="TextAlignment" Value="Center"/>
+                                    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                </Style>
+                            </DataGrid.Resources>
                             <DataGrid.CellStyle>
                                 <Style TargetType="DataGridCell">
                                     <Setter Property="Padding" Value="10,7"/>
                                     <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                     <Setter Property="VerticalContentAlignment" Value="Center"/>
                                     <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                                 </Style>
@@ -752,18 +779,23 @@
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="#"
                                                     Binding="{Binding Rank}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="45"/>
                                 <DataGridTextColumn Header="Feature"
                                                     Binding="{Binding Feature}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="*"/>
                                 <DataGridTextColumn Header="Observed Value"
                                                     Binding="{Binding RawValue}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="125"/>
                                 <DataGridTextColumn Header="SHAP Value"
                                                     Binding="{Binding ShapValue}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="110"/>
                                 <DataGridTextColumn Header="Direction"
                                                     Binding="{Binding DirectionDisplay}"
+                                                    ElementStyle="{StaticResource CenteredCellTextStyle}"
                                                     Width="155"/>
                             </DataGrid.Columns>
 

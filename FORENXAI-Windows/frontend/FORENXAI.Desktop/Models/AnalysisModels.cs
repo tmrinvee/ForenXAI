@@ -455,7 +455,9 @@ public class SuricataAnalysis
 {
     [JsonPropertyName("status")] public string Status { get; set; } = string.Empty;
     [JsonPropertyName("reason")] public string? Reason { get; set; }
+    [JsonPropertyName("engine_version")] public string? EngineVersion { get; set; }
     [JsonPropertyName("event_counts")] public Dictionary<string, int>? EventCounts { get; set; }
+    [JsonPropertyName("rules_warnings")] public List<string> RulesWarnings { get; set; } = new();
     [JsonPropertyName("alert_count")] public int AlertCount { get; set; }
     [JsonPropertyName("alerts_truncated")] public bool AlertsTruncated { get; set; }
     [JsonPropertyName("rules_sha256")] public string? RulesSha256 { get; set; }

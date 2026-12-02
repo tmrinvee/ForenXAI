@@ -10,9 +10,16 @@ public static class ReportNarrativeFormatter
     {
         var text = new StringBuilder();
         var suricata = report.SuricataAnalysis;
-        text.AppendLine($"Suricata: {suricata?.Status ?? "not available"}. {suricata?.Reason ?? ""}");
+        string engineVersion = suricata?.EngineVersion ?? string.Empty;
+        string suricataVersion = string.IsNullOrWhiteSpace(engineVersion)
+            ? string.Empty
+            : $" (engine {engineVersion})";
+        text.AppendLine($"Suricata: {suricata?.Status ?? "not available"}{suricataVersion}. {suricata?.Reason ?? ""}");
         if (suricata?.EventCounts is { Count: > 0 } counts)
             text.AppendLine("Event counts: " + string.Join(", ", counts.Select(kv => $"{kv.Key}: {kv.Value}")));
+        if (suricata?.RulesWarnings is { Count: > 0 } rulesWarnings)
+            foreach (string warning in rulesWarnings)
+                text.AppendLine("Rules compatibility: " + warning);
         if (suricata?.Status == "completed")
         {
             text.AppendLine($"Signature alerts: {suricata.AlertCount}; rules SHA-256: {suricata.RulesSha256}");

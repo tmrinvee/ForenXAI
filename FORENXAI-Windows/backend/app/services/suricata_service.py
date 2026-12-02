@@ -1,13 +1,15 @@
-"""Optional Suricata signature alerts and protocol metadata for case review.
+"""Suricata signature alerts and protocol metadata for case review.
 
 The engine uses a configured rules file and an isolated generated configuration.
-The feature is disabled until explicitly configured.
+Windows startup enables the feature; the engine and rules file remain external
+prerequisites and are reported as not configured when either is unavailable.
 """
 from collections import Counter
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -19,8 +21,21 @@ CONFIG = '''%YAML 1.1
 ---
 vars:
   address-groups:
-    HOME_NET: "[0.0.0.0/0,::/0]"
-    EXTERNAL_NET: "any"
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+    EXTERNAL_NET: "!$HOME_NET"
+    HTTP_SERVERS: "$HOME_NET"
+    SMTP_SERVERS: "$HOME_NET"
+    SQL_SERVERS: "$HOME_NET"
+    DNS_SERVERS: "$HOME_NET"
+    TELNET_SERVERS: "$HOME_NET"
+    AIM_SERVERS: "$EXTERNAL_NET"
+    DC_SERVERS: "$HOME_NET"
+    DNP3_SERVER: "$HOME_NET"
+    DNP3_CLIENT: "$HOME_NET"
+    MODBUS_CLIENT: "$HOME_NET"
+    MODBUS_SERVER: "$HOME_NET"
+    ENIP_CLIENT: "$HOME_NET"
+    ENIP_SERVER: "$HOME_NET"
   port-groups:
     HTTP_PORTS: "80"
     SHELLCODE_PORTS: "!80"
@@ -76,13 +91,17 @@ def public_result(value):
     if (not isinstance(counts, dict) or any(k not in ALLOWED_EVENTS or type(v) is not int or v < 0 for k, v in counts.items())
             or not isinstance(alerts, list) or len(alerts) > MAX_ALERTS or not all(isinstance(x, dict) for x in alerts)):
         return {'status': 'failed', 'mode': MODE, 'reason': 'Invalid Suricata results.'}
+    warnings = value.get('rules_warnings', [])
+    if not isinstance(warnings, list) or any(not isinstance(item, str) for item in warnings):
+        return {'status': 'failed', 'mode': MODE, 'reason': 'Invalid Suricata rule compatibility metadata.'}
     digest, rules_digest = value.get('capture_sha256', ''), value.get('rules_sha256', '')
     if any(not isinstance(d, str) or len(d) != 64 or any(c not in '0123456789abcdef' for c in d) for d in (digest, rules_digest)):
         return {'status': 'failed', 'mode': MODE, 'reason': 'Invalid evidence or rules checksum.'}
     fields = ('timestamp', 'src_ip', 'src_port', 'dest_ip', 'dest_port', 'proto', 'signature_id', 'signature', 'category', 'severity')
     safe = [{k: v for k, v in x.items() if k in fields and (isinstance(v, (str, int)) and not isinstance(v, bool))} for x in alerts]
     return {'status': 'completed', 'mode': MODE, 'capture_sha256': digest, 'rules_sha256': rules_digest,
-            'engine_version': '8.0.7', 'event_counts': dict(counts), 'alerts': safe,
+            'engine_version': value.get('engine_version', ''), 'event_counts': dict(counts), 'alerts': safe,
+            'rules_warnings': warnings,
             'alert_count': counts.get('alert', 0), 'alerts_truncated': counts.get('alert', 0) > len(safe),
             'reason': 'Signature alerts require investigator verification; absence of alerts does not establish a clean capture.'}
 
@@ -92,21 +111,47 @@ def analyze_capture(evidence_file, cancellation_event=None, **_ignored):
     mac_binary = Path('/opt/homebrew/bin/suricata')
     mac_rules = Path('/opt/homebrew/var/lib/suricata/rules/suricata.rules')
     auto_mac = sys.platform == 'darwin' and mac_binary.is_file() and mac_rules.is_file()
-    enabled = os.environ.get('FORENXAI_SURICATA_ENABLED', '1' if auto_mac else '0')
+    program_files = Path(os.environ.get('ProgramFiles', r'C:\Program Files'))
+    windows_binary = program_files / 'Suricata' / 'suricata.exe'
+    windows_rules = Path(__file__).resolve().parents[2] / 'suricata' / 'rules' / 'suricata.rules'
+    auto_windows = sys.platform == 'win32'
+    default_enabled = '1' if auto_mac or auto_windows else '0'
+    enabled = os.environ.get('FORENXAI_SURICATA_ENABLED', default_enabled)
     if enabled != '1':
-        return {'status': 'not_configured', 'reason': 'Optional Suricata signature analysis is disabled.'}
-    executable = os.environ.get('FORENXAI_SURICATA_EXECUTABLE', str(mac_binary) if auto_mac else '')
+        return {'status': 'not_configured', 'reason': 'Suricata signature analysis is disabled in windows-settings.cmd.'}
+    executable = os.environ.get(
+        'FORENXAI_SURICATA_EXECUTABLE',
+        str(mac_binary if auto_mac else windows_binary if auto_windows else ''),
+    )
     if not executable or not Path(executable).is_absolute() or not Path(executable).is_file():
-        return {'status': 'failed', 'mode': MODE, 'reason': 'Set an absolute path to Suricata 8.0.7.'}
-    rules = Path(os.environ.get('FORENXAI_SURICATA_RULES', str(mac_rules) if auto_mac else ''))
+        return {
+            'status': 'not_configured',
+            'reason': f'Suricata was not found at {executable or "the configured path"}. Install Suricata 7.0.x or 8.0.x, then set FORENXAI_SURICATA_EXECUTABLE in windows-settings.cmd.',
+        }
+    default_rules = mac_rules if auto_mac else windows_rules if auto_windows else Path()
+    rules = Path(os.environ.get('FORENXAI_SURICATA_RULES', str(default_rules)))
     if not rules.is_absolute() or not rules.is_file():
-        return {'status': 'failed', 'mode': MODE, 'reason': 'Set FORENXAI_SURICATA_RULES to an absolute path to a Suricata rule file.'}
+        return {
+            'status': 'not_configured',
+            'reason': f'Suricata rules were not found at {rules}. Run 4-SETUP-SURICATA-RULES.cmd or set FORENXAI_SURICATA_RULES in windows-settings.cmd.',
+        }
     process = None
     try:
         version = subprocess.run([executable, '-V'], capture_output=True, text=True, timeout=5, check=True)
         raise_if_analysis_cancelled(cancellation_event)
-        if version.stdout.strip() != 'This is Suricata version 8.0.7 RELEASE':
-            raise ValueError('Unverified Suricata version')
+        version_output = f'{version.stdout}\n{version.stderr}'
+        version_match = re.search(
+            r'This is Suricata version (\d+)\.(\d+)\.(\d+) RELEASE',
+            version_output,
+            re.IGNORECASE,
+        )
+        if version_match is None or (int(version_match.group(1)), int(version_match.group(2))) not in {(7, 0), (8, 0)}:
+            return {
+                'status': 'failed',
+                'mode': MODE,
+                'reason': 'FORENXAI supports Suricata 7.0.x and 8.0.x. Update the configured engine and try again.',
+            }
+        engine_version = '.'.join(version_match.groups())
         with tempfile.TemporaryDirectory(prefix='forenxai-suricata-') as temp:
             work = Path(temp)
             source = Path(evidence_file)
@@ -116,6 +161,18 @@ def analyze_capture(evidence_file, cancellation_event=None, **_ignored):
             if _digest(capture) != before or _digest(source) != before:
                 raise ValueError('Evidence changed during copy')
             rules_hash = _digest(rules)
+            rules_warnings = []
+            metadata_path = rules.with_name(rules.name + '.metadata.json')
+            if metadata_path.is_file():
+                try:
+                    metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
+                    omitted = metadata.get('omitted_file_magic_rules', 0)
+                    if type(omitted) is int and omitted > 0:
+                        rules_warnings.append(
+                            f'{omitted} rules using file.magic were excluded because this Suricata build does not support that keyword.'
+                        )
+                except (OSError, json.JSONDecodeError):
+                    rules_warnings.append('Suricata rule compatibility metadata could not be read.')
             copied_rules = work / 'forenxai.rules'
             shutil.copyfile(rules, copied_rules)
             if _digest(copied_rules) != rules_hash or _digest(rules) != rules_hash:
@@ -154,8 +211,9 @@ def analyze_capture(evidence_file, cancellation_event=None, **_ignored):
                                        **{k: detail[k] for k in ('signature_id', 'signature', 'category', 'severity') if k in detail}})
             if _digest(capture) != before or _digest(source) != before:
                 raise ValueError('Evidence changed during analysis')
-            return public_result({'status': 'completed', 'mode': MODE, 'capture_sha256': before,
-                                  'rules_sha256': rules_hash, 'event_counts': dict(counts), 'alerts': alerts})
+            return public_result({'status': 'completed', 'mode': MODE, 'engine_version': engine_version, 'capture_sha256': before,
+                                  'rules_sha256': rules_hash, 'rules_warnings': rules_warnings,
+                                  'event_counts': dict(counts), 'alerts': alerts})
     except AnalysisCancelled:
         if process is not None and process.poll() is None:
             process.kill()

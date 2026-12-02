@@ -639,7 +639,7 @@ def start_analysis(
 
 
         # Optional signature analysis; alerts are separate from model predictions.
-        attempt = _record_stage(case_directory, attempt, 'Checking optional Suricata analysis')
+        attempt = _record_stage(case_directory, attempt, 'Checking Suricata signature analysis')
         raise_if_analysis_cancelled(cancellation_event)
         suricata_result = analyze_suricata(evidence_file, cancellation_event=cancellation_event)
         raise_if_analysis_cancelled(cancellation_event)

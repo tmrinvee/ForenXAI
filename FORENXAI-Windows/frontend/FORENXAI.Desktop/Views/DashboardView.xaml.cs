@@ -1383,7 +1383,7 @@ public partial class DashboardView : UserControl
         if (status == "completed")
         {
             SuricataSummaryText.Text =
-                $"Scan completed. {totalAlertCount:N0} signature alert(s) recorded."
+                $"Scan completed with Suricata {result.EngineVersion ?? "unknown"}. {totalAlertCount:N0} signature alert(s) recorded."
                 + eventSummary
                 + (result.AlertsTruncated
                     ? " The displayed alert list is truncated."
@@ -1393,6 +1393,10 @@ public partial class DashboardView : UserControl
                 string.IsNullOrWhiteSpace(result.Reason)
                     ? "Signature matches require investigator verification. No alerts are not proof of clean traffic."
                     : result.Reason.Trim();
+            if (result.RulesWarnings is { Count: > 0 })
+            {
+                SuricataCautionText.Text += " " + string.Join(" ", result.RulesWarnings);
+            }
             SuricataCautionText.Visibility = Visibility.Visible;
 
             SuricataEmptyStateText.Text = totalAlertCount == 0
@@ -1416,7 +1420,7 @@ public partial class DashboardView : UserControl
             SuricataEmptyStateText.Text = status switch
             {
                 "not_configured" or "not_run" =>
-                    "Enable Suricata in windows-settings.cmd, then restart with 3-START.cmd.",
+                    "Install Suricata and run 4-SETUP-SURICATA-RULES.cmd. Edit windows-settings.cmd if the engine uses a custom path.",
                 "failed" =>
                     "No trustworthy alert results are available for this scan.",
                 _ =>

@@ -296,7 +296,7 @@
                                    Foreground="White"
                                    FontSize="16"
                                    FontWeight="Bold"/>
-                        <TextBlock Text="Rule-based alerts from the loaded case evidence"
+                        <TextBlock Text="Suricata scans the loaded capture with the configured signature rules. Alerts are review leads, not confirmed findings."
                                    Foreground="#94A3B8"
                                    FontSize="12"
                                    Margin="0,4,0,0"/>

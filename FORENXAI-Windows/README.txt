@@ -4,10 +4,11 @@ This folder contains the original WPF interface, a Windows x64 desktop executabl
 
 FIRST TIME (Windows 10/11 64-bit; internet required)
 1. Install 64-bit Python 3.12 with the Python launcher. Run 1-SETUP.cmd to create the Python environment and install backend dependencies.
-2. Install the compatible CICFlowMeter v4 source and its Windows jNetPcap native library, a 64-bit Java JDK 8, Apache Maven 3.9, Wireshark (including editcap) and Npcap. These third-party components are NOT included in this folder.
+2. Install the compatible CICFlowMeter v4 source and its Windows jNetPcap native library, a 64-bit Java JDK 8, Apache Maven 3.9, Wireshark (including editcap), Npcap, and the Suricata 64-bit Windows engine. Suricata 7.0.x and 8.0.x are supported; these third-party components are NOT included in this folder.
 3. Confirm Java and Maven work on the command line. If tool paths differ from the defaults below, edit windows-settings.cmd and uncomment the appropriate lines. The CICFlowMeter source must contain pom.xml; the configured native directory must contain jnetpcap.jar and jnetpcap.dll.
 4. Open 2-SETUP-EXTRACTOR.cmd. It installs the local jNetPcap JAR in your Maven repository and compiles CICFlowMeter; Maven may download dependencies. Resolve any reported errors before proceeding.
-5. Open 3-START.cmd. Select a PCAP or PCAPNG from the Evidence screen and start the multiclass analysis. For an initial workflow check, select the included FORENXAI-test-capture.pcap. It is a synthetic test capture and is not labeled ground truth or an accuracy test. Windows end-to-end extraction still needs verification on the recipient computer.
+5. After installing Suricata, open 4-SETUP-SURICATA-RULES.cmd. It downloads the compatible Emerging Threats Open rules and saves the merged rules file under backend\suricata\rules. Internet access is required.
+6. Open 3-START.cmd. Select a PCAP or PCAPNG from the Evidence screen and start the multiclass analysis. For an initial workflow check, select the included FORENXAI-test-capture.pcap. It is a synthetic test capture and is not labeled ground truth or an accuracy test. Windows end-to-end extraction still needs verification on the recipient computer.
 
 Obtain the prerequisites from their official sources:
 Python: https://www.python.org/downloads/
@@ -16,6 +17,7 @@ Java 8: https://adoptium.net/temurin/releases/
 Maven: https://maven.apache.org/download.cgi
 Wireshark: https://www.wireshark.org/download.html
 Npcap: https://npcap.com/
+Suricata: https://suricata.io/download/
 
 The Windows Investigation screen and reports use the multiclass findings. The Reports screen can export PDF and JSON.
 
@@ -35,7 +37,7 @@ The application uses the exploratory five-class adaptive XGBoost model: Benign, 
 IMPORTANT: Results are research outputs, not proof of an attack. SHAP explains the multiclass model. Packet links are candidate associations; hashes do not establish chain of custody.
 
 Recommendations and investigation:
-Reports include candidate-flow references, suggested investigator actions, NIST/MITRE links, priority explanations, and saved investigator decisions. Packet links are candidate matches and require verification. The default recommendations use a curated lookup; optional local RAG requires the Qwen runtime/model and FORENXAI_RAG_ENABLED=1. All supported threat classes have at least one class-related source, although some references cover only a narrow example and require expert review. Generated text must be reviewed. Suricata can also provide signature alerts using a separately installed engine and rules. See the optional Suricata section below for setup and verification limits. The five-class model is exploratory and does not yet satisfy the selected-dataset validation protocol.
+Reports include candidate-flow references, suggested investigator actions, NIST/MITRE links, priority explanations, and saved investigator decisions. Packet links are candidate matches and require verification. The default recommendations use a curated lookup; optional local RAG requires the Qwen runtime/model and FORENXAI_RAG_ENABLED=1. All supported threat classes have at least one class-related source, although some references cover only a narrow example and require expert review. Generated text must be reviewed. Suricata signatures are also shown in the Forensic Dashboard when the engine and rules are available. The five-class model is exploratory and does not yet satisfy the selected-dataset validation protocol.
 
 SURICATA SIGNATURE DETECTION
-Install Suricata 8.0.7 and a compatible rule set separately. Set FORENXAI_SURICATA_ENABLED, FORENXAI_SURICATA_EXECUTABLE and FORENXAI_SURICATA_RULES in windows-settings.cmd, then start with 3-START.cmd. The case report includes alert details and a rule-file hash. Alerts require investigator review. A failed or unavailable scan is not a clean scan. Processing uses an evidence copy and a 60-second time limit. The Windows integration requires verification on a Windows computer.
+Suricata is enabled by default in windows-settings.cmd. Install the 64-bit Windows engine, then run 4-SETUP-SURICATA-RULES.cmd once to download Emerging Threats Open signatures compatible with the installed 7.0.x or 8.0.x engine. The script validates the signatures with the installed engine before saving them under backend\suricata\rules; these downloaded rules are not committed with the project. If the engine lacks the file.magic keyword, the setup omits only signatures that use it and the dashboard reports the count. Edit FORENXAI_SURICATA_EXECUTABLE or FORENXAI_SURICATA_RULES in windows-settings.cmd if your paths differ. Start the app with 3-START.cmd and analyze a capture; previously saved cases are not rescanned automatically. Open the Dashboard tab and load that case to see the scan status, engine version, event counts, rule-file SHA-256, compatibility notes, and alert table. Alerts are review leads, not confirmed findings. No alerts do not establish that a capture is clean, and a failed/unavailable scan is not a clean scan. Processing uses an evidence copy and a 60-second time limit. The Windows end-to-end integration still needs recipient-side verification.

@@ -25,7 +25,7 @@ echo Compiling CICFlowMeter. Maven may need to download dependencies...
 call "%FORENXAI_MAVEN_EXECUTABLE%" -f "%FORENXAI_CICFLOWMETER_ROOT%\pom.xml" -DskipTests compile
 if errorlevel 1 goto :fail
 if not exist "%FORENXAI_CICFLOWMETER_ROOT%\target\classes\cic\cs\unb\ca\ifm\Cmd.class" (echo Cmd.class was not produced. Check the CICFlowMeter source and Maven output. & goto :fail)
-echo Extractor build completed. Install Npcap and Wireshark, then open 3-START.cmd.
+echo Extractor build completed. Install Npcap, Wireshark, and Suricata; run 4-SETUP-SURICATA-RULES.cmd, then open 3-START.cmd.
 echo This check does not verify feature equivalence or replace a real PCAP test.
 pause
 exit /b 0

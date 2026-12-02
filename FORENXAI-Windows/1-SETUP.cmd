@@ -19,7 +19,7 @@ popd
 echo.
 echo Python setup complete. Install and configure the Windows extraction tools as described in README.txt before analyzing captures.
 echo Next configure the Windows extraction tools and open 2-SETUP-EXTRACTOR.cmd.
-echo After extractor setup succeeds, open 3-START.cmd.
+echo After extractor setup succeeds, install Suricata and run 4-SETUP-SURICATA-RULES.cmd, then open 3-START.cmd.
 pause
 exit /b 0
 :fail

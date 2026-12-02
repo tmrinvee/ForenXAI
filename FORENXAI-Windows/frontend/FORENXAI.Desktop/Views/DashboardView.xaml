@@ -13,6 +13,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- HEADER -->
@@ -270,8 +271,199 @@
 
         </Grid>
 
+        <!-- SURICATA ALERTS -->
+        <Border Grid.Row="3"
+                Background="#111827"
+                CornerRadius="10"
+                Padding="16"
+                Margin="0,0,0,18">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="SURICATA SIGNATURE ALERTS"
+                                   Foreground="White"
+                                   FontSize="16"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Rule-based alerts from the loaded case evidence"
+                                   Foreground="#94A3B8"
+                                   FontSize="12"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <Border x:Name="SuricataStatusBadge"
+                            Grid.Column="1"
+                            Background="#334155"
+                            CornerRadius="8"
+                            Padding="10,4"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="SuricataStatusText"
+                                   Text="NO CASE LOADED"
+                                   Foreground="#CBD5E1"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"/>
+                    </Border>
+                </Grid>
+
+                <StackPanel Grid.Row="1"
+                            Margin="0,12,0,0">
+                    <TextBlock x:Name="SuricataSummaryText"
+                               Text="Load a case to view Suricata scan results."
+                               Foreground="#E2E8F0"
+                               FontSize="13"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="SuricataCautionText"
+                               Foreground="#FBBF24"
+                               FontSize="11"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,0"
+                               Visibility="Collapsed"/>
+                    <TextBlock x:Name="SuricataRulesText"
+                               Foreground="#64748B"
+                               FontSize="10"
+                               FontFamily="Consolas"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,0"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+
+                <Grid Grid.Row="2"
+                      Margin="0,12,0,0">
+                    <TextBlock x:Name="SuricataEmptyStateText"
+                               Text="Load a case to view Suricata scan results."
+                               Foreground="#94A3B8"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,4"/>
+
+                    <DataGrid x:Name="SuricataAlertsDataGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              CanUserResizeRows="False"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#1E293B"
+                              VerticalGridLinesBrush="#1E293B"
+                              Background="#0F172A"
+                              Foreground="#E2E8F0"
+                              BorderBrush="#1E293B"
+                              BorderThickness="1"
+                              RowBackground="#0F172A"
+                              AlternatingRowBackground="#111827"
+                              MinHeight="80"
+                              MaxHeight="250"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              ScrollViewer.CanContentScroll="True"
+                              EnableRowVirtualization="True"
+                              VirtualizingPanel.IsVirtualizing="True"
+                              VirtualizingPanel.VirtualizationMode="Recycling"
+                              Visibility="Collapsed">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#0B1220"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="10,8"/>
+                                <Setter Property="BorderBrush" Value="#1E293B"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="#E2E8F0"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="8,5"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGrid.CellStyle>
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Foreground" Value="#E2E8F0"/>
+                                <Setter Property="BorderBrush" Value="#1E293B"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Setter Property="MinHeight" Value="36"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#172033"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#1E3A8A"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Timestamp"
+                                                Binding="{Binding Timestamp}"
+                                                Width="180"/>
+                            <DataGridTemplateColumn Header="Severity" Width="105">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding SeverityBackground}"
+                                                CornerRadius="7"
+                                                Padding="8,2"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding SeverityDisplay}"
+                                                       Foreground="{Binding SeverityForeground}"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Signature" Width="2*" MinWidth="240">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Signature}"
+                                                   Foreground="#E2E8F0"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding Signature}"
+                                                   HorizontalAlignment="Stretch"
+                                                   VerticalAlignment="Center"
+                                                   TextAlignment="Left"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Signature ID"
+                                                Binding="{Binding SignatureId}"
+                                                Width="95"/>
+                            <DataGridTextColumn Header="Source"
+                                                Binding="{Binding Source}"
+                                                Width="*"
+                                                MinWidth="140"/>
+                            <DataGridTextColumn Header="Destination"
+                                                Binding="{Binding Destination}"
+                                                Width="*"
+                                                MinWidth="140"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+        </Border>
+
         <!-- MAIN DASHBOARD -->
-        <Grid Grid.Row="3">
+        <Grid Grid.Row="4">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="1.15*"/>

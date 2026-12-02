@@ -27,6 +27,7 @@ public partial class DashboardView : UserControl
     private readonly ObservableCollection<ThreatRow> threats;
     private readonly ObservableCollection<ShapRow> shapRows;
     private readonly ObservableCollection<TrafficLegendRow> trafficLegendRows;
+    private readonly ObservableCollection<SuricataAlertRow> suricataAlerts;
 
 
     // =========================================================
@@ -42,10 +43,12 @@ public partial class DashboardView : UserControl
         threats = new ObservableCollection<ThreatRow>();
         shapRows = new ObservableCollection<ShapRow>();
         trafficLegendRows = new ObservableCollection<TrafficLegendRow>();
+        suricataAlerts = new ObservableCollection<SuricataAlertRow>();
 
         ThreatDataGrid.ItemsSource = threats;
         ShapDataGrid.ItemsSource = shapRows;
         TrafficLegendItemsControl.ItemsSource = trafficLegendRows;
+        SuricataAlertsDataGrid.ItemsSource = suricataAlerts;
 
         OpenXaiButton.IsEnabled = false;
 
@@ -112,6 +115,22 @@ public partial class DashboardView : UserControl
 
             threats.Clear();
             shapRows.Clear();
+            suricataAlerts.Clear();
+            SetSuricataStatus(
+                "LOADING",
+                Brushes.SlateGray,
+                Brushes.LightGray
+            );
+            SuricataSummaryText.Text =
+                $"Loading Suricata results for {caseId}...";
+            SuricataCautionText.Text = string.Empty;
+            SuricataCautionText.Visibility = Visibility.Collapsed;
+            SuricataRulesText.Text = string.Empty;
+            SuricataRulesText.Visibility = Visibility.Collapsed;
+            SuricataEmptyStateText.Text =
+                "Retrieving signature alert details...";
+            SuricataEmptyStateText.Visibility = Visibility.Visible;
+            SuricataAlertsDataGrid.Visibility = Visibility.Collapsed;
 
             currentAnalysis =
                 await backendApi.GetAnalysisAsync(
@@ -132,6 +151,7 @@ public partial class DashboardView : UserControl
             LoadSummary();
             LoadTrafficClassification();
             LoadThreats();
+            LoadSuricata();
 
 
             StatusText.Text =
@@ -1195,6 +1215,23 @@ public partial class DashboardView : UserControl
         threats.Clear();
         shapRows.Clear();
         trafficLegendRows.Clear();
+        suricataAlerts.Clear();
+
+        SetSuricataStatus(
+            "NO CASE LOADED",
+            Brushes.SlateGray,
+            Brushes.LightGray
+        );
+        SuricataSummaryText.Text =
+            "Load a case to view its Suricata scan results.";
+        SuricataCautionText.Text = string.Empty;
+        SuricataCautionText.Visibility = Visibility.Collapsed;
+        SuricataEmptyStateText.Text =
+            "Suricata results will appear here after loading a case.";
+        SuricataEmptyStateText.Visibility = Visibility.Visible;
+        SuricataAlertsDataGrid.Visibility = Visibility.Collapsed;
+        SuricataRulesText.Text = string.Empty;
+        SuricataRulesText.Visibility = Visibility.Collapsed;
 
         TrafficChartCanvas.Children.Clear();
 
@@ -1248,6 +1285,169 @@ public partial class DashboardView : UserControl
 
         OpenXaiButton.IsEnabled =
             false;
+    }
+
+
+    // =========================================================
+    // SURICATA SIGNATURE RESULTS
+    // =========================================================
+
+    private void LoadSuricata()
+    {
+        suricataAlerts.Clear();
+
+        SuricataRulesText.Text = string.Empty;
+        SuricataRulesText.Visibility = Visibility.Collapsed;
+
+        SuricataAnalysis? result =
+            currentAnalysis?.SuricataAnalysis;
+
+        if (result == null)
+        {
+            SetSuricataStatus(
+                "NOT AVAILABLE",
+                Brushes.SlateGray,
+                Brushes.LightGray
+            );
+            SuricataSummaryText.Text =
+                "This case has no Suricata result attached.";
+            SuricataCautionText.Text = string.Empty;
+            SuricataCautionText.Visibility = Visibility.Collapsed;
+            SuricataEmptyStateText.Text =
+                "Load a case with Suricata enabled to view signature alerts.";
+            SuricataEmptyStateText.Visibility = Visibility.Visible;
+            SuricataAlertsDataGrid.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        string status =
+            (result.Status ?? string.Empty).Trim().ToLowerInvariant();
+
+        switch (status)
+        {
+            case "completed":
+                SetSuricataStatus(
+                    "SCAN COMPLETE",
+                    Brushes.DarkGreen,
+                    Brushes.LightGreen
+                );
+                break;
+
+            case "not_configured":
+            case "not_run":
+                SetSuricataStatus(
+                    "NOT CONFIGURED",
+                    Brushes.SlateGray,
+                    Brushes.LightGray
+                );
+                break;
+
+            case "failed":
+                SetSuricataStatus(
+                    "SCAN FAILED",
+                    Brushes.DarkRed,
+                    Brushes.MistyRose
+                );
+                break;
+
+            default:
+                SetSuricataStatus(
+                    string.IsNullOrWhiteSpace(status)
+                        ? "UNKNOWN STATUS"
+                        : status.Replace('_', ' ').ToUpperInvariant(),
+                    Brushes.SlateGray,
+                    Brushes.LightGray
+                );
+                break;
+        }
+
+        List<SuricataAlert> alerts = result.Alerts ?? new List<SuricataAlert>();
+
+        foreach (SuricataAlert alert in alerts)
+        {
+            suricataAlerts.Add(new SuricataAlertRow(alert));
+        }
+
+        int totalAlertCount = Math.Max(result.AlertCount, alerts.Count);
+
+        var eventCounts = result.EventCounts;
+        string eventSummary = eventCounts == null || eventCounts.Count == 0
+            ? string.Empty
+            : " Events: " + string.Join(
+                " · ",
+                eventCounts
+                    .OrderBy(item => item.Key, StringComparer.OrdinalIgnoreCase)
+                    .Select(item => $"{item.Key} {item.Value:N0}")
+            ) + ".";
+
+        if (status == "completed")
+        {
+            SuricataSummaryText.Text =
+                $"Scan completed. {totalAlertCount:N0} signature alert(s) recorded."
+                + eventSummary
+                + (result.AlertsTruncated
+                    ? " The displayed alert list is truncated."
+                    : string.Empty);
+
+            SuricataCautionText.Text =
+                string.IsNullOrWhiteSpace(result.Reason)
+                    ? "Signature matches require investigator verification. No alerts are not proof of clean traffic."
+                    : result.Reason.Trim();
+            SuricataCautionText.Visibility = Visibility.Visible;
+
+            SuricataEmptyStateText.Text = totalAlertCount == 0
+                ? "No signature alerts were reported for this capture."
+                : "Alert details were not included in the analysis response.";
+        }
+        else
+        {
+            string reason = string.IsNullOrWhiteSpace(result.Reason)
+                ? "No additional scan details were provided."
+                : result.Reason.Trim();
+
+            SuricataSummaryText.Text = reason;
+            SuricataCautionText.Text = status == "failed"
+                ? "A failed or unavailable scan does not mean the capture is clean."
+                : string.Empty;
+            SuricataCautionText.Visibility = status == "failed"
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+            SuricataEmptyStateText.Text = status switch
+            {
+                "not_configured" or "not_run" =>
+                    "Enable Suricata in windows-settings.cmd, then restart with 3-START.cmd.",
+                "failed" =>
+                    "No trustworthy alert results are available for this scan.",
+                _ =>
+                    "No signature alerts are available for this scan."
+            };
+        }
+
+        SuricataRulesText.Text = string.IsNullOrWhiteSpace(result.RulesSha256)
+            ? string.Empty
+            : $"Rules SHA-256: {result.RulesSha256}";
+        SuricataRulesText.Visibility = string.IsNullOrWhiteSpace(result.RulesSha256)
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+
+        bool hasAlerts = suricataAlerts.Count > 0;
+        SuricataAlertsDataGrid.Visibility = hasAlerts
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        SuricataEmptyStateText.Visibility = hasAlerts
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+    }
+
+    private void SetSuricataStatus(
+        string text,
+        Brush background,
+        Brush foreground)
+    {
+        SuricataStatusText.Text = text;
+        SuricataStatusBadge.Background = background;
+        SuricataStatusText.Foreground = foreground;
     }
 
 
@@ -1519,5 +1719,56 @@ public partial class DashboardView : UserControl
                 _ =>
                     Direction
             };
+    }
+
+
+    // =========================================================
+    // SURICATA ALERT DISPLAY ROW
+    // =========================================================
+
+    private sealed class SuricataAlertRow
+    {
+        public SuricataAlertRow(SuricataAlert alert)
+        {
+            Timestamp = string.IsNullOrWhiteSpace(alert.Timestamp)
+                ? "—"
+                : alert.Timestamp;
+            Signature = string.IsNullOrWhiteSpace(alert.Signature)
+                ? "Unspecified signature"
+                : alert.Signature;
+            SignatureId = alert.SignatureId > 0
+                ? alert.SignatureId.ToString()
+                : "—";
+            Source = FormatEndpoint(alert.SourceIp, alert.SourcePort);
+            Destination = FormatEndpoint(alert.DestinationIp, alert.DestinationPort);
+
+            (SeverityDisplay, SeverityBackground, SeverityForeground) = alert.Severity switch
+            {
+                1 => ("High (1)", Brushes.DarkRed, Brushes.MistyRose),
+                2 => ("Medium (2)", Brushes.DarkGoldenrod, Brushes.LemonChiffon),
+                3 => ("Low (3)", Brushes.DarkGreen, Brushes.LightGreen),
+                int severity => ($"Priority {severity}", Brushes.SlateGray, Brushes.LightGray),
+                _ => ("Unknown", Brushes.SlateGray, Brushes.LightGray)
+            };
+        }
+
+        public string Timestamp { get; }
+        public string Signature { get; }
+        public string SignatureId { get; }
+        public string Source { get; }
+        public string Destination { get; }
+        public string SeverityDisplay { get; }
+        public Brush SeverityBackground { get; }
+        public Brush SeverityForeground { get; }
+
+        private static string FormatEndpoint(string? ip, int? port)
+        {
+            if (string.IsNullOrWhiteSpace(ip))
+                return "Unknown";
+
+            return port.HasValue
+                ? $"{ip}:{port.Value}"
+                : ip;
+        }
     }
 }

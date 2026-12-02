@@ -4,9 +4,11 @@ from app.services.analysis_cancellation_service import AnalysisCancelled, raise_
 from app.services.packet_verification import verify_packet_reference
 from pathlib import Path
 from hashlib import sha256
+import errno
 import json
 import os
 import re
+import shutil
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException
@@ -61,6 +63,44 @@ def _record_stage(case_directory, attempt, stage):
     except Exception:
         logger.exception('Unable to update analysis progress for %s', case_directory)
         return attempt
+
+
+def _remove_temporary_analysis_output(case_directory, case_id):
+    if case_directory is None:
+        return
+    try:
+        (case_directory / 'analysis.tmp').unlink(missing_ok=True)
+    except OSError:
+        logger.exception('Could not remove temporary analysis output | Case ID: %s', case_id)
+
+
+class _DiskSpaceGuardedWriter:
+    """Stop streamed JSON output before it exhausts the case drive."""
+
+    _reserve_bytes = 512 * 1024 * 1024
+    _check_interval_bytes = 32 * 1024 * 1024
+
+    def __init__(self, stream, directory):
+        self.stream = stream
+        self.directory = directory
+        self.bytes_since_check = 0
+
+    def write(self, value):
+        chunk_bytes = len(value.encode('utf-8'))
+        if self.bytes_since_check + chunk_bytes >= self._check_interval_bytes:
+            free_bytes = shutil.disk_usage(self.directory).free
+            if free_bytes - chunk_bytes < self._reserve_bytes:
+                raise HTTPException(
+                    status_code=507,
+                    detail=(
+                        'Not enough free disk space to save this analysis. '
+                        'Free disk space and retry; the previous saved analysis is preserved.'
+                    ),
+                )
+            self.bytes_since_check = 0
+        result = self.stream.write(value)
+        self.bytes_since_check += chunk_bytes
+        return result
 
 
 # ============================================================
@@ -735,6 +775,16 @@ def start_analysis(
         )
 
 
+        reserve_bytes = _DiskSpaceGuardedWriter._reserve_bytes
+        if shutil.disk_usage(case_directory).free < reserve_bytes:
+            raise HTTPException(
+                status_code=507,
+                detail=(
+                    'Not enough free disk space to save this analysis. '
+                    'Free disk space and retry; the previous saved analysis is preserved.'
+                ),
+            )
+
         with temporary_file.open(
             "w",
             encoding="utf-8"
@@ -742,7 +792,7 @@ def start_analysis(
 
             json.dump(
                 analysis_result,
-                file,
+                _DiskSpaceGuardedWriter(file, case_directory),
                 indent=4,
                 ensure_ascii=False
             )
@@ -910,11 +960,7 @@ def start_analysis(
 
 
     except AnalysisCancelled:
-
-        try:
-            (case_directory / 'analysis.tmp').unlink(missing_ok=True)
-        except (OSError, TypeError):
-            logger.exception('Could not remove temporary analysis output after cancellation | Case ID: %s', request.case_id)
+        _remove_temporary_analysis_output(case_directory, request.case_id)
 
         if attempt is not None and attempt.get('status') == 'running':
             try:
@@ -931,6 +977,8 @@ def start_analysis(
 
 
     except HTTPException as error:
+
+        _remove_temporary_analysis_output(case_directory, request.case_id)
 
         if attempt is not None and attempt.get('status') == 'running':
             try:
@@ -952,9 +1000,17 @@ def start_analysis(
 
     except Exception as error:
 
+        _remove_temporary_analysis_output(case_directory, request.case_id)
+        is_disk_full = isinstance(error, OSError) and error.errno == errno.ENOSPC
+        error_detail = (
+            'Not enough free disk space to save this analysis. '
+            'Free disk space and retry; the previous saved analysis is preserved.'
+            if is_disk_full else f'{type(error).__name__}: {error}'
+        )
+
         if attempt is not None and attempt.get('status') == 'running':
             try:
-                finish_attempt(case_directory, attempt, error)
+                finish_attempt(case_directory, attempt, error_detail)
             except Exception:
                 logger.exception('Could not record failed analysis attempt | Case ID: %s', request.case_id)
 
@@ -972,19 +1028,17 @@ def start_analysis(
             request.case_id,
             request.file_name,
             type(error).__name__,
-            error,
+            error_detail,
         )
 
 
         raise HTTPException(
-            status_code=500,
-            detail=(
-                f"{type(error).__name__}: "
-                f"{error}"
-            )
+            status_code=507 if is_disk_full else 500,
+            detail=error_detail,
         )
 
     finally:
+        _remove_temporary_analysis_output(case_directory, request.case_id)
         if cancellation_event is not None:
             unregister_analysis(request.case_id, cancellation_event)
         if case_lock is not None:

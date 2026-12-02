@@ -275,6 +275,14 @@ def _terminate_process_tree(process):
 
 
 def _run_cancellable_process(command, cancellation_event, *, timeout, **options):
+    capture_output = options.pop("capture_output", False)
+    check = options.pop("check", False)
+    if capture_output:
+        if "stdout" in options or "stderr" in options:
+            raise ValueError("capture_output cannot be combined with stdout or stderr.")
+        options["stdout"] = subprocess.PIPE
+        options["stderr"] = subprocess.PIPE
+
     process = subprocess.Popen(command, **options)
     started_at = time.monotonic()
     try:
@@ -286,7 +294,15 @@ def _run_cancellable_process(command, cancellation_event, *, timeout, **options)
             try:
                 stdout, stderr = process.communicate(timeout=min(0.25, remaining))
                 raise_if_analysis_cancelled(cancellation_event)
-                return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+                result = subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+                if check and result.returncode != 0:
+                    raise subprocess.CalledProcessError(
+                        result.returncode,
+                        command,
+                        output=result.stdout,
+                        stderr=result.stderr,
+                    )
+                return result
             except subprocess.TimeoutExpired:
                 continue
     except (AnalysisCancelled, subprocess.TimeoutExpired):

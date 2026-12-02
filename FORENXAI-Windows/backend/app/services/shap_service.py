@@ -230,14 +230,6 @@ def _generate_shap_explanations_impl(
         scaled_matrix.shape[0],
     )
 
-    shap_values = np.asarray(
-        shap_output.values
-    )
-
-    base_values = np.asarray(
-        shap_output.base_values
-    )
-
     print(
         "[FORENXAI] SHAP values shape: "
         f"{shap_values.shape}",

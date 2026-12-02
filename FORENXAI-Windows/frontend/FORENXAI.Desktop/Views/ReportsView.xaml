@@ -580,36 +580,97 @@
 
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <Grid Grid.Row="0" Visibility="Collapsed"
-                      Margin="0,0,0,12">
+                <!-- Separate the case summary from investigator recommendations. -->
+                <Grid Grid.Row="0" Margin="0,0,0,16">
 
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="#0F172A"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="18"
+                            Margin="0,0,8,0"
+                            MinHeight="190">
+                        <StackPanel>
+                            <TextBlock Text="CASE SUMMARY"
+                                       Style="{StaticResource SectionTitleStyle}"
+                                       FontSize="16"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock x:Name="CaptureWhatMeansText"
+                                       Foreground="#E2E8F0"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       LineHeight="21"/>
+                            <TextBlock x:Name="CaptureInterpretationText"
+                                       Foreground="#94A3B8"
+                                       FontSize="13"
+                                       TextWrapping="Wrap"
+                                       LineHeight="20"
+                                       Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            Background="#0F172A"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="18"
+                            Margin="8,0,0,0"
+                            MinHeight="190">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="RECOMMENDATIONS"
+                                       Style="{StaticResource SectionTitleStyle}"
+                                       FontSize="16"
+                                       Margin="0,0,0,10"/>
+                            <ScrollViewer Grid.Row="1"
+                                          MaxHeight="300"
+                                          VerticalScrollBarVisibility="Auto">
+                                <TextBlock x:Name="RecommendationsText"
+                                           Foreground="#E2E8F0"
+                                           FontSize="13"
+                                           TextWrapping="Wrap"
+                                           LineHeight="20"/>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="0,0,0,10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-
-                    <TextBlock Grid.Column="0"
-                               Text="Threat Findings"
+                    <TextBlock Text="THREAT FINDINGS"
                                Style="{StaticResource SectionTitleStyle}"
-                               Margin="0"/>
-
+                               FontSize="16"
+                               Margin="0"
+                               VerticalAlignment="Center"/>
                     <TextBlock Grid.Column="1"
                                x:Name="ThreatFindingCountText"
                                Text="0 findings"
                                Foreground="#94A3B8"
                                VerticalAlignment="Center"/>
-
                 </Grid>
 
-
-                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><TextBlock x:Name="CaptureAnalysisText" TextWrapping="Wrap" Foreground="#E2E8F0" Margin="0,0,0,16"/></ScrollViewer>
-
-                <DataGrid Grid.Row="2" Visibility="Collapsed"
+                <DataGrid Grid.Row="2"
                           x:Name="ThreatFindingsDataGrid"
+                          MinHeight="200"
                           AutoGenerateColumns="False"
                           CanUserAddRows="False"
                           CanUserDeleteRows="False"

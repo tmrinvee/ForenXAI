@@ -7,6 +7,7 @@ import shap
 from app.services.logging_service import (
     logger,
 )
+from app.services.analysis_cancellation_service import raise_if_analysis_cancelled
 
 from app.services.model_service import (
     load_model_bundle
@@ -23,7 +24,8 @@ _explainer = None
 
 def _generate_shap_explanations_impl(
     ml_result: dict,
-    top_n: int = 5
+    top_n: int = 5,
+    cancellation_event=None,
 ) -> dict:
     """
     Generate TreeSHAP explanations for each classified flow.
@@ -192,9 +194,36 @@ def _generate_shap_explanations_impl(
         flush=True
     )
 
-    shap_output = explainer(
-        scaled_matrix
-    )
+    shap_value_chunks = []
+    base_value_chunks = []
+    constant_base_values = None
+    chunk_size = 64
+    for start in range(0, len(scaled_matrix), chunk_size):
+        raise_if_analysis_cancelled(cancellation_event)
+        shap_output = explainer(scaled_matrix[start:start + chunk_size])
+        values = np.asarray(shap_output.values)
+        base_values_chunk = np.asarray(shap_output.base_values)
+        shap_value_chunks.append(values)
+        if base_values_chunk.ndim == 1 and len(base_values_chunk) == len(classes):
+            constant_base_values = base_values_chunk
+        else:
+            base_value_chunks.append(base_values_chunk)
+
+    raise_if_analysis_cancelled(cancellation_event)
+    first_values = shap_value_chunks[0]
+    if first_values.ndim == 3 and first_values.shape[1] == len(features):
+        shap_values = np.concatenate(shap_value_chunks, axis=0)
+    elif first_values.ndim == 3 and first_values.shape[2] == len(features):
+        shap_values = np.concatenate(shap_value_chunks, axis=1)
+    elif first_values.ndim == 2:
+        shap_values = np.concatenate(shap_value_chunks, axis=0)
+    else:
+        raise ValueError(f"Unsupported SHAP output shape: {first_values.shape}")
+
+    if constant_base_values is not None:
+        base_values = constant_base_values
+    else:
+        base_values = np.concatenate(base_value_chunks, axis=0)
 
     logger.info(
         "TreeSHAP value calculation completed | Rows: %s",
@@ -357,7 +386,9 @@ def _generate_shap_explanations_impl(
     # while the displayed confidence is a softmax probability. A future model
     # family must provide and validate its own explanation contract rather
     # than being silently interpreted as XGBoost margins.
+    raise_if_analysis_cancelled(cancellation_event)
     margins = np.asarray(model.predict(scaled_matrix, output_margin=True), dtype=np.float64)
+    raise_if_analysis_cancelled(cancellation_event)
     expected_shape = (number_of_rows, number_of_classes)
     if margins.shape != expected_shape or not np.isfinite(margins).all():
         raise ValueError("Model returned invalid multiclass raw margins for SHAP verification.")
@@ -377,6 +408,8 @@ def _generate_shap_explanations_impl(
     for row_index, finding in enumerate(
         findings
     ):
+
+        raise_if_analysis_cancelled(cancellation_event)
 
         predicted_class = str(
             finding.get(
@@ -693,7 +726,8 @@ def _generate_shap_explanations_impl(
 
 def generate_shap_explanations(
     ml_result: dict,
-    top_n: int = 5
+    top_n: int = 5,
+    cancellation_event=None,
 ) -> dict:
     """
     Generate TreeSHAP explanations with centralized
@@ -728,6 +762,7 @@ def generate_shap_explanations(
         result = _generate_shap_explanations_impl(
             ml_result=ml_result,
             top_n=top_n,
+            cancellation_event=cancellation_event,
         )
 
     except Exception as error:
@@ -756,7 +791,8 @@ def generate_shap_explanations(
 
 def explain_predictions(
     ml_result: dict,
-    top_n: int = 5
+    top_n: int = 5,
+    cancellation_event=None,
 ) -> dict:
     """
     Compatibility alias.
@@ -764,7 +800,8 @@ def explain_predictions(
 
     return generate_shap_explanations(
         ml_result=ml_result,
-        top_n=top_n
+        top_n=top_n,
+        cancellation_event=cancellation_event,
     )
     
 # ==================================
@@ -773,7 +810,8 @@ def explain_predictions(
 
 def explain_flow_csv(
     ml_result: dict,
-    top_n: int = 5
+    top_n: int = 5,
+    cancellation_event=None,
 ) -> dict:
     """
     Compatibility entry point used by analysis.py.
@@ -783,5 +821,6 @@ def explain_flow_csv(
 
     return generate_shap_explanations(
         ml_result=ml_result,
-        top_n=top_n
+        top_n=top_n,
+        cancellation_event=cancellation_event,
     )

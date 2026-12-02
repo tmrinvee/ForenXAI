@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from app.services.analysis_cancellation_service import AnalysisCancelled, raise_if_analysis_cancelled
 
 CONFIG = '''%YAML 1.1
 ---
@@ -86,7 +87,8 @@ def public_result(value):
             'reason': 'Signature alerts require investigator verification; absence of alerts does not establish a clean capture.'}
 
 
-def analyze_capture(evidence_file, **_ignored):
+def analyze_capture(evidence_file, cancellation_event=None, **_ignored):
+    raise_if_analysis_cancelled(cancellation_event)
     mac_binary = Path('/opt/homebrew/bin/suricata')
     mac_rules = Path('/opt/homebrew/var/lib/suricata/rules/suricata.rules')
     auto_mac = sys.platform == 'darwin' and mac_binary.is_file() and mac_rules.is_file()
@@ -102,6 +104,7 @@ def analyze_capture(evidence_file, **_ignored):
     process = None
     try:
         version = subprocess.run([executable, '-V'], capture_output=True, text=True, timeout=5, check=True)
+        raise_if_analysis_cancelled(cancellation_event)
         if version.stdout.strip() != 'This is Suricata version 8.0.7 RELEASE':
             raise ValueError('Unverified Suricata version')
         with tempfile.TemporaryDirectory(prefix='forenxai-suricata-') as temp:
@@ -125,6 +128,7 @@ def analyze_capture(evidence_file, **_ignored):
             eve = work / 'eve.json'
             deadline = time.monotonic() + TIMEOUT_SECONDS
             while process.poll() is None:
+                raise_if_analysis_cancelled(cancellation_event)
                 if time.monotonic() > deadline or (eve.exists() and eve.stat().st_size > MAX_EVE_BYTES):
                     process.kill()
                     process.wait()
@@ -136,6 +140,7 @@ def analyze_capture(evidence_file, **_ignored):
             alerts = []
             with eve.open('r', encoding='utf-8') as stream:
                 for line in stream:
+                    raise_if_analysis_cancelled(cancellation_event)
                     event = json.loads(line)
                     kind = event.get('event_type')
                     if kind not in ALLOWED_EVENTS:
@@ -151,6 +156,11 @@ def analyze_capture(evidence_file, **_ignored):
                 raise ValueError('Evidence changed during analysis')
             return public_result({'status': 'completed', 'mode': MODE, 'capture_sha256': before,
                                   'rules_sha256': rules_hash, 'event_counts': dict(counts), 'alerts': alerts})
+    except AnalysisCancelled:
+        if process is not None and process.poll() is None:
+            process.kill()
+            process.wait()
+        raise
     except (OSError, ValueError, subprocess.SubprocessError, json.JSONDecodeError):
         if process is not None and process.poll() is None:
             process.kill()

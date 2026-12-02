@@ -511,6 +511,14 @@ public partial class EvidenceView : UserControl
             };
             bool viewResults = progressWindow.ShowDialog() == true;
             AnalysisResponse? response = progressWindow.Response;
+            if (progressWindow.WasCancelled)
+            {
+                StatusText.Text = "Analysis cancelled";
+                StatusText.Foreground = new SolidColorBrush(Colors.LightGray);
+                StartAnalysisButton.Content = "START FORENSIC ANALYSIS";
+                StartAnalysisButton.IsEnabled = true;
+                return;
+            }
             if (response == null)
             {
                 StatusText.Text = "Analysis did not complete";

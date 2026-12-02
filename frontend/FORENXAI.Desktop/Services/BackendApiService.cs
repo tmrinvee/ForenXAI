@@ -89,6 +89,23 @@ public class BackendApiService
             $"/analysis/{Uri.EscapeDataString(caseId)}/progress", cancellationToken);
     }
 
+    public async Task<string> CancelAnalysisAsync(
+        string caseId, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(caseId))
+            throw new ArgumentException("Case ID cannot be empty.", nameof(caseId));
+
+        using HttpResponseMessage response = await _httpClient.PostAsync(
+            $"/analysis/{Uri.EscapeDataString(caseId)}/cancel",
+            content: null,
+            cancellationToken: cancellationToken);
+        response.EnsureSuccessStatusCode();
+        AnalysisCancellationResponse? result =
+            await response.Content.ReadFromJsonAsync<AnalysisCancellationResponse>(cancellationToken);
+        return result?.Status ?? throw new InvalidOperationException(
+            "The backend returned an empty cancellation response.");
+    }
+
 
     // ========================================================
     // START FORENSIC ANALYSIS
@@ -992,6 +1009,12 @@ public class AnalysisResponse
         = string.Empty;
 }
 
+public class AnalysisCancellationResponse
+{
+    [JsonPropertyName("status")]
+    public string Status { get; set; } = string.Empty;
+}
+
 
 // ============================================================
 // INVESTIGATOR REVIEW REQUEST
@@ -1334,4 +1357,6 @@ public class PacketVerificationResult
 public class CaptureAnalysis
 {
     [JsonPropertyName("display_text")] public string DisplayText { get; set; } = string.Empty;
+    [JsonPropertyName("what_means")] public string WhatMeans { get; set; } = string.Empty;
+    [JsonPropertyName("overall_interpretation")] public string OverallInterpretation { get; set; } = string.Empty;
 }

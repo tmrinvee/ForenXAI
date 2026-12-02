@@ -3,6 +3,7 @@ using Microsoft.Win32;
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
@@ -261,7 +262,45 @@ public partial class ReportsView : UserControl
             // THREAT FINDINGS
             // =================================================
 
-            CaptureAnalysisText.Text = currentReport.CaptureAnalysis?.DisplayText ?? "Combined analysis unavailable.";
+            CaptureWhatMeansText.Text = SafeText(
+                currentReport.CaptureAnalysis?.WhatMeans
+            );
+
+            CaptureInterpretationText.Text = SafeText(
+                currentReport.CaptureAnalysis?.OverallInterpretation
+            );
+
+            var recommendations = currentReport.CaseRecommendations?.Recommendations;
+
+            RecommendationsText.Text =
+                recommendations == null || recommendations.Count == 0
+                    ? "No recommendations are available for this case."
+                    : string.Join(
+                        Environment.NewLine + Environment.NewLine,
+                        recommendations.Select(recommendation =>
+                        {
+                            string heading =
+                                $"{recommendation.PredictedClass} ({recommendation.FlowCount} flows)";
+
+                            string actions =
+                                recommendation.Actions?.Count > 0
+                                    ? Environment.NewLine
+                                        + "Suggested actions:"
+                                        + Environment.NewLine
+                                        + "• "
+                                        + string.Join(
+                                            Environment.NewLine + "• ",
+                                            recommendation.Actions
+                                        )
+                                    : string.Empty;
+
+                            return heading
+                                + Environment.NewLine
+                                + recommendation.Summary
+                                + actions;
+                        })
+                    );
+
             LoadThreatFindings();
 
 
@@ -550,6 +589,18 @@ public partial class ReportsView : UserControl
 
         ThreatFindingCountText.Text =
             "0 findings";
+
+
+        CaptureWhatMeansText.Text =
+            "Load a case to view its summary.";
+
+
+        CaptureInterpretationText.Text =
+            string.Empty;
+
+
+        RecommendationsText.Text =
+            "Recommendations will appear after loading a case.";
 
 
         ReportStatusText.Text =

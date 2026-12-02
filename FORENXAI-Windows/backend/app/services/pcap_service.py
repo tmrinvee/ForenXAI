@@ -1,5 +1,6 @@
 from pathlib import Path
 from hashlib import sha256
+from app.services.analysis_cancellation_service import raise_if_analysis_cancelled
 
 from scapy.all import (
     IP,
@@ -52,7 +53,8 @@ def _outer_network_and_transport(packet):
 
 
 def extract_packets(
-    pcap_path: Path
+    pcap_path: Path,
+    cancellation_event=None
 ) -> list[dict]:
 
     if not pcap_path.exists():
@@ -67,6 +69,9 @@ def extract_packets(
     with PcapReader(str(pcap_path)) as reader:
 
         for packet in reader:
+
+            if packet_number % 128 == 0:
+                raise_if_analysis_cancelled(cancellation_event)
 
             packet_number += 1
 
@@ -203,5 +208,7 @@ def extract_packets(
                 packet_data
             )
 
+
+    raise_if_analysis_cancelled(cancellation_event)
 
     return packets_data

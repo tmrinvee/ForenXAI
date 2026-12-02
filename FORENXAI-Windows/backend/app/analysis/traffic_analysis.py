@@ -1,33 +1,29 @@
 from collections import Counter
+from app.services.analysis_cancellation_service import raise_if_analysis_cancelled
 
 
 def build_traffic_summary(
-    packets: list[dict]
+    packets: list[dict],
+    cancellation_event=None,
 ) -> dict:
 
     total_packets = len(packets)
+    total_bytes = 0
+    protocol_counter = Counter()
+    source_counter = Counter()
+    destination_counter = Counter()
 
-    total_bytes = sum(
-        packet["packet_length"]
-        for packet in packets
-    )
+    for index, packet in enumerate(packets):
+        if index % 256 == 0:
+            raise_if_analysis_cancelled(cancellation_event)
+        total_bytes += packet["packet_length"]
+        protocol_counter[packet["protocol"]] += 1
+        if packet["source_ip"]:
+            source_counter[packet["source_ip"]] += 1
+        if packet["destination_ip"]:
+            destination_counter[packet["destination_ip"]] += 1
 
-    protocol_counter = Counter(
-        packet["protocol"]
-        for packet in packets
-    )
-
-    source_counter = Counter(
-        packet["source_ip"]
-        for packet in packets
-        if packet["source_ip"]
-    )
-
-    destination_counter = Counter(
-        packet["destination_ip"]
-        for packet in packets
-        if packet["destination_ip"]
-    )
+    raise_if_analysis_cancelled(cancellation_event)
 
     return {
 

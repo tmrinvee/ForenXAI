@@ -20,8 +20,14 @@ public partial class AnalysisProgressWindow : Window
     private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
     private bool running;
     private bool started;
+    private bool analysisRequestStarted;
+    private bool cancellationRequested;
+    private bool cancellationInProgress;
+    private bool allowClose;
+    private Task<AnalysisResponse?>? analysisTask;
 
     public AnalysisResponse? Response { get; private set; }
+    public bool WasCancelled { get; private set; }
     public bool IsRunning => running;
 
     public AnalysisProgressWindow(string caseId, string fileName, BackendApiService backendApi)
@@ -53,22 +59,41 @@ public partial class AnalysisProgressWindow : Window
         {
             UpdateStage("Analyzing the selected evidence...");
             (bool hasBaseline, string? baselineId) = await GetBaselineAsync();
-            Task<AnalysisResponse?> analysisTask = backendApi.StartAnalysisAsync(caseId, fileName);
+            if (cancellationRequested)
+            {
+                WasCancelled = true;
+                ProgressStatusText.Text = "Analysis cancelled";
+                return;
+            }
+
+            analysisRequestStarted = true;
+            analysisTask = backendApi.StartAnalysisAsync(caseId, fileName);
             if (hasBaseline)
                 pollingTask = PollProgressAsync(baselineId, pollingCancellation.Token);
 
             AnalysisResponse? response = await analysisTask;
-            if (response is null || response.Status != "analysis_complete" || response.CaseId != caseId)
+            if (response?.Status == "analysis_cancelled" && response.CaseId == caseId)
+            {
+                WasCancelled = true;
+                ProgressStatusText.Text = "Analysis cancelled";
+                AnalysisProgressBar.IsIndeterminate = false;
+                AnalysisProgressBar.Value = 0;
+            }
+            else if (response is null || response.Status != "analysis_complete" || response.CaseId != caseId)
+            {
                 throw new InvalidOperationException("The backend did not return a completed result for this case.");
-
-            Response = response;
-            ProgressStatusText.Text = "Analysis complete";
-            ProgressStatusText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4ADE80"));
-            AnalysisProgressBar.IsIndeterminate = false;
-            AnalysisProgressBar.Value = 100;
-            ActionButton.Content = "View Results";
-            ActionButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#16A34A"));
-            ActionButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                Response = response;
+                ProgressStatusText.Text = "Analysis complete";
+                ProgressStatusText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4ADE80"));
+                AnalysisProgressBar.IsIndeterminate = false;
+                AnalysisProgressBar.Value = 100;
+                ActionButton.Content = "View Results";
+                ActionButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#16A34A"));
+                ActionButton.Visibility = Visibility.Visible;
+            }
         }
         catch (Exception ex)
         {
@@ -92,6 +117,11 @@ public partial class AnalysisProgressWindow : Window
             stopwatch.Stop();
             timer.Stop();
             UpdateElapsed();
+            if (WasCancelled)
+            {
+                allowClose = true;
+                Close();
+            }
         }
     }
 
@@ -152,8 +182,67 @@ public partial class AnalysisProgressWindow : Window
 
     private void Window_Closing(object? sender, CancelEventArgs e)
     {
-        // Closing the dialog cannot cancel the server-side request.
-        if (running) e.Cancel = true;
+        if (!running || allowClose) return;
+
+        e.Cancel = true;
+        if (cancellationInProgress || cancellationRequested) return;
+
+        MessageBoxResult choice = MessageBox.Show(
+            this,
+            "Are you sure you want to end the analysis?",
+            "End forensic analysis?",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question,
+            MessageBoxResult.No);
+
+        if (choice != MessageBoxResult.Yes) return;
+
+        cancellationRequested = true;
+        ProgressStatusText.Text = analysisRequestStarted
+            ? "Cancellation requested. Stopping the current step..."
+            : "Stopping before analysis starts...";
+        if (analysisRequestStarted)
+            _ = RequestCancellationAsync();
+    }
+
+    private async Task RequestCancellationAsync()
+    {
+        cancellationInProgress = true;
+        ErrorText.Visibility = Visibility.Collapsed;
+        try
+        {
+            for (int attempt = 0; attempt < 20; attempt++)
+            {
+                if (analysisTask?.IsCompleted == true) return;
+
+                try
+                {
+                    string status = await backendApi.CancelAnalysisAsync(caseId);
+                    if (status == "cancellation_requested") return;
+                }
+                catch (Exception ex)
+                {
+                    if (attempt == 19)
+                        throw new InvalidOperationException("Could not contact the backend to stop the analysis.", ex);
+                }
+
+                await Task.Delay(TimeSpan.FromMilliseconds(250));
+            }
+
+            if (analysisTask?.IsCompleted != true)
+                throw new InvalidOperationException("The backend did not confirm the cancellation request. The analysis is still running.");
+        }
+        catch (Exception ex)
+        {
+            cancellationRequested = false;
+            ProgressStatusText.Text = "Analysis is still running";
+            ErrorText.Text = ex.Message;
+            ErrorText.Visibility = Visibility.Visible;
+        }
+        finally
+        {
+            cancellationInProgress = false;
+        }
     }
 
     private void ActionButton_Click(object sender, RoutedEventArgs e)

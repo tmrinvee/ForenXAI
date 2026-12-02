@@ -1,4 +1,5 @@
 from statistics import mean
+from app.services.analysis_cancellation_service import raise_if_analysis_cancelled
 
 
 def _create_flow_key(
@@ -37,7 +38,8 @@ def _create_flow_key(
 
 
 def build_flows(
-    packets: list[dict]
+    packets: list[dict],
+    cancellation_event=None
 ) -> list[dict]:
 
     flow_table = {}
@@ -47,7 +49,10 @@ def build_flows(
     # BUILD INTERNAL FLOW TABLE
     # =====================================
 
-    for packet in packets:
+    for packet_index, packet in enumerate(packets):
+
+        if packet_index % 128 == 0:
+            raise_if_analysis_cancelled(cancellation_event)
 
         # Ignore traffic without ports
         # for this first version.
@@ -449,4 +454,5 @@ def build_flows(
         )
 
 
+    raise_if_analysis_cancelled(cancellation_event)
     return extracted_flows

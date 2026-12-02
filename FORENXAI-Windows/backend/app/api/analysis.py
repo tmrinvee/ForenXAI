@@ -1,5 +1,6 @@
 from app.services.incident_service import build_incidents
-from app.services.analysis_attempt_service import acquire_case, begin_attempt, finish_attempt, read_attempt, update_stage
+from app.services.analysis_attempt_service import acquire_case, begin_attempt, cancel_attempt, finish_attempt, read_attempt, update_stage
+from app.services.analysis_cancellation_service import AnalysisCancelled, raise_if_analysis_cancelled, register_analysis, request_analysis_cancellation, unregister_analysis
 from app.services.packet_verification import verify_packet_reference
 from pathlib import Path
 from hashlib import sha256
@@ -82,7 +83,8 @@ class InvestigatorReviewRequest(BaseModel):
 # ============================================================
 
 def calculate_sha256(
-    file_path: Path
+    file_path: Path,
+    cancellation_event=None,
 ) -> str:
 
     hasher = sha256()
@@ -92,6 +94,8 @@ def calculate_sha256(
     ) as file:
 
         while True:
+
+            raise_if_analysis_cancelled(cancellation_event)
 
             chunk = file.read(
                 1024 * 1024
@@ -119,6 +123,7 @@ def start_analysis(
     case_lock = None
     attempt = None
     case_directory = None
+    cancellation_event = None
 
     print(
         "\n==============================",
@@ -246,6 +251,7 @@ def start_analysis(
         case_lock = acquire_case(case_directory)
         if case_lock is None:
             raise HTTPException(status_code=409, detail='Analysis is already running for this case.')
+        cancellation_event = register_analysis(request.case_id)
 
 
         if not evidence_file.exists():
@@ -278,6 +284,7 @@ def start_analysis(
 
         attempt = begin_attempt(case_directory, safe_file_name)
         attempt = _record_stage(case_directory, attempt, 'Verifying evidence integrity')
+        raise_if_analysis_cancelled(cancellation_event)
 
 
         # =====================================================
@@ -291,7 +298,8 @@ def start_analysis(
 
 
         file_hash = calculate_sha256(
-            evidence_file
+            evidence_file,
+            cancellation_event,
         )
 
 
@@ -314,7 +322,8 @@ def start_analysis(
 
         attempt = _record_stage(case_directory, attempt, 'Reading captured packets')
         packets = extract_packets(
-            evidence_file
+            evidence_file,
+            cancellation_event,
         )
 
 
@@ -338,9 +347,11 @@ def start_analysis(
 
         traffic_summary = (
             build_traffic_summary(
-                packets
+                packets,
+                cancellation_event,
             )
         )
+        raise_if_analysis_cancelled(cancellation_event)
 
 
         # =====================================================
@@ -355,7 +366,8 @@ def start_analysis(
 
 
         flows = build_flows(
-            packets
+            packets,
+            cancellation_event,
         )
 
 
@@ -381,7 +393,8 @@ def start_analysis(
         cicflowmeter_csv = (
             generate_flow_csv(
                 evidence_file=evidence_file,
-                case_id=request.case_id
+                case_id=request.case_id,
+                cancellation_event=cancellation_event,
             )
         )
 
@@ -405,11 +418,13 @@ def start_analysis(
 
 
         attempt = _record_stage(case_directory, attempt, 'Classifying network flows')
+        raise_if_analysis_cancelled(cancellation_event)
         ml_result = (
             classify_flow_csv(
                 cicflowmeter_csv
             )
         )
+        raise_if_analysis_cancelled(cancellation_event)
 
 
         ml_summary = (
@@ -491,6 +506,8 @@ def start_analysis(
 
         for finding in ml_findings:
 
+            raise_if_analysis_cancelled(cancellation_event)
+
             if not isinstance(
                 finding,
                 dict
@@ -556,12 +573,15 @@ def start_analysis(
 
 
         attempt = _record_stage(case_directory, attempt, 'Generating SHAP explanations')
+        raise_if_analysis_cancelled(cancellation_event)
         shap_result = (
             explain_flow_csv(
                 ml_result,
-                top_n=10
+                top_n=10,
+                cancellation_event=cancellation_event,
             )
         )
+        raise_if_analysis_cancelled(cancellation_event)
 
 
         print(
@@ -580,7 +600,9 @@ def start_analysis(
 
         # Optional signature analysis; alerts are separate from model predictions.
         attempt = _record_stage(case_directory, attempt, 'Checking optional Suricata analysis')
-        suricata_result = analyze_suricata(evidence_file)
+        raise_if_analysis_cancelled(cancellation_event)
+        suricata_result = analyze_suricata(evidence_file, cancellation_event=cancellation_event)
+        raise_if_analysis_cancelled(cancellation_event)
         if (suricata_result.get('status') == 'completed' and
                 suricata_result.get('capture_sha256', '').lower() != file_hash.lower()):
             raise RuntimeError('Suricata analyzed a copy that does not match the case evidence.')
@@ -589,12 +611,14 @@ def start_analysis(
         rag_enabled = os.environ.get('FORENXAI_RAG_ENABLED', '').strip().lower() in ('1', 'true', 'yes')
         if rag_enabled:
             attempt = _record_stage(case_directory, attempt, 'Generating optional source-grounded suggestions')
+        raise_if_analysis_cancelled(cancellation_event)
         case_recommendations = generate_case_rag(case_recommendations, enabled=rag_enabled)
+        raise_if_analysis_cancelled(cancellation_event)
 
         # Recheck the original capture after extraction: packet digests and the
         # case hash must refer to the same unchanged evidence file.
         attempt = _record_stage(case_directory, attempt, 'Verifying and saving results')
-        if calculate_sha256(evidence_file) != file_hash:
+        if calculate_sha256(evidence_file, cancellation_event) != file_hash:
             raise RuntimeError("Evidence capture changed during analysis; results were not saved.")
 
         # =====================================================
@@ -724,6 +748,7 @@ def start_analysis(
             )
 
 
+        raise_if_analysis_cancelled(cancellation_event)
         os.replace(
             temporary_file,
             analysis_file
@@ -884,6 +909,27 @@ def start_analysis(
         }
 
 
+    except AnalysisCancelled:
+
+        try:
+            (case_directory / 'analysis.tmp').unlink(missing_ok=True)
+        except (OSError, TypeError):
+            logger.exception('Could not remove temporary analysis output after cancellation | Case ID: %s', request.case_id)
+
+        if attempt is not None and attempt.get('status') == 'running':
+            try:
+                attempt = cancel_attempt(case_directory, attempt)
+            except Exception:
+                logger.exception('Could not record cancelled analysis | Case ID: %s', request.case_id)
+
+        logger.info('Analysis cancelled by investigator | Case ID: %s', request.case_id)
+        return {
+            'status': 'analysis_cancelled',
+            'case_id': request.case_id,
+            'file_name': Path(request.file_name).name,
+        }
+
+
     except HTTPException as error:
 
         if attempt is not None and attempt.get('status') == 'running':
@@ -939,8 +985,19 @@ def start_analysis(
         )
 
     finally:
+        if cancellation_event is not None:
+            unregister_analysis(request.case_id, cancellation_event)
         if case_lock is not None:
             case_lock.release()
+
+
+@router.post("/{case_id}/cancel")
+def cancel_analysis(case_id: str):
+    if not re.fullmatch(r"FX-\d{8}-\d{6}", case_id):
+        raise HTTPException(status_code=400, detail="Invalid case ID.")
+    if request_analysis_cancellation(case_id):
+        return {"status": "cancellation_requested", "case_id": case_id}
+    return {"status": "not_running", "case_id": case_id}
 
 
 # ============================================================

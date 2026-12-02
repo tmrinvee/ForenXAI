@@ -706,49 +706,49 @@
         },
         "native": {
           "Microsoft.DiaSymReader.Native.amd64.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "14.50.35740.0"
           },
           "System.IO.Compression.Native.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "clretwrc.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "clrgc.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "clrgcexp.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "clrjit.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "coreclr.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "createdump.exe": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "hostfxr.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "hostpolicy.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "mscordaccore.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "mscordaccore_amd64_amd64_10.0.1526.53008.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "mscordbi.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "mscorrc.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "msquic.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "2.5.12.0"
           }
         }
       },
@@ -756,7 +756,7 @@
         "runtime": {
           "Accessibility.dll": {
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "4.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "DirectWriteForwarder.dll": {
             "assemblyVersion": "10.0.0.0",
@@ -844,7 +844,7 @@
           },
           "System.Diagnostics.EventLog.Messages.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008"
+            "fileVersion": "0.0.0.0"
           },
           "System.Diagnostics.EventLog.dll": {
             "assemblyVersion": "10.0.0.0",
@@ -949,19 +949,19 @@
         },
         "native": {
           "D3DCompiler_47_cor3.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.26100.7705"
           },
           "PenImc_cor3.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           },
           "PresentationNative_cor3.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.826.50103"
           },
           "vcruntime140_cor3.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "14.44.35211.0"
           },
           "wpfgfx_cor3.dll": {
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "10.0.1526.53008"
           }
         }
       },

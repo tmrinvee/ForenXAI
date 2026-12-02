@@ -3,12 +3,17 @@ import os
 import re
 import shutil
 import subprocess
+import time
 from uuid import uuid4
 
 from scapy.utils import PcapNgReader
 
 from app.services.logging_service import (
     logger,
+)
+from app.services.analysis_cancellation_service import (
+    AnalysisCancelled,
+    raise_if_analysis_cancelled,
 )
 
 from app.utils.runtime_paths import (
@@ -246,9 +251,68 @@ def _reset_directory(
 # PCAPNG -> PCAP CONVERSION
 # ============================================================
 
+def _terminate_process_tree(process):
+    if process.poll() is not None:
+        return
+    if os.name == "nt":
+        try:
+            subprocess.run(
+                ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+        except (OSError, subprocess.SubprocessError):
+            process.kill()
+    else:
+        process.terminate()
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait()
+
+
+def _run_cancellable_process(command, cancellation_event, *, timeout, **options):
+    process = subprocess.Popen(command, **options)
+    started_at = time.monotonic()
+    try:
+        while True:
+            raise_if_analysis_cancelled(cancellation_event)
+            remaining = timeout - (time.monotonic() - started_at)
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(command, timeout)
+            try:
+                stdout, stderr = process.communicate(timeout=min(0.25, remaining))
+                raise_if_analysis_cancelled(cancellation_event)
+                return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+            except subprocess.TimeoutExpired:
+                continue
+    except (AnalysisCancelled, subprocess.TimeoutExpired):
+        _terminate_process_tree(process)
+        process.communicate()
+        raise
+    except BaseException:
+        _terminate_process_tree(process)
+        process.communicate()
+        raise
+
+
+def _copy_with_cancellation(source_file, destination_file, cancellation_event):
+    with source_file.open("rb") as source, destination_file.open("wb") as destination:
+        while True:
+            raise_if_analysis_cancelled(cancellation_event)
+            chunk = source.read(4 * 1024 * 1024)
+            if not chunk:
+                break
+            destination.write(chunk)
+    shutil.copystat(source_file, destination_file)
+
 def _convert_pcapng_to_pcap(
     source_file: Path,
-    destination_file: Path
+    destination_file: Path,
+    cancellation_event=None,
 ) -> Path:
     """
     Convert PCAPNG into classic PCAP using Wireshark editcap.
@@ -307,8 +371,9 @@ def _convert_pcapng_to_pcap(
     )
 
     try:
-        result = subprocess.run(
+        result = _run_cancellable_process(
             command,
+            cancellation_event,
             capture_output=True,
             text=True,
             timeout=120,
@@ -396,7 +461,8 @@ def _convert_pcapng_to_pcap(
 
 def _prepare_input_file(
     evidence_file: Path,
-    input_directory: Path
+    input_directory: Path,
+    cancellation_event=None,
 ) -> Path:
     """
     Prepare an evidence file for CICFlowMeter.
@@ -456,10 +522,7 @@ def _prepare_input_file(
             / evidence_file.name
         )
 
-        shutil.copy2(
-            evidence_file,
-            staged_file
-        )
+        _copy_with_cancellation(evidence_file, staged_file, cancellation_event)
 
         print(
             "[FORENXAI] PCAP staged for "
@@ -492,7 +555,8 @@ def _prepare_input_file(
 
     return _convert_pcapng_to_pcap(
         evidence_file,
-        staged_file
+        staged_file,
+        cancellation_event,
     )
 
 
@@ -792,7 +856,8 @@ def _find_generated_csv(
 
 def _run_cicflowmeter(
     staged_capture: Path,
-    output_directory: Path
+    output_directory: Path,
+    cancellation_event=None,
 ) -> tuple[Path, subprocess.CompletedProcess]:
 
     environment = (
@@ -870,8 +935,9 @@ def _run_cicflowmeter(
 
 
     try:
-        result = subprocess.run(
+        result = _run_cancellable_process(
             command,
+            cancellation_event,
             cwd=str(
                 CICFLOWMETER_ROOT
             ),
@@ -1018,7 +1084,8 @@ def _run_cicflowmeter(
 
 def _generate_flow_csv_impl(
     evidence_file: Path | str,
-    case_id: str
+    case_id: str,
+    cancellation_event=None,
 ) -> Path:
     """
     Generate CICFlowMeter flow features for a FORENXAI case.
@@ -1158,7 +1225,8 @@ def _generate_flow_csv_impl(
     staged_capture = (
         _prepare_input_file(
             evidence_file,
-            input_directory
+            input_directory,
+            cancellation_event,
         )
     )
 
@@ -1170,7 +1238,8 @@ def _generate_flow_csv_impl(
     generated_csv, result = (
         _run_cicflowmeter(
             staged_capture,
-            output_directory
+            output_directory,
+            cancellation_event,
         )
     )
 
@@ -1292,7 +1361,8 @@ def _use_mac_extractor():
 
 def generate_flow_csv(
     evidence_file: Path | str,
-    case_id: str
+    case_id: str,
+    cancellation_event=None,
 ) -> Path:
     """
     Run CICFlowMeter feature extraction with centralized
@@ -1324,6 +1394,7 @@ def generate_flow_csv(
             _generate_flow_csv_impl(
                 evidence_file=evidence_path,
                 case_id=case_id,
+                cancellation_event=cancellation_event,
             )
         )
 

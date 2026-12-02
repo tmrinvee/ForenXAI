@@ -117,8 +117,8 @@
                TargetType="Button"
                BasedOn="{StaticResource PrimaryButtonStyle}">
             <Setter Property="Background" Value="#16A34A"/>
-            <Setter Property="Height" Value="55"/>
-            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -187,7 +187,7 @@
         <ScrollViewer Grid.Row="1"
                       VerticalScrollBarVisibility="Auto">
 
-            <Grid Margin="24">
+            <Grid Margin="22">
 
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -203,8 +203,8 @@
                         BorderBrush="#334155"
                         BorderThickness="1"
                         CornerRadius="12"
-                        Padding="35"
-                        Margin="0,0,0,20">
+                        Padding="26"
+                        Margin="0,0,0,16">
 
                     <StackPanel
                         HorizontalAlignment="Center">
@@ -222,19 +222,19 @@
                             FontSize="20"
                             FontWeight="SemiBold"
                             HorizontalAlignment="Center"
-                            Margin="0,10,0,5"/>
+                            Margin="0,8,0,4"/>
 
                         <TextBlock
                             Text="Supported formats: .pcap and .pcapng"
                             Foreground="#94A3B8"
                             FontSize="13"
                             HorizontalAlignment="Center"
-                            Margin="0,0,0,20"/>
+                            Margin="0,0,0,16"/>
 
                         <Button
                             Content="BROWSE PCAP FILE"
-                            Width="220"
-                            Height="45"
+                            Width="184"
+                            Height="40"
                             Style="{StaticResource PrimaryButtonStyle}"
                             FontWeight="Bold"
                             Click="BrowsePcap_Click"/>
@@ -250,8 +250,8 @@
                         BorderBrush="#334155"
                         BorderThickness="1"
                         CornerRadius="12"
-                        Padding="25"
-                        Margin="0,0,0,20">
+                        Padding="22"
+                        Margin="0,0,0,16">
 
                     <StackPanel>
 
@@ -260,7 +260,7 @@
                             Foreground="#F8FAFC"
                             FontSize="16"
                             FontWeight="Bold"
-                            Margin="0,0,0,20"/>
+                            Margin="0,0,0,14"/>
 
 
                         <Grid>
@@ -376,8 +376,8 @@
                         BorderBrush="#334155"
                         BorderThickness="1"
                         CornerRadius="12"
-                        Padding="25"
-                        Margin="0,0,0,20">
+                        Padding="22"
+                        Margin="0,0,0,16">
 
                     <StackPanel>
 
@@ -404,6 +404,9 @@
                     x:Name="StartAnalysisButton"
                     Grid.Row="3"
                     Content="START FORENSIC ANALYSIS"
+                    Width="236"
+                    HorizontalAlignment="Left"
+                    Margin="0,0,0,4"
                     Style="{StaticResource SuccessButtonStyle}"
                     IsEnabled="False"
                     Click="StartAnalysis_Click"/>

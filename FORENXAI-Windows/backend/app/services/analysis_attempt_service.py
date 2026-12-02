@@ -64,6 +64,13 @@ def finish_attempt(case_directory, attempt, error=None):
     return updated
 
 
+def cancel_attempt(case_directory, attempt):
+    updated = {**attempt, 'status': 'cancelled', 'finished_at': _utc_now(),
+               'error': None, 'stage': 'Analysis cancelled'}
+    _write(case_directory, updated)
+    return updated
+
+
 def read_attempt(case_directory):
     path = Path(case_directory) / 'analysis_attempt.json'
     if not path.exists():
@@ -71,7 +78,7 @@ def read_attempt(case_directory):
     try:
         with path.open(encoding='utf-8') as stream:
             result = json.load(stream)
-        if isinstance(result, dict) and result.get('status') in ('running', 'failed', 'completed'):
+        if isinstance(result, dict) and result.get('status') in ('running', 'failed', 'completed', 'cancelled'):
             return result
     except (OSError, ValueError):
         pass
@@ -84,6 +91,8 @@ def display_status(status, attempt):
         return 'Last attempt failed; previous result' if status == 'Analyzed' else 'Last attempt failed'
     if state == 'running':
         return 'Analysis running or interrupted'
+    if state == 'cancelled':
+        return 'Last analysis cancelled; previous result' if status == 'Analyzed' else 'Last analysis cancelled'
     if state == 'unknown':
         return 'Last attempt status unavailable'
     return status

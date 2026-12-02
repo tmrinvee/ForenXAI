@@ -100,7 +100,11 @@ def public_result(value):
     fields = ('timestamp', 'src_ip', 'src_port', 'dest_ip', 'dest_port', 'proto', 'signature_id', 'signature', 'category', 'severity')
     safe = [{k: v for k, v in x.items() if k in fields and (isinstance(v, (str, int)) and not isinstance(v, bool))} for x in alerts]
     return {'status': 'completed', 'mode': MODE, 'capture_sha256': digest, 'rules_sha256': rules_digest,
-            'engine_version': value.get('engine_version', ''), 'event_counts': dict(counts), 'alerts': safe,
+            'engine_version': value.get('engine_version', ''),
+            'rules_version': value.get('rules_version', ''),
+            'rules_updated_at_utc': value.get('rules_updated_at_utc', ''),
+            'rules_validated_with_engine': value.get('rules_validated_with_engine', ''),
+            'event_counts': dict(counts), 'alerts': safe,
             'rules_warnings': warnings,
             'alert_count': counts.get('alert', 0), 'alerts_truncated': counts.get('alert', 0) > len(safe),
             'reason': 'Signature alerts require investigator verification; absence of alerts does not establish a clean capture.'}
@@ -162,17 +166,30 @@ def analyze_capture(evidence_file, cancellation_event=None, **_ignored):
                 raise ValueError('Evidence changed during copy')
             rules_hash = _digest(rules)
             rules_warnings = []
+            rule_metadata = {}
             metadata_path = rules.with_name(rules.name + '.metadata.json')
             if metadata_path.is_file():
                 try:
-                    metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
-                    omitted = metadata.get('omitted_file_magic_rules', 0)
+                    rule_metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
+                    if not isinstance(rule_metadata, dict):
+                        rule_metadata = {}
+                        rules_warnings.append('Suricata rule compatibility metadata is invalid.')
+                    omitted = rule_metadata.get('omitted_file_magic_rules', 0)
                     if type(omitted) is int and omitted > 0:
                         rules_warnings.append(
                             f'{omitted} rules using file.magic were excluded because this Suricata build does not support that keyword.'
                         )
-                except (OSError, json.JSONDecodeError):
+                    metadata_hash = rule_metadata.get('rules_sha256')
+                    if not isinstance(metadata_hash, str) or metadata_hash != rules_hash:
+                        rules_warnings.append('Rule update and validation metadata is missing or does not match the active rules file; refresh rules with 4-SETUP-SURICATA-RULES.cmd.')
+                        rule_metadata = {}
+                    elif rule_metadata.get('validated_with_engine') != engine_version:
+                        validated_version = rule_metadata.get('validated_with_engine') or 'an unknown version'
+                        rules_warnings.append(f'The active engine is Suricata {engine_version}, but the rules were syntax validated with Suricata {validated_version}.')
+                except (OSError, json.JSONDecodeError, TypeError):
                     rules_warnings.append('Suricata rule compatibility metadata could not be read.')
+            else:
+                rules_warnings.append('Rule update and validation metadata is missing; refresh rules with 4-SETUP-SURICATA-RULES.cmd.')
             copied_rules = work / 'forenxai.rules'
             shutil.copyfile(rules, copied_rules)
             if _digest(copied_rules) != rules_hash or _digest(rules) != rules_hash:
@@ -212,7 +229,11 @@ def analyze_capture(evidence_file, cancellation_event=None, **_ignored):
             if _digest(capture) != before or _digest(source) != before:
                 raise ValueError('Evidence changed during analysis')
             return public_result({'status': 'completed', 'mode': MODE, 'engine_version': engine_version, 'capture_sha256': before,
-                                  'rules_sha256': rules_hash, 'rules_warnings': rules_warnings,
+                                  'rules_sha256': rules_hash,
+                                  'rules_version': rule_metadata.get('engine_rules_version', ''),
+                                  'rules_updated_at_utc': rule_metadata.get('downloaded_at_utc', ''),
+                                  'rules_validated_with_engine': rule_metadata.get('validated_with_engine', ''),
+                                  'rules_warnings': rules_warnings,
                                   'event_counts': dict(counts), 'alerts': alerts})
     except AnalysisCancelled:
         if process is not None and process.poll() is None:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import json
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 
 from app.services.suricata_service import CONFIG
@@ -26,7 +27,15 @@ RULE_LINE = re.compile(r"^(?:alert|drop|pass|reject)\s", re.IGNORECASE)
 FILE_MAGIC_RULE = re.compile(r"\bfile\.magic\s*;", re.IGNORECASE)
 
 
-def installed_engine() -> tuple[Path, str]:
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def installed_engine() -> tuple[Path, str, str]:
     configured = os.environ.get("FORENXAI_SURICATA_EXECUTABLE", str(DEFAULT_ENGINE))
     executable = Path(configured)
     if not executable.is_absolute() or not executable.is_file():
@@ -51,6 +60,7 @@ def installed_engine() -> tuple[Path, str]:
         raise RuntimeError("Could not read the installed Suricata version.")
 
     major, minor = int(match.group(1)), int(match.group(2))
+    engine_version = ".".join(match.groups())
     if (major, minor) == (7, 0):
         rules_version = "7.0.3"
     elif (major, minor) == (8, 0):
@@ -60,7 +70,7 @@ def installed_engine() -> tuple[Path, str]:
             f"Suricata {major}.{minor} is unsupported. This setup supports 7.0.x and 8.0.x."
         )
 
-    return executable, rules_version
+    return executable, rules_version, engine_version
 
 
 def download_archive(url: str, archive_path: Path) -> None:
@@ -120,7 +130,7 @@ def omit_file_magic_rules(rules_file: Path) -> int:
     return omitted
 
 
-def install_rules(executable: Path, rules_version: str) -> int:
+def install_rules(executable: Path, rules_version: str, engine_version: str) -> int:
     url = (
         "https://rules.emergingthreats.net/open/"
         f"suricata-{rules_version}/emerging.rules.tar.gz"
@@ -181,9 +191,14 @@ def install_rules(executable: Path, rules_version: str) -> int:
 
         RULES_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         staged_rules.replace(RULES_OUTPUT)
+        rules_digest = sha256_file(RULES_OUTPUT)
         metadata = {
             "engine_rules_version": rules_version,
             "source": url,
+            "downloaded_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "validated_with_engine": engine_version,
+            "rules_sha256": rules_digest,
+            "compatible_signature_count": rule_count - omitted_file_magic_rules,
             "omitted_file_magic_rules": omitted_file_magic_rules,
         }
         staged_metadata = RULES_METADATA.with_suffix(".json.tmp")
@@ -204,8 +219,8 @@ def install_rules(executable: Path, rules_version: str) -> int:
 
 def main() -> int:
     try:
-        executable, rules_version = installed_engine()
-        install_rules(executable, rules_version)
+        executable, rules_version, engine_version = installed_engine()
+        install_rules(executable, rules_version, engine_version)
     except Exception as exc:
         print(f"Suricata rules setup failed: {exc}", file=sys.stderr)
         return 1

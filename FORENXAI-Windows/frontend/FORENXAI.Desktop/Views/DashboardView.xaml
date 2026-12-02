@@ -271,12 +271,136 @@
 
         </Grid>
 
+        <!-- MODEL AND SIGNATURE RESULTS -->
+        <Grid Grid.Row="3"
+              Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="#111827"
+                    CornerRadius="10"
+                    Padding="16"
+                    Margin="0,0,8,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="ML MODEL DETECTION"
+                                       Foreground="White"
+                                       FontSize="16"
+                                       FontWeight="Bold"/>
+                            <TextBlock Text="Per-flow predictions from the trained model; these are separate from signature matches."
+                                       Foreground="#94A3B8"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <Border x:Name="MlDetectionStatusBadge"
+                                Grid.Column="1"
+                                Background="#334155"
+                                CornerRadius="8"
+                                Padding="10,4"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="MlDetectionStatusText"
+                                       Text="NO CASE LOADED"
+                                       Foreground="#CBD5E1"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                            <TextBlock Text="ML FLOWS" Foreground="#64748B" FontSize="10" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="MlDetectionFlowCountText" Text="0" Foreground="#E2E8F0" FontSize="20" FontWeight="Bold" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="4,0">
+                            <TextBlock Text="PREDICTED THREATS" Foreground="#64748B" FontSize="10" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="MlDetectionThreatCountText" Text="0" Foreground="#F87171" FontSize="20" FontWeight="Bold" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="8,0,0,0">
+                            <TextBlock Text="THREAT SHARE" Foreground="#64748B" FontSize="10" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="MlDetectionThreatPercentText" Text="0.00%" Foreground="#FBBF24" FontSize="20" FontWeight="Bold" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Grid.Row="2"
+                               Text="PREDICTED CLASS MIX"
+                               Foreground="#94A3B8"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Margin="0,14,0,7"/>
+
+                    <Grid Grid.Row="3" MaxHeight="220">
+                        <TextBlock x:Name="MlClassCountsEmptyText"
+                                   Text="Load a case with ML results to view predicted classes."
+                                   Foreground="#94A3B8"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Top"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="MlClassCountsItemsControl">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#0F172A" CornerRadius="7" Padding="9,7" Margin="0,0,0,6">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Ellipse Width="8" Height="8" Fill="{Binding Brush}" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="{Binding ClassName}" Foreground="#E2E8F0" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding DisplayValue}" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+
+                    <TextBlock Grid.Row="4"
+                               Text="Model predictions are review leads; verify them against the underlying evidence."
+                               Foreground="#64748B"
+                               FontSize="10"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,0"/>
+                </Grid>
+            </Border>
+
         <!-- SURICATA ALERTS -->
-        <Border Grid.Row="3"
+        <Border Grid.Column="1"
                 Background="#111827"
                 CornerRadius="10"
                 Padding="16"
-                Margin="0,0,0,18">
+                Margin="8,0,0,0">
 
             <Grid>
                 <Grid.RowDefinitions>
@@ -296,7 +420,7 @@
                                    Foreground="White"
                                    FontSize="16"
                                    FontWeight="Bold"/>
-                        <TextBlock Text="Suricata scans the loaded capture with the configured signature rules. Alerts are review leads, not confirmed findings."
+                        <TextBlock Text="Signature-based ET Open rules. Refresh with 4-SETUP-SURICATA-RULES.cmd; matches are review leads, not confirmed findings."
                                    Foreground="#94A3B8"
                                    FontSize="12"
                                    Margin="0,4,0,0"/>
@@ -366,7 +490,7 @@
                               RowBackground="#0F172A"
                               AlternatingRowBackground="#111827"
                               MinHeight="80"
-                              MaxHeight="250"
+                              MaxHeight="220"
                               ScrollViewer.VerticalScrollBarVisibility="Auto"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
                               ScrollViewer.CanContentScroll="True"
@@ -415,8 +539,8 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Timestamp"
                                                 Binding="{Binding Timestamp}"
-                                                Width="180"/>
-                            <DataGridTemplateColumn Header="Severity" Width="105">
+                                                Width="125"/>
+                            <DataGridTemplateColumn Header="Severity" Width="90">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border Background="{Binding SeverityBackground}"
@@ -432,7 +556,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="Signature" Width="2*" MinWidth="240">
+                            <DataGridTemplateColumn Header="Signature" Width="*" MinWidth="145">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Signature}"
@@ -445,22 +569,19 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Signature ID"
+                            <DataGridTextColumn Header="SID"
                                                 Binding="{Binding SignatureId}"
-                                                Width="95"/>
-                            <DataGridTextColumn Header="Source"
-                                                Binding="{Binding Source}"
+                                                Width="70"/>
+                            <DataGridTextColumn Header="Source → Destination"
+                                                Binding="{Binding Route}"
                                                 Width="*"
-                                                MinWidth="140"/>
-                            <DataGridTextColumn Header="Destination"
-                                                Binding="{Binding Destination}"
-                                                Width="*"
-                                                MinWidth="140"/>
+                                                MinWidth="155"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </Grid>
         </Border>
+        </Grid>
 
         <!-- MAIN DASHBOARD -->
         <Grid Grid.Row="4">

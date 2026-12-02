@@ -22,6 +22,7 @@ public static class ReportNarrativeFormatter
                 text.AppendLine("Rules compatibility: " + warning);
         if (suricata?.Status == "completed")
         {
+            text.AppendLine($"ET Open rules for Suricata {suricata.RulesVersion ?? "unknown"}; fetched: {suricata.RulesUpdatedAtUtc ?? "unknown"}; syntax validated with Suricata {suricata.RulesValidatedWithEngine ?? "unknown"}.");
             text.AppendLine($"Signature alerts: {suricata.AlertCount}; rules SHA-256: {suricata.RulesSha256}");
             foreach (var alert in suricata.Alerts)
                 text.AppendLine($"{alert.Timestamp} | {alert.Signature} (SID {alert.SignatureId}) | {alert.SourceIp}:{alert.SourcePort} -> {alert.DestinationIp}:{alert.DestinationPort} | severity {alert.Severity}");

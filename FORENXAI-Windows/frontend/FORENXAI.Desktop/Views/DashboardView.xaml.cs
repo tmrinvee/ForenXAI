@@ -48,6 +48,7 @@ public partial class DashboardView : UserControl
         ThreatDataGrid.ItemsSource = threats;
         ShapDataGrid.ItemsSource = shapRows;
         TrafficLegendItemsControl.ItemsSource = trafficLegendRows;
+        MlClassCountsItemsControl.ItemsSource = trafficLegendRows;
         SuricataAlertsDataGrid.ItemsSource = suricataAlerts;
 
         OpenXaiButton.IsEnabled = false;
@@ -116,6 +117,15 @@ public partial class DashboardView : UserControl
             threats.Clear();
             shapRows.Clear();
             suricataAlerts.Clear();
+            trafficLegendRows.Clear();
+            MlDetectionStatusText.Text = "LOADING";
+            MlDetectionStatusBadge.Background = Brushes.SlateGray;
+            MlDetectionStatusText.Foreground = Brushes.LightGray;
+            MlDetectionFlowCountText.Text = "—";
+            MlDetectionThreatCountText.Text = "—";
+            MlDetectionThreatPercentText.Text = "—";
+            MlClassCountsEmptyText.Text = "Loading ML classification results...";
+            MlClassCountsEmptyText.Visibility = Visibility.Visible;
             SetSuricataStatus(
                 "LOADING",
                 Brushes.SlateGray,
@@ -204,6 +214,14 @@ public partial class DashboardView : UserControl
             BenignFlowsText.Text = "0";
             ThreatFlowsText.Text = "0";
             ThreatPercentageText.Text = "0.00%";
+            MlDetectionFlowCountText.Text = "0";
+            MlDetectionThreatCountText.Text = "0";
+            MlDetectionThreatPercentText.Text = "0.00%";
+            MlDetectionStatusText.Text = "NO ML RESULTS";
+            MlDetectionStatusBadge.Background = Brushes.SlateGray;
+            MlDetectionStatusText.Foreground = Brushes.LightGray;
+            MlClassCountsEmptyText.Text = "No ML classification results are attached to this case.";
+            MlClassCountsEmptyText.Visibility = Visibility.Visible;
 
             return;
         }
@@ -227,6 +245,13 @@ public partial class DashboardView : UserControl
 
         ThreatPercentageText.Text =
             $"{summary.ThreatPercentage:F2}%";
+
+        MlDetectionFlowCountText.Text = summary.TotalFlows.ToString("N0");
+        MlDetectionThreatCountText.Text = summary.ThreatFlows.ToString("N0");
+        MlDetectionThreatPercentText.Text = $"{summary.ThreatPercentage:F2}%";
+        MlDetectionStatusText.Text = "RESULTS AVAILABLE";
+        MlDetectionStatusBadge.Background = Brushes.DarkGreen;
+        MlDetectionStatusText.Foreground = Brushes.LightGreen;
     }
 
 
@@ -237,6 +262,8 @@ public partial class DashboardView : UserControl
     private void LoadTrafficClassification()
     {
         trafficLegendRows.Clear();
+        MlClassCountsEmptyText.Text = "No per-flow ML class predictions are available.";
+        MlClassCountsEmptyText.Visibility = Visibility.Visible;
 
         TrafficChartCanvas.Children.Clear();
 
@@ -369,6 +396,10 @@ public partial class DashboardView : UserControl
                 }
             );
         }
+
+        MlClassCountsEmptyText.Visibility = trafficLegendRows.Count == 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
 
 
         DrawTrafficDonut(
@@ -1217,6 +1248,15 @@ public partial class DashboardView : UserControl
         trafficLegendRows.Clear();
         suricataAlerts.Clear();
 
+        MlDetectionStatusText.Text = "NO CASE LOADED";
+        MlDetectionStatusBadge.Background = Brushes.SlateGray;
+        MlDetectionStatusText.Foreground = Brushes.LightGray;
+        MlDetectionFlowCountText.Text = "0";
+        MlDetectionThreatCountText.Text = "0";
+        MlDetectionThreatPercentText.Text = "0.00%";
+        MlClassCountsEmptyText.Text = "Load a case with ML results to view predicted classes.";
+        MlClassCountsEmptyText.Visibility = Visibility.Visible;
+
         SetSuricataStatus(
             "NO CASE LOADED",
             Brushes.SlateGray,
@@ -1430,7 +1470,7 @@ public partial class DashboardView : UserControl
 
         SuricataRulesText.Text = string.IsNullOrWhiteSpace(result.RulesSha256)
             ? string.Empty
-            : $"Rules SHA-256: {result.RulesSha256}";
+            : $"ET Open rules for Suricata {result.RulesVersion ?? "version unavailable"} · fetched {FormatRulesDate(result.RulesUpdatedAtUtc)} · syntax validated with Suricata {result.RulesValidatedWithEngine ?? "engine unavailable"} · SHA-256: {result.RulesSha256}";
         SuricataRulesText.Visibility = string.IsNullOrWhiteSpace(result.RulesSha256)
             ? Visibility.Collapsed
             : Visibility.Visible;
@@ -1452,6 +1492,16 @@ public partial class DashboardView : UserControl
         SuricataStatusText.Text = text;
         SuricataStatusBadge.Background = background;
         SuricataStatusText.Foreground = foreground;
+    }
+
+    private static string FormatRulesDate(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return "date unavailable";
+
+        return DateTimeOffset.TryParse(value, out DateTimeOffset fetchedAt)
+            ? fetchedAt.ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'")
+            : "date unavailable";
     }
 
 
@@ -1761,6 +1811,7 @@ public partial class DashboardView : UserControl
         public string SignatureId { get; }
         public string Source { get; }
         public string Destination { get; }
+        public string Route => $"{Source} → {Destination}";
         public string SeverityDisplay { get; }
         public Brush SeverityBackground { get; }
         public Brush SeverityForeground { get; }

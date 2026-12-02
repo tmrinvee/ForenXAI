@@ -461,6 +461,9 @@ public class SuricataAnalysis
     [JsonPropertyName("alert_count")] public int AlertCount { get; set; }
     [JsonPropertyName("alerts_truncated")] public bool AlertsTruncated { get; set; }
     [JsonPropertyName("rules_sha256")] public string? RulesSha256 { get; set; }
+    [JsonPropertyName("rules_version")] public string? RulesVersion { get; set; }
+    [JsonPropertyName("rules_updated_at_utc")] public string? RulesUpdatedAtUtc { get; set; }
+    [JsonPropertyName("rules_validated_with_engine")] public string? RulesValidatedWithEngine { get; set; }
     [JsonPropertyName("alerts")] public List<SuricataAlert> Alerts { get; set; } = new();
 }
 

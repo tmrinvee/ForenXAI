@@ -7,11 +7,10 @@
         Height="430"
         ResizeMode="NoResize"
         WindowStyle="None"
-        AllowsTransparency="True"
-        Background="Transparent"
+        Background="#0B1220"
         WindowStartupLocation="CenterScreen"
         ShowInTaskbar="False">
-    <Border Margin="1"
+    <Border
             Background="#0B1220"
             BorderBrush="#24344A"
             BorderThickness="1"
@@ -59,7 +58,7 @@
                              Foreground="#EAB308"
                              Background="#1E293B"
                              BorderThickness="0"/>
-                <TextBlock Text="Starting local analysis service…"
+                <TextBlock Text="Starting local analysis service..."
                            Foreground="#94A3B8"
                            FontSize="12"
                            HorizontalAlignment="Center"

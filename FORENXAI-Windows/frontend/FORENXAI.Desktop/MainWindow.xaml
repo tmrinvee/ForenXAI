@@ -550,6 +550,7 @@
 
             <ContentControl x:Name="MainContent"
                             Grid.Row="1"
+                            Background="#0F172A"
                             HorizontalContentAlignment="Stretch"
                             VerticalContentAlignment="Stretch"/>
 

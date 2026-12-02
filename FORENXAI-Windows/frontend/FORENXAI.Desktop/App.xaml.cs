@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Windows;
 
+using System.Windows.Threading;
+
 using FORENXAI.Desktop.Services;
 
 namespace FORENXAI.Desktop;
@@ -24,6 +26,9 @@ public partial class App : Application
 
         var startupWindow = new StartupWindow();
         startupWindow.Show();
+        await Dispatcher.InvokeAsync(
+            static () => { },
+            DispatcherPriority.ApplicationIdle);
 
         try
         {
@@ -34,6 +39,9 @@ public partial class App : Application
             MainWindow = mainWindow;
             mainWindow.Show();
             ShutdownMode = ShutdownMode.OnMainWindowClose;
+            await Dispatcher.InvokeAsync(
+                static () => { },
+                DispatcherPriority.ApplicationIdle);
             startupWindow.Close();
         }
         catch (Exception ex)

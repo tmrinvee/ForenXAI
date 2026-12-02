@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\ForenXAI-logo.jpg" />
     <PackageReference Include="QuestPDF" Version="2026.9.0" />
   </ItemGroup>
 

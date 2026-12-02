@@ -210,15 +210,16 @@
                             <Border Width="38"
                                     Height="38"
                                     CornerRadius="9"
-                                    Background="#172554"
+                                    Background="#000000"
+                                    ClipToBounds="True"
                                     Margin="0,0,10,0">
 
-                                <TextBlock Text="FX"
-                                           Foreground="#F4C542"
-                                           FontSize="15"
-                                           FontWeight="Bold"
-                                           HorizontalAlignment="Center"
-                                           VerticalAlignment="Center"/>
+                                <Image Source="pack://application:,,,/FORENXAI.Desktop;component/Assets/ForenXAI-logo.jpg"
+                                       Width="64"
+                                       Height="64"
+                                       Stretch="Uniform"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
 
                             </Border>
 

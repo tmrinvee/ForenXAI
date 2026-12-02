@@ -25,9 +25,10 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Border Width="44" Height="44" Background="#000000" CornerRadius="5">
-                <TextBlock FontStyle="Italic" FontWeight="Bold" FontSize="17"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"><Run Text="F" Foreground="White"/><Run Text="X" Foreground="#FBBF24"/></TextBlock>
+            <Border Width="44" Height="44" Background="#000000" CornerRadius="5" ClipToBounds="True">
+                <Image Source="pack://application:,,,/FORENXAI.Desktop;component/Assets/ForenXAI-logo.jpg"
+                       Width="74" Height="74" Stretch="Uniform"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <TextBlock Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center"
                        Text="FORENXAI FORENSIC ANALYSIS" Foreground="White"

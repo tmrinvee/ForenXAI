@@ -405,7 +405,7 @@
                     Grid.Row="3"
                     Content="START FORENSIC ANALYSIS"
                     Width="236"
-                    HorizontalAlignment="Left"
+                    HorizontalAlignment="Center"
                     Margin="0,0,0,4"
                     Style="{StaticResource SuccessButtonStyle}"
                     IsEnabled="False"

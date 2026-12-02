@@ -485,9 +485,10 @@
 
                                 <Border x:Name="StatusBadge"
                                         Background="#374151"
-                                        CornerRadius="10"
-                                        Padding="9,3"
-                                        HorizontalAlignment="Center">
+                                        CornerRadius="8"
+                                        Padding="6,1"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
 
                                     <TextBlock x:Name="StatusBadgeText"
                                                Text="{Binding Status}"
@@ -598,9 +599,10 @@
 
                                 <Border x:Name="ReviewBadge"
                                         Background="#334155"
-                                        CornerRadius="10"
-                                        Padding="9,3"
-                                        HorizontalAlignment="Center">
+                                        CornerRadius="8"
+                                        Padding="5,1"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
 
                                     <TextBlock x:Name="ReviewText"
                                                Text="No"

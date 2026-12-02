@@ -271,136 +271,12 @@
 
         </Grid>
 
-        <!-- MODEL AND SIGNATURE RESULTS -->
-        <Grid Grid.Row="3"
-              Margin="0,0,0,18">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <Border Grid.Column="0"
-                    Background="#111827"
-                    CornerRadius="10"
-                    Padding="16"
-                    Margin="0,0,8,0">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-
-                    <Grid Grid.Row="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Text="ML MODEL DETECTION"
-                                       Foreground="White"
-                                       FontSize="16"
-                                       FontWeight="Bold"/>
-                            <TextBlock Text="Per-flow predictions from the trained model; these are separate from signature matches."
-                                       Foreground="#94A3B8"
-                                       FontSize="12"
-                                       TextWrapping="Wrap"
-                                       Margin="0,4,0,0"/>
-                        </StackPanel>
-                        <Border x:Name="MlDetectionStatusBadge"
-                                Grid.Column="1"
-                                Background="#334155"
-                                CornerRadius="8"
-                                Padding="10,4"
-                                VerticalAlignment="Center">
-                            <TextBlock x:Name="MlDetectionStatusText"
-                                       Text="NO CASE LOADED"
-                                       Foreground="#CBD5E1"
-                                       FontSize="10"
-                                       FontWeight="SemiBold"/>
-                        </Border>
-                    </Grid>
-
-                    <Grid Grid.Row="1" Margin="0,14,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                            <TextBlock Text="ML FLOWS" Foreground="#64748B" FontSize="10" FontWeight="SemiBold"/>
-                            <TextBlock x:Name="MlDetectionFlowCountText" Text="0" Foreground="#E2E8F0" FontSize="20" FontWeight="Bold" Margin="0,3,0,0"/>
-                        </StackPanel>
-                        <StackPanel Grid.Column="1" Margin="4,0">
-                            <TextBlock Text="PREDICTED THREATS" Foreground="#64748B" FontSize="10" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                            <TextBlock x:Name="MlDetectionThreatCountText" Text="0" Foreground="#F87171" FontSize="20" FontWeight="Bold" Margin="0,3,0,0"/>
-                        </StackPanel>
-                        <StackPanel Grid.Column="2" Margin="8,0,0,0">
-                            <TextBlock Text="THREAT SHARE" Foreground="#64748B" FontSize="10" FontWeight="SemiBold"/>
-                            <TextBlock x:Name="MlDetectionThreatPercentText" Text="0.00%" Foreground="#FBBF24" FontSize="20" FontWeight="Bold" Margin="0,3,0,0"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <TextBlock Grid.Row="2"
-                               Text="PREDICTED CLASS MIX"
-                               Foreground="#94A3B8"
-                               FontSize="10"
-                               FontWeight="SemiBold"
-                               Margin="0,14,0,7"/>
-
-                    <Grid Grid.Row="3" MaxHeight="220">
-                        <TextBlock x:Name="MlClassCountsEmptyText"
-                                   Text="Load a case with ML results to view predicted classes."
-                                   Foreground="#94A3B8"
-                                   FontSize="12"
-                                   TextWrapping="Wrap"
-                                   VerticalAlignment="Top"/>
-                        <ScrollViewer VerticalScrollBarVisibility="Auto"
-                                      HorizontalScrollBarVisibility="Disabled">
-                            <ItemsControl x:Name="MlClassCountsItemsControl">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate>
-                                        <StackPanel/>
-                                    </ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Background="#0F172A" CornerRadius="7" Padding="9,7" Margin="0,0,0,6">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Ellipse Width="8" Height="8" Fill="{Binding Brush}" Margin="0,0,8,0"/>
-                                                    <TextBlock Text="{Binding ClassName}" Foreground="#E2E8F0" FontSize="12" TextTrimming="CharacterEllipsis"/>
-                                                </StackPanel>
-                                                <TextBlock Grid.Column="1" Text="{Binding DisplayValue}" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold"/>
-                                            </Grid>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-                    </Grid>
-
-                    <TextBlock Grid.Row="4"
-                               Text="Model predictions are review leads; verify them against the underlying evidence."
-                               Foreground="#64748B"
-                               FontSize="10"
-                               TextWrapping="Wrap"
-                               Margin="0,8,0,0"/>
-                </Grid>
-            </Border>
-
         <!-- SURICATA ALERTS -->
-        <Border Grid.Column="1"
+        <Border Grid.Row="3"
                 Background="#111827"
                 CornerRadius="10"
                 Padding="16"
-                Margin="8,0,0,0">
+                Margin="0,0,0,18">
 
             <Grid>
                 <Grid.RowDefinitions>
@@ -413,6 +289,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Grid.Column="0">
@@ -420,14 +297,50 @@
                                    Foreground="White"
                                    FontSize="16"
                                    FontWeight="Bold"/>
-                        <TextBlock Text="Signature-based ET Open rules. Refresh with 4-SETUP-SURICATA-RULES.cmd; matches are review leads, not confirmed findings."
+                        <TextBlock Text="Signature-based ET Open rules. Run or refresh a scan after installing or updating rules; alerts need investigator review."
                                    Foreground="#94A3B8"
                                    FontSize="12"
                                    Margin="0,4,0,0"/>
                     </StackPanel>
 
-                    <Border x:Name="SuricataStatusBadge"
+                    <Button x:Name="ScanSuricataButton"
                             Grid.Column="1"
+                            Content="SCAN THIS PCAP"
+                            Click="ScanSuricata_Click"
+                            IsEnabled="False"
+                            Background="#1D4ED8"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Padding="13,8"
+                            Margin="0,0,12,0"
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            VerticalAlignment="Center">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="ButtonBorder"
+                                        Background="{TemplateBinding Background}"
+                                        CornerRadius="6"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="ButtonBorder" Property="Background" Value="#2563EB"/>
+                                    </Trigger>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter TargetName="ButtonBorder" Property="Background" Value="#334155"/>
+                                        <Setter Property="Foreground" Value="#94A3B8"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <Border x:Name="SuricataStatusBadge"
+                            Grid.Column="2"
                             Background="#334155"
                             CornerRadius="8"
                             Padding="10,4"
@@ -581,8 +494,6 @@
                 </Grid>
             </Grid>
         </Border>
-        </Grid>
-
         <!-- MAIN DASHBOARD -->
         <Grid Grid.Row="4">
 

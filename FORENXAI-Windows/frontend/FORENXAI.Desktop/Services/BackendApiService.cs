@@ -265,6 +265,26 @@ public class BackendApiService
         return result;
     }
 
+    public async Task<SuricataAnalysis> ScanCaseWithSuricataAsync(string caseId)
+    {
+        if (string.IsNullOrWhiteSpace(caseId))
+            throw new ArgumentException("Case ID cannot be empty.", nameof(caseId));
+
+        using HttpResponseMessage response = await _analysisClient.PostAsync(
+            $"/analysis/{Uri.EscapeDataString(caseId)}/suricata/scan",
+            content: null);
+        string body = await response.Content.ReadAsStringAsync();
+        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            throw new InvalidOperationException(
+                "The running backend does not have the Suricata rescan endpoint. Close FORENXAI and any backend console, then reopen the app with 3-START.cmd.");
+        if (!response.IsSuccessStatusCode)
+            throw new InvalidOperationException(
+                $"Suricata scan failed ({(int)response.StatusCode} {response.StatusCode}).\n\n{body}");
+
+        return System.Text.Json.JsonSerializer.Deserialize<SuricataAnalysis>(body)
+            ?? throw new InvalidOperationException("The backend returned no Suricata scan result.");
+    }
+
 
     // ========================================================
     // PHASE 16

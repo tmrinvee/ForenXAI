@@ -9,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import tempfile
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException
@@ -2025,6 +2026,87 @@ def analysis_progress(case_id: str):
     if not case_directory.is_dir():
         raise HTTPException(status_code=404, detail="Case directory not found.")
     return read_attempt(case_directory) or {'status': 'not_started'}
+
+
+@router.post("/{case_id}/suricata/scan")
+def scan_saved_case_with_suricata(case_id: str):
+    """Run the current Suricata setup on a case's original, hash-verified PCAP."""
+    if not re.fullmatch(r"FX-\d{8}-\d{6}", case_id):
+        raise HTTPException(status_code=400, detail="Invalid case ID.")
+
+    case_directory = get_cases_directory() / case_id
+    if not case_directory.is_dir():
+        raise HTTPException(status_code=404, detail="Case directory not found.")
+
+    case_lock = acquire_case(case_directory)
+    if case_lock is None:
+        raise HTTPException(status_code=409, detail="This case is currently being analyzed or updated.")
+
+    temporary_path = None
+    try:
+        analysis_file = case_directory / "analysis.json"
+        if not analysis_file.is_file() or analysis_file.stat().st_size == 0:
+            raise HTTPException(status_code=404, detail="A saved analysis is required before running Suricata.")
+
+        try:
+            with analysis_file.open("r", encoding="utf-8") as stream:
+                analysis_data = json.load(stream)
+        except (OSError, json.JSONDecodeError) as error:
+            raise HTTPException(status_code=500, detail="The saved case analysis could not be read.") from error
+        if not isinstance(analysis_data, dict):
+            raise HTTPException(status_code=500, detail="The saved case analysis has an invalid format.")
+
+        file_name = analysis_data.get("file_name")
+        if not isinstance(file_name, str) or not file_name or Path(file_name).name != file_name:
+            raise HTTPException(status_code=409, detail="The saved case does not identify a valid evidence file.")
+
+        evidence_directory = (case_directory / "evidence").resolve()
+        evidence_file = (evidence_directory / file_name).resolve()
+        if evidence_file.parent != evidence_directory or not evidence_file.is_file():
+            raise HTTPException(status_code=404, detail="The original case PCAP could not be found.")
+
+        expected_hash = analysis_data.get("sha256")
+        if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_hash):
+            raise HTTPException(status_code=409, detail="The saved case has no usable evidence checksum. Reanalyze the PCAP first.")
+        expected_hash = expected_hash.lower()
+        if calculate_sha256(evidence_file) != expected_hash:
+            raise HTTPException(status_code=409, detail="The saved PCAP no longer matches this case's recorded checksum.")
+
+        suricata_result = analyze_suricata(evidence_file)
+        if calculate_sha256(evidence_file) != expected_hash:
+            raise HTTPException(status_code=409, detail="The PCAP changed during Suricata scanning; the result was not saved.")
+        if (suricata_result.get("status") == "completed"
+                and suricata_result.get("capture_sha256", "").lower() != expected_hash.lower()):
+            raise HTTPException(status_code=409, detail="Suricata returned results for a different PCAP; the result was not saved.")
+
+        analysis_data["suricata_analysis"] = suricata_result
+        if shutil.disk_usage(case_directory).free < _DiskSpaceGuardedWriter._reserve_bytes:
+            raise HTTPException(status_code=507, detail="Not enough free disk space to safely update the saved case.")
+
+        with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=case_directory,
+                prefix=".analysis_suricata_", suffix=".tmp", delete=False) as stream:
+            temporary_path = Path(stream.name)
+            json.dump(analysis_data, stream, indent=4, ensure_ascii=False)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary_path, analysis_file)
+        temporary_path = None
+        logger.info("Saved Suricata rescan | Case ID: %s | Status: %s",
+                    case_id, suricata_result.get("status", "unknown"))
+        return public_suricata_result(suricata_result)
+    except HTTPException:
+        raise
+    except Exception as error:
+        logger.exception("Suricata rescan failed | Case ID: %s", case_id)
+        raise HTTPException(status_code=500, detail="Could not scan this case with Suricata.") from error
+    finally:
+        if temporary_path is not None:
+            try:
+                temporary_path.unlink(missing_ok=True)
+            except OSError:
+                logger.warning("Could not remove temporary Suricata analysis file for case %s", case_id)
+        case_lock.release()
 
 
 @router.get("/{case_id}")

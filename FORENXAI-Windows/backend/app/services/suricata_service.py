@@ -83,7 +83,15 @@ def _digest(path):
 
 def public_result(value):
     """Expose bounded, validated case results; reject unknown or legacy schemas."""
-    if not isinstance(value, dict) or value.get('mode') != MODE:
+    if not isinstance(value, dict):
+        return {'status': 'not_configured', 'reason': 'Suricata signature analysis was not run for this case.'}
+    if value.get('status') in ('not_configured', 'not_run'):
+        reason = value.get('reason')
+        return {
+            'status': 'not_configured',
+            'reason': reason if isinstance(reason, str) and reason else 'Suricata signature analysis was not run for this case.',
+        }
+    if value.get('mode') != MODE:
         return {'status': 'not_configured', 'reason': 'Suricata signature analysis was not run for this case.'}
     if value.get('status') != 'completed':
         return {'status': 'failed', 'mode': MODE, 'reason': value.get('reason', 'Suricata signature analysis did not complete.')}
@@ -196,20 +204,33 @@ def analyze_capture(evidence_file, cancellation_event=None, **_ignored):
                 raise ValueError('Rules changed during copy')
             config = work / 'suricata.yaml'
             config.write_text(CONFIG.replace('{rule_path}', json.dumps(str(work))), encoding='utf-8')
-            process = subprocess.Popen([executable, '-c', str(config),
-                                        '-r', str(capture), '-l', str(work)],
-                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            stdout_log = work / 'suricata.stdout.log'
+            stderr_log = work / 'suricata.stderr.log'
             eve = work / 'eve.json'
             deadline = time.monotonic() + TIMEOUT_SECONDS
-            while process.poll() is None:
-                raise_if_analysis_cancelled(cancellation_event)
-                if time.monotonic() > deadline or (eve.exists() and eve.stat().st_size > MAX_EVE_BYTES):
-                    process.kill()
-                    process.wait()
-                    raise ValueError('Engine timeout or metadata output limit exceeded')
-                time.sleep(0.1)
-            if process.returncode != 0 or not eve.is_file() or eve.stat().st_size > MAX_EVE_BYTES:
-                raise ValueError('Engine did not produce bounded metadata')
+            with stdout_log.open('w', encoding='utf-8') as stdout_stream, stderr_log.open('w', encoding='utf-8') as stderr_stream:
+                process = subprocess.Popen([executable, '-c', str(config),
+                                            '-r', str(capture), '-l', str(work)],
+                                           stdout=stdout_stream, stderr=stderr_stream)
+                while process.poll() is None:
+                    raise_if_analysis_cancelled(cancellation_event)
+                    if time.monotonic() > deadline or (eve.exists() and eve.stat().st_size > MAX_EVE_BYTES):
+                        process.kill()
+                        process.wait()
+                        raise ValueError('Suricata exceeded its 60-second or 8 MiB output limit.')
+                    time.sleep(0.1)
+                return_code = process.returncode
+
+            if return_code != 0:
+                diagnostic = (stderr_log.read_text(encoding='utf-8', errors='replace')
+                              or stdout_log.read_text(encoding='utf-8', errors='replace')).strip()
+                details = diagnostic[-1200:] if diagnostic else 'No engine diagnostic was recorded.'
+                raise ValueError(f'Suricata exited with code {return_code}: {details}')
+            if not eve.is_file() or eve.stat().st_size > MAX_EVE_BYTES:
+                diagnostic = (stderr_log.read_text(encoding='utf-8', errors='replace')
+                              or stdout_log.read_text(encoding='utf-8', errors='replace')).strip()
+                details = diagnostic[-1200:] if diagnostic else 'No engine diagnostic was recorded.'
+                raise ValueError(f'Suricata did not produce bounded eve.json output: {details}')
             counts = Counter()
             alerts = []
             with eve.open('r', encoding='utf-8') as stream:
@@ -240,8 +261,9 @@ def analyze_capture(evidence_file, cancellation_event=None, **_ignored):
             process.kill()
             process.wait()
         raise
-    except (OSError, ValueError, subprocess.SubprocessError, json.JSONDecodeError):
+    except (OSError, ValueError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
         if process is not None and process.poll() is None:
             process.kill()
             process.wait()
-        return {'status': 'failed', 'mode': MODE, 'reason': 'Suricata signature analysis failed or exceeded limits.'}
+        reason = str(exc).strip() or 'Suricata signature analysis failed.'
+        return {'status': 'failed', 'mode': MODE, 'reason': f'Suricata signature analysis failed: {reason[:1600]}'}

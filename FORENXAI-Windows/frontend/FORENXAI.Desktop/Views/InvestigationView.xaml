@@ -789,7 +789,7 @@
                 <DataGrid.Resources>
                     <Style x:Key="CompactBadgeCellStyle"
                            TargetType="DataGridCell">
-                        <Setter Property="Padding" Value="4,4"/>
+                        <Setter Property="Padding" Value="4,2"/>
                         <Setter Property="BorderThickness" Value="0"/>
                         <Setter Property="HorizontalContentAlignment" Value="Center"/>
                         <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -855,6 +855,7 @@
                                         CornerRadius="7"
                                         Padding="2,0"
                                         HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
                                         ToolTip="{Binding PriorityReason}">
                                     <TextBlock Text="{Binding PriorityDisplay}"
                                                Foreground="#CBD5E1"
@@ -899,8 +900,9 @@
                                 <Border x:Name="ReviewBadge"
                                         Background="#334155"
                                         CornerRadius="10"
-                                        Padding="6,2"
-                                        HorizontalAlignment="Center">
+                                        Padding="6,0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
 
                                     <TextBlock x:Name="ReviewBadgeText"
                                                Text="{Binding ReviewDecision}"

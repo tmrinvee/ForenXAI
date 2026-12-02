@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import re
 import shutil
 import subprocess
 from uuid import uuid4
@@ -67,6 +68,87 @@ JNETPCAP_NATIVE_CANDIDATES = [
     INSTALLED_NATIVE_DIR,
     NPCAP_NATIVE_DIR,
 ]
+
+# ============================================================
+# KNOWN-HARMLESS MAVEN FAILURE DETECTION
+# ============================================================
+#
+# The old jNetPcap library starts a cleanup thread (DisposableGC)
+# that can throw a NullPointerException AFTER CICFlowMeter has
+# finished writing its output. Because exec:java runs inside
+# Maven's own JVM, Maven then reports BUILD FAILURE (exit code 1)
+# even though extraction completed.
+#
+# We accept a nonzero exit code ONLY when ALL of these are true:
+#   1. CICFlowMeter printed "<file> is done. total N flows"
+#   2. The NullPointerException comes from jnetpcap DisposableGC
+#   3. No other fatal indicator is present in the output
+#
+# Any other failure still raises an error.
+# ============================================================
+
+_FINISHED_PATTERN = re.compile(r"is done\. total (\d+) flows")
+
+_FATAL_MARKERS = (
+    "UnsatisfiedLinkError",
+    "NoClassDefFoundError",
+    "ClassNotFoundException",
+    "OutOfMemoryError",
+    "Exception in thread \"main\"",
+    "Can't open file",
+    "Cannot open file",
+    "No such file",
+)
+
+
+def _is_known_harmless_failure(
+    returncode: int,
+    stdout: str,
+    stderr: str
+) -> tuple[bool, int | None]:
+    """
+    Return (is_harmless, reported_flow_count).
+
+    True only for the known post-extraction jNetPcap cleanup crash.
+    """
+
+    if returncode == 0:
+        return False, None
+
+    combined = (stdout or "") + "\n" + (stderr or "")
+
+    finished = _FINISHED_PATTERN.search(combined)
+
+    if finished is None:
+        return False, None
+
+    if "org.jnetpcap.nio.DisposableGC" not in combined:
+        return False, None
+
+    if "NullPointerException" not in combined:
+        return False, None
+
+    for marker in _FATAL_MARKERS:
+        if marker in combined:
+            return False, None
+
+    return True, int(finished.group(1))
+
+
+def _count_csv_data_rows(csv_file: Path) -> int:
+    """Count data rows (excluding the header) in a CSV."""
+
+    with open(
+        csv_file,
+        "r",
+        encoding="utf-8",
+        errors="replace",
+        newline=""
+    ) as handle:
+        lines = sum(1 for line in handle if line.strip())
+
+    return max(lines - 1, 0)
+
 
 # ============================================================
 # PATH HELPERS
@@ -528,6 +610,7 @@ def _build_environment() -> dict[str, str]:
 
     return environment
 
+
 # ============================================================
 # LOCATE CICFLOWMETER CSV
 # ============================================================
@@ -839,14 +922,46 @@ def _run_cicflowmeter(
 
 
     # --------------------------------------------------------
-    # IMPORTANT
+    # EXIT CODE HANDLING
     #
-    # A nonempty CSV does not establish that extraction finished.
-    # A failed process may leave partially written output behind.
+    # A nonempty CSV alone does not prove extraction finished:
+    # a crashed process can leave partial output behind.
+    #
+    # The ONLY nonzero exit accepted is the known jNetPcap
+    # DisposableGC cleanup crash that happens AFTER CICFlowMeter
+    # printed "is done. total N flows". Everything else fails.
     # --------------------------------------------------------
 
-    if result.returncode != 0:
-        details = (result.stderr or result.stdout or "No diagnostic output.")[-4000:]
+    harmless, reported_flows = _is_known_harmless_failure(
+        result.returncode,
+        result.stdout,
+        result.stderr,
+    )
+
+    if harmless:
+        logger.warning(
+            "Maven exit code %s ignored: CICFlowMeter finished "
+            "(reported %s flows) and only the known jNetPcap "
+            "DisposableGC cleanup error occurred.",
+            result.returncode,
+            reported_flows,
+        )
+
+        print(
+            f"[FORENXAI] Maven exit code {result.returncode} "
+            f"ignored: extraction finished ({reported_flows} flows "
+            "reported); only the known jNetPcap cleanup error "
+            "occurred.",
+            flush=True
+        )
+
+    elif result.returncode != 0:
+        details = (
+            (result.stdout or "")
+            + "\n"
+            + (result.stderr or "")
+        ).strip()[-4000:] or "No diagnostic output."
+
         raise RuntimeError(
             "CICFlowMeter failed and any generated CSV may be incomplete. "
             f"Maven exit code: {result.returncode}.\n{details}"
@@ -855,8 +970,37 @@ def _run_cicflowmeter(
     generated_csv = _find_generated_csv(
         output_directory, staged_capture, result.returncode
     )
+
+    # Integrity check: compare the flow count CICFlowMeter reported
+    # with the rows actually written. Warn only; never block.
+    if reported_flows is None:
+        match = _FINISHED_PATTERN.search(result.stdout or "")
+        if match:
+            reported_flows = int(match.group(1))
+
+    if reported_flows is not None:
+        try:
+            csv_rows = _count_csv_data_rows(generated_csv)
+        except OSError:
+            csv_rows = None
+
+        if csv_rows is not None and csv_rows != reported_flows:
+            logger.warning(
+                "CICFlowMeter reported %s flows but the CSV has %s "
+                "data rows. Flows still open at the end of the capture "
+                "may not have been written.",
+                reported_flows,
+                csv_rows,
+            )
+
+            print(
+                f"[FORENXAI] WARNING: CICFlowMeter reported "
+                f"{reported_flows} flows, CSV has {csv_rows} rows.",
+                flush=True
+            )
+
     logger.info(
-        "CICFlowMeter process completed normally | Exit code: %s | CSV: %s",
+        "CICFlowMeter process completed | Exit code: %s | CSV: %s",
         result.returncode,
         generated_csv,
     )
@@ -1136,6 +1280,7 @@ def _generate_flow_csv_impl(
 
     return final_csv
 
+
 # ============================================================
 # PUBLIC LOGGED SERVICE ENTRY POINT
 # ============================================================
@@ -1205,4 +1350,3 @@ def generate_flow_csv(
     )
 
     return final_csv
-

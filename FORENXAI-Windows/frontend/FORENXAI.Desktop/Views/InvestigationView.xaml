@@ -436,7 +436,8 @@
                     Content="Review Selected Flow"
                     Click="ReviewSelectedButton_Click"
                     Style="{StaticResource PrimaryButtonStyle}"
-                    Width="164"
+                    Width="160"
+                    Padding="10,0"
                     IsEnabled="False"/>
 
         </Grid>
@@ -578,9 +579,9 @@
 
                     <Button Content="Next Unreviewed"
                             Click="NextUnreviewedButton_Click"
-                            Width="136"
+                            Width="132"
                             Height="34"
-                            Padding="10,0"
+                            Padding="8,0"
                             Background="#1E3A8A"
                             Foreground="White"
                             BorderBrush="#1D4ED8"
@@ -595,9 +596,9 @@
 
                     <Button Content="Clear Filters"
                             Click="ClearFiltersButton_Click"
-                            Width="102"
+                            Width="96"
                             Height="34"
-                            Padding="10,0"
+                            Padding="8,0"
                             Background="#1E293B"
                             Foreground="#E2E8F0"
                             BorderBrush="#334155"
@@ -786,6 +787,13 @@
                 </DataGrid.ColumnHeaderStyle>
 
                 <DataGrid.Resources>
+                    <Style x:Key="CompactBadgeCellStyle"
+                           TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="4,4"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    </Style>
                     <Style x:Key="CenteredCellTextStyle"
                            TargetType="TextBlock">
                         <Setter Property="TextAlignment" Value="Center"/>
@@ -838,13 +846,14 @@
 
                     <DataGridTemplateColumn Header="Priority"
                                             SortMemberPath="PriorityScoreSort"
-                                            Width="120"
+                                            Width="94"
+                                            CellStyle="{StaticResource CompactBadgeCellStyle}"
                                             HeaderStyle="{StaticResource CenteredGridColumnHeaderStyle}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Border Background="#334155"
                                         CornerRadius="10"
-                                        Padding="8,3"
+                                        Padding="6,2"
                                         HorizontalAlignment="Center"
                                         ToolTip="{Binding PriorityReason}">
                                     <TextBlock Text="{Binding PriorityDisplay}"
@@ -879,7 +888,8 @@
 
                     <DataGridTemplateColumn Header="Review"
                                             SortMemberPath="ReviewDecision"
-                                            Width="145"
+                                            Width="112"
+                                            CellStyle="{StaticResource CompactBadgeCellStyle}"
                                             HeaderStyle="{StaticResource CenteredGridColumnHeaderStyle}">
 
                         <DataGridTemplateColumn.CellTemplate>
@@ -889,7 +899,7 @@
                                 <Border x:Name="ReviewBadge"
                                         Background="#334155"
                                         CornerRadius="10"
-                                        Padding="8,3"
+                                        Padding="6,2"
                                         HorizontalAlignment="Center">
 
                                     <TextBlock x:Name="ReviewBadgeText"

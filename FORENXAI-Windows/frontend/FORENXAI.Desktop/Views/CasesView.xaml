@@ -12,7 +12,7 @@
                     Value="38"/>
 
             <Setter Property="Padding"
-                    Value="16,0"/>
+                    Value="12,0"/>
 
             <Setter Property="Background"
                     Value="#2563EB"/>
@@ -40,6 +40,7 @@
                                 CornerRadius="6">
 
                             <ContentPresenter
+                                Margin="{TemplateBinding Padding}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"/>
 
@@ -92,7 +93,7 @@
                     Value="38"/>
 
             <Setter Property="Padding"
-                    Value="16,0"/>
+                    Value="12,0"/>
 
             <Setter Property="Background"
                     Value="#1E293B"/>
@@ -125,6 +126,7 @@
                                 CornerRadius="6">
 
                             <ContentPresenter
+                                Margin="{TemplateBinding Padding}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"/>
 
@@ -271,7 +273,8 @@
                 <Button Content="Refresh"
                         Click="Refresh_Click"
                         Style="{StaticResource SecondaryButtonStyle}"
-                        Margin="0,0,10,0"/>
+                        Width="88"
+                        Margin="0,0,8,0"/>
 
                 <Button x:Name="DeleteCaseButton"
                         Content="Delete Selected Case"
@@ -280,13 +283,15 @@
                         Background="#7F1D1D"
                         BorderBrush="#991B1B"
                         Foreground="White"
-                        Margin="0,0,10,0"
+                        Width="158"
+                        Margin="0,0,8,0"
                         IsEnabled="False"/>
 
                 <Button x:Name="OpenCaseButton"
                         Content="Open Selected Case"
                         Click="OpenCase_Click"
                         Style="{StaticResource PrimaryButtonStyle}"
+                        Width="150"
                         IsEnabled="False"/>
 
             </StackPanel>
@@ -374,6 +379,7 @@
                       VirtualizingPanel.VirtualizationMode="Recycling"
                       ScrollViewer.CanContentScroll="True"
                       ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
                       MouseDoubleClick="CasesGrid_MouseDoubleClick">
 
                 <DataGrid.ColumnHeaderStyle>
@@ -398,6 +404,9 @@
                         <Setter Property="BorderThickness"
                                 Value="0,0,0,1"/>
 
+                        <Setter Property="HorizontalContentAlignment"
+                                Value="Center"/>
+
                     </Style>
 
                 </DataGrid.ColumnHeaderStyle>
@@ -420,9 +429,28 @@
                         <Setter Property="VerticalContentAlignment"
                                 Value="Center"/>
 
+                        <Setter Property="HorizontalContentAlignment"
+                                Value="Center"/>
+
                     </Style>
 
                 </DataGrid.CellStyle>
+
+                <DataGrid.Resources>
+
+                    <Style x:Key="CenteredCellTextStyle"
+                           TargetType="TextBlock">
+                        <Setter Property="TextAlignment"
+                                Value="Center"/>
+                        <Setter Property="HorizontalAlignment"
+                                Value="Stretch"/>
+                        <Setter Property="VerticalAlignment"
+                                Value="Center"/>
+                        <Setter Property="TextTrimming"
+                                Value="CharacterEllipsis"/>
+                    </Style>
+
+                </DataGrid.Resources>
 
 
                 <DataGrid.Columns>
@@ -437,6 +465,8 @@
                                 <TextBlock Text="{Binding CaseId}"
                                            FontWeight="SemiBold"
                                            Foreground="#F8FAFC"
+                                           TextAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"
                                            VerticalAlignment="Center"/>
 
                             </DataTemplate>
@@ -447,7 +477,7 @@
 
 
                     <DataGridTemplateColumn Header="Status"
-                                            Width="115">
+                                            Width="130">
 
                         <DataGridTemplateColumn.CellTemplate>
 
@@ -457,13 +487,14 @@
                                         Background="#374151"
                                         CornerRadius="10"
                                         Padding="9,3"
-                                        HorizontalAlignment="Left">
+                                        HorizontalAlignment="Center">
 
                                     <TextBlock x:Name="StatusBadgeText"
                                                Text="{Binding Status}"
                                                Foreground="#E5E7EB"
                                                FontSize="11"
-                                               FontWeight="SemiBold"/>
+                                               FontWeight="SemiBold"
+                                               TextAlignment="Center"/>
 
                                 </Border>
 
@@ -533,27 +564,33 @@
 
                     <DataGridTextColumn Header="Evidence"
                                         Binding="{Binding EvidenceFile}"
-                                        Width="*"/>
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
+                                        Width="*"
+                                        MinWidth="200"/>
 
                     <DataGridTextColumn Header="Packets"
                                         Binding="{Binding TotalPackets}"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="90"/>
 
                     <DataGridTextColumn Header="ML Flows"
                                         Binding="{Binding MlTotalFlows}"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="90"/>
 
                     <DataGridTextColumn Header="Threats"
                                         Binding="{Binding ThreatFlows}"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="85"/>
 
                     <DataGridTextColumn Header="Threat %"
                                         Binding="{Binding ThreatPercentage, StringFormat={}{0:F2}%}"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="90"/>
 
 
                     <DataGridTemplateColumn Header="Reviewed"
-                                            Width="90">
+                                            Width="100">
 
                         <DataGridTemplateColumn.CellTemplate>
 
@@ -563,13 +600,14 @@
                                         Background="#334155"
                                         CornerRadius="10"
                                         Padding="9,3"
-                                        HorizontalAlignment="Left">
+                                        HorizontalAlignment="Center">
 
                                     <TextBlock x:Name="ReviewText"
                                                Text="No"
                                                Foreground="#CBD5E1"
                                                FontSize="11"
-                                               FontWeight="SemiBold"/>
+                                               FontWeight="SemiBold"
+                                               TextAlignment="Center"/>
 
                                 </Border>
 

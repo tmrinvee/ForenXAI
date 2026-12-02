@@ -279,7 +279,7 @@
         <Style x:Key="PrimaryButtonStyle"
                TargetType="Button">
             <Setter Property="Height" Value="38"/>
-            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Padding" Value="12,0"/>
             <Setter Property="Background" Value="#2563EB"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -436,7 +436,7 @@
                     Content="Review Selected Flow"
                     Click="ReviewSelectedButton_Click"
                     Style="{StaticResource PrimaryButtonStyle}"
-                    Width="176"
+                    Width="164"
                     IsEnabled="False"/>
 
         </Grid>
@@ -578,9 +578,9 @@
 
                     <Button Content="Next Unreviewed"
                             Click="NextUnreviewedButton_Click"
-                            Width="144"
+                            Width="136"
                             Height="34"
-                            Padding="14,0"
+                            Padding="10,0"
                             Background="#1E3A8A"
                             Foreground="White"
                             BorderBrush="#1D4ED8"
@@ -595,9 +595,9 @@
 
                     <Button Content="Clear Filters"
                             Click="ClearFiltersButton_Click"
-                            Width="112"
+                            Width="102"
                             Height="34"
-                            Padding="14,0"
+                            Padding="10,0"
                             Background="#1E293B"
                             Foreground="#E2E8F0"
                             BorderBrush="#334155"
@@ -781,13 +781,25 @@
                         <Setter Property="Padding" Value="12,10"/>
                         <Setter Property="BorderBrush" Value="#1E293B"/>
                         <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
                     </Style>
                 </DataGrid.ColumnHeaderStyle>
+
+                <DataGrid.Resources>
+                    <Style x:Key="CenteredCellTextStyle"
+                           TargetType="TextBlock">
+                        <Setter Property="TextAlignment" Value="Center"/>
+                        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                    </Style>
+                </DataGrid.Resources>
 
                 <DataGrid.CellStyle>
                     <Style TargetType="DataGridCell">
                         <Setter Property="Padding" Value="10,7"/>
                         <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
                         <Setter Property="VerticalContentAlignment" Value="Center"/>
                     </Style>
                 </DataGrid.CellStyle>
@@ -815,11 +827,13 @@
                     <DataGridTextColumn Header="Flow"
                                         Binding="{Binding FlowIndex}"
                                         SortMemberPath="FlowIndex"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="80"/>
 
                     <DataGridTextColumn Header="Predicted Class"
                                         Binding="{Binding PredictedClass}"
                                         SortMemberPath="PredictedClass"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="180"/>
 
                     <DataGridTemplateColumn Header="Priority"
@@ -846,17 +860,20 @@
                     <DataGridTextColumn Header="Confidence"
                                         Binding="{Binding ConfidenceDisplay}"
                                         SortMemberPath="Confidence"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="110"/>
 
                     <DataGridTextColumn Header="Source"
                                         Binding="{Binding SourceDisplay}"
                                         SortMemberPath="SourceDisplay"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="*"
                                         MinWidth="170"/>
 
                     <DataGridTextColumn Header="Destination"
                                         Binding="{Binding DestinationDisplay}"
                                         SortMemberPath="DestinationDisplay"
+                                        ElementStyle="{StaticResource CenteredCellTextStyle}"
                                         Width="*"
                                         MinWidth="170"/>
 

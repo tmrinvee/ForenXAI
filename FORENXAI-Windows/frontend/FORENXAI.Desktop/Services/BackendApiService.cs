@@ -278,8 +278,22 @@ public class BackendApiService
             throw new InvalidOperationException(
                 "The running backend does not have the Suricata rescan endpoint. Close FORENXAI and any backend console, then reopen the app with 3-START.cmd.");
         if (!response.IsSuccessStatusCode)
+        {
+            string detail = body;
+            try
+            {
+                using System.Text.Json.JsonDocument error = System.Text.Json.JsonDocument.Parse(body);
+                if (error.RootElement.TryGetProperty("detail", out System.Text.Json.JsonElement message)
+                    && message.ValueKind == System.Text.Json.JsonValueKind.String)
+                    detail = message.GetString() ?? body;
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                // Preserve the response text when the backend didn't return JSON.
+            }
             throw new InvalidOperationException(
-                $"Suricata scan failed ({(int)response.StatusCode} {response.StatusCode}).\n\n{body}");
+                $"Suricata scan failed ({(int)response.StatusCode} {response.StatusCode}): {detail}");
+        }
 
         return System.Text.Json.JsonSerializer.Deserialize<SuricataAnalysis>(body)
             ?? throw new InvalidOperationException("The backend returned no Suricata scan result.");

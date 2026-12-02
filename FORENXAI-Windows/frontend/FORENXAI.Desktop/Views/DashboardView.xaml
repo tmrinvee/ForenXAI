@@ -297,7 +297,7 @@
                                    Foreground="White"
                                    FontSize="16"
                                    FontWeight="Bold"/>
-                        <TextBlock Text="Signature-based ET Open rules. Run or refresh a scan after installing or updating rules; alerts need investigator review."
+                        <TextBlock Text="ET Open signature matches from this PCAP. Alerts are leads; no alerts do not prove traffic is clean."
                                    Foreground="#94A3B8"
                                    FontSize="12"
                                    Margin="0,4,0,0"/>
@@ -305,7 +305,7 @@
 
                     <Button x:Name="ScanSuricataButton"
                             Grid.Column="1"
-                            Content="SCAN THIS PCAP"
+                            Content="SCAN SAVED PCAP"
                             Click="ScanSuricata_Click"
                             IsEnabled="False"
                             Background="#1D4ED8"
@@ -356,34 +356,49 @@
                 <StackPanel Grid.Row="1"
                             Margin="0,12,0,0">
                     <TextBlock x:Name="SuricataSummaryText"
-                               Text="Load a case to view Suricata scan results."
+                               Text="Load a case, then scan its saved PCAP."
                                Foreground="#E2E8F0"
                                FontSize="13"
                                TextWrapping="Wrap"/>
-                    <TextBlock x:Name="SuricataCautionText"
+                    <TextBlock x:Name="SuricataNextStepText"
                                Foreground="#FBBF24"
                                FontSize="11"
                                TextWrapping="Wrap"
                                Margin="0,5,0,0"
                                Visibility="Collapsed"/>
-                    <TextBlock x:Name="SuricataRulesText"
-                               Foreground="#64748B"
-                               FontSize="10"
-                               FontFamily="Consolas"
-                               TextWrapping="Wrap"
-                               Margin="0,5,0,0"
-                               Visibility="Collapsed"/>
+                    <Expander x:Name="SuricataDetailsExpander"
+                              Header="Rule provenance and warnings"
+                              Foreground="#94A3B8"
+                              FontSize="11"
+                              Margin="0,6,0,0"
+                              IsExpanded="False"
+                              Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="SuricataCautionText"
+                                       Foreground="#FBBF24"
+                                       FontSize="11"
+                                       TextWrapping="Wrap"
+                                       Margin="0,2,0,5"
+                                       Visibility="Collapsed"/>
+                            <TextBlock x:Name="SuricataRulesText"
+                                       Foreground="#64748B"
+                                       FontSize="10"
+                                       FontFamily="Consolas"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Expander>
                 </StackPanel>
 
                 <Grid Grid.Row="2"
                       Margin="0,12,0,0">
-                    <TextBlock x:Name="SuricataEmptyStateText"
-                               Text="Load a case to view Suricata scan results."
-                               Foreground="#94A3B8"
-                               FontSize="12"
-                               TextWrapping="Wrap"
-                               Margin="0,0,0,4"/>
-
+                    <Expander x:Name="SuricataAlertsExpander"
+                              Header="View signature alerts"
+                              Foreground="#94A3B8"
+                              FontSize="11"
+                              Margin="0,2,0,0"
+                              IsExpanded="False"
+                              Visibility="Collapsed">
                     <DataGrid x:Name="SuricataAlertsDataGrid"
                               AutoGenerateColumns="False"
                               IsReadOnly="True"
@@ -403,14 +418,13 @@
                               RowBackground="#0F172A"
                               AlternatingRowBackground="#111827"
                               MinHeight="80"
-                              MaxHeight="220"
+                              MaxHeight="320"
                               ScrollViewer.VerticalScrollBarVisibility="Auto"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
                               ScrollViewer.CanContentScroll="True"
                               EnableRowVirtualization="True"
                               VirtualizingPanel.IsVirtualizing="True"
-                              VirtualizingPanel.VirtualizationMode="Recycling"
-                              Visibility="Collapsed">
+                              VirtualizingPanel.VirtualizationMode="Recycling">
                         <DataGrid.ColumnHeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
                                 <Setter Property="Background" Value="#0B1220"/>
@@ -491,6 +505,7 @@
                                                 MinWidth="155"/>
                         </DataGrid.Columns>
                     </DataGrid>
+                    </Expander>
                 </Grid>
             </Grid>
         </Border>

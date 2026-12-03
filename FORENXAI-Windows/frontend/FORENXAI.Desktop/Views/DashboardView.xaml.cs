@@ -117,7 +117,6 @@ public partial class DashboardView : UserControl
             shapRows.Clear();
             suricataAlerts.Clear();
             trafficLegendRows.Clear();
-            ScanSuricataButton.IsEnabled = false;
             SetSuricataStatus(
                 "LOADING",
                 Brushes.SlateGray,
@@ -127,11 +126,8 @@ public partial class DashboardView : UserControl
                 $"Loading Suricata results for {caseId}...";
             SuricataNextStepText.Text = string.Empty;
             SuricataNextStepText.Visibility = Visibility.Collapsed;
-            SuricataDetailsExpander.Visibility = Visibility.Collapsed;
             SuricataCautionText.Text = string.Empty;
             SuricataCautionText.Visibility = Visibility.Collapsed;
-            SuricataRulesText.Text = string.Empty;
-            SuricataRulesText.Visibility = Visibility.Collapsed;
             SuricataAlertsExpander.IsExpanded = false;
             SuricataAlertsExpander.Visibility = Visibility.Collapsed;
 
@@ -149,7 +145,6 @@ public partial class DashboardView : UserControl
 
 
             CaseIdTextBox.Text = caseId;
-            ScanSuricataButton.IsEnabled = true;
 
 
             LoadSummary();
@@ -1219,7 +1214,6 @@ public partial class DashboardView : UserControl
         shapRows.Clear();
         trafficLegendRows.Clear();
         suricataAlerts.Clear();
-        ScanSuricataButton.IsEnabled = false;
 
         SetSuricataStatus(
             "NO CASE LOADED",
@@ -1227,17 +1221,14 @@ public partial class DashboardView : UserControl
             Brushes.LightGray
         );
         SuricataSummaryText.Text =
-            "Load a case to view its Suricata scan results.";
+            "Select a case to view its signature results.";
         SuricataNextStepText.Text = string.Empty;
         SuricataNextStepText.Visibility = Visibility.Collapsed;
-        SuricataDetailsExpander.Visibility = Visibility.Collapsed;
         SuricataCautionText.Text = string.Empty;
         SuricataCautionText.Visibility = Visibility.Collapsed;
         SuricataAlertsDataGrid.Visibility = Visibility.Collapsed;
         SuricataAlertsExpander.IsExpanded = false;
         SuricataAlertsExpander.Visibility = Visibility.Collapsed;
-        SuricataRulesText.Text = string.Empty;
-        SuricataRulesText.Visibility = Visibility.Collapsed;
 
         TrafficChartCanvas.Children.Clear();
 
@@ -1301,24 +1292,20 @@ public partial class DashboardView : UserControl
     private void LoadSuricata()
     {
         suricataAlerts.Clear();
-        SuricataDetailsExpander.IsExpanded = false;
-        SuricataDetailsExpander.Visibility = Visibility.Collapsed;
-        SuricataDetailsExpander.Header = "Rule provenance and warnings";
         SuricataNextStepText.Text = string.Empty;
         SuricataNextStepText.Visibility = Visibility.Collapsed;
         SuricataCautionText.Text = string.Empty;
         SuricataCautionText.Visibility = Visibility.Collapsed;
-        SuricataRulesText.Text = string.Empty;
-        SuricataRulesText.Visibility = Visibility.Collapsed;
+        SuricataAlertsExpander.IsExpanded = false;
+        SuricataAlertsExpander.Visibility = Visibility.Collapsed;
 
         SuricataAnalysis? result = currentAnalysis?.SuricataAnalysis;
         if (result == null)
         {
             SetSuricataStatus("NOT SCANNED", Brushes.SlateGray, Brushes.LightGray);
-            SuricataSummaryText.Text = "No Suricata scan is saved for this case.";
-            SuricataNextStepText.Text = "Select Scan Saved PCAP to scan the saved evidence with the installed rules.";
+            SuricataSummaryText.Text = "No signature result is saved for this case.";
+            SuricataNextStepText.Text = "Run forensic analysis again using the intended PCAP.";
             SuricataNextStepText.Visibility = Visibility.Visible;
-            SuricataAlertsExpander.Visibility = Visibility.Collapsed;
             return;
         }
 
@@ -1326,8 +1313,14 @@ public partial class DashboardView : UserControl
         switch (status)
         {
             case "completed":
-                SetSuricataStatus("SCAN COMPLETE", Brushes.DarkGreen, Brushes.LightGreen);
+            {
+                int completedAlertCount = Math.Max(result.AlertCount, result.Alerts?.Count ?? 0);
+                SetSuricataStatus(
+                    completedAlertCount == 0 ? "NO MATCHES" : "ALERTS FOUND",
+                    completedAlertCount == 0 ? Brushes.SlateGray : Brushes.DarkOrange,
+                    completedAlertCount == 0 ? Brushes.LightGray : Brushes.White);
                 break;
+            }
             case "not_configured":
             case "not_run":
                 SetSuricataStatus("NOT READY", Brushes.SlateGray, Brushes.LightGray);
@@ -1350,56 +1343,31 @@ public partial class DashboardView : UserControl
         int alertCount = Math.Max(result.AlertCount, alerts.Count);
         if (status == "completed")
         {
-            string alertLabel = alertCount == 1 ? "alert" : "alerts";
-            SuricataSummaryText.Text =
-                $"Suricata {result.EngineVersion ?? "unknown"} reported {alertCount:N0} signature {alertLabel}." +
-                (result.AlertsTruncated ? " The displayed list is truncated." : string.Empty);
+            SuricataSummaryText.Text = alertCount == 0
+                ? $"No signature alerts matched this PCAP with Suricata {result.EngineVersion ?? "unknown"}."
+                : $"Suricata {result.EngineVersion ?? "unknown"} reported {alertCount:N0} signature alert(s).";
 
             if (result.RulesWarnings is { Count: > 0 })
             {
-                SuricataCautionText.Text = string.Join(" ", result.RulesWarnings);
+                SuricataCautionText.Text = "Coverage note: " + string.Join(" ", result.RulesWarnings);
                 SuricataCautionText.Visibility = Visibility.Visible;
             }
         }
         else
         {
-            if (status == "failed")
-            {
-                SuricataSummaryText.Text = "Suricata scan failed.";
-                SuricataCautionText.Text = string.IsNullOrWhiteSpace(result.Reason)
-                    ? "No additional scan details were provided."
-                    : result.Reason.Trim();
-                SuricataCautionText.Visibility = Visibility.Visible;
-                SuricataDetailsExpander.Header = "Scan error details";
-            }
-            else
-            {
-                SuricataSummaryText.Text = string.IsNullOrWhiteSpace(result.Reason)
-                    ? "Suricata is not ready to scan this case."
-                    : result.Reason.Trim();
-                SuricataDetailsExpander.Header = "Rule provenance and warnings";
-            }
+            SuricataSummaryText.Text = string.IsNullOrWhiteSpace(result.Reason)
+                ? "Suricata did not return a scan result."
+                : result.Reason.Trim();
             if (status is "not_configured" or "not_run")
             {
-                SuricataNextStepText.Text = "Correct the setup issue above, then scan the saved PCAP again.";
+                SuricataNextStepText.Text = "Run 4-SETUP-SURICATA-RULES.cmd if needed, then upload and analyze the PCAP again.";
                 SuricataNextStepText.Visibility = Visibility.Visible;
             }
         }
 
-        if (status == "completed")
-            SuricataDetailsExpander.Header = "Rule provenance and warnings";
-
-        SuricataRulesText.Text = string.IsNullOrWhiteSpace(result.RulesSha256)
-            ? string.Empty
-            : $"ET Open rules for Suricata {result.RulesVersion ?? "version unavailable"} | fetched {FormatRulesDate(result.RulesUpdatedAtUtc)} | syntax validated with Suricata {result.RulesValidatedWithEngine ?? "engine unavailable"} | SHA-256: {result.RulesSha256}";
-        SuricataRulesText.Visibility = string.IsNullOrWhiteSpace(result.RulesSha256)
-            ? Visibility.Collapsed
-            : Visibility.Visible;
-
-        if (SuricataRulesText.Visibility == Visibility.Visible || SuricataCautionText.Visibility == Visibility.Visible)
-            SuricataDetailsExpander.Visibility = Visibility.Visible;
-
-        SuricataAlertsDataGrid.Visibility = Visibility.Visible;
+        SuricataAlertsDataGrid.Visibility = status == "completed" && alerts.Count > 0
+            ? Visibility.Visible
+            : Visibility.Collapsed;
         SuricataAlertsExpander.Header = result.AlertsTruncated
             ? $"View first {alerts.Count:N0} of {alertCount:N0} signature alerts"
             : $"View {alertCount:N0} signature alerts";
@@ -1419,80 +1387,6 @@ public partial class DashboardView : UserControl
         SuricataStatusText.Foreground = foreground;
     }
 
-    private async void ScanSuricata_Click(object sender, RoutedEventArgs e)
-    {
-        AnalysisDocument? loadedAnalysis = currentAnalysis;
-        if (loadedAnalysis == null || string.IsNullOrWhiteSpace(loadedAnalysis.CaseId))
-            return;
-        string caseId = loadedAnalysis.CaseId;
-        CaseIdTextBox.Text = caseId;
-
-        ScanSuricataButton.IsEnabled = false;
-        ScanSuricataButton.Content = "SCANNING SAVED PCAP...";
-        SetSuricataStatus("SCANNING", Brushes.SlateGray, Brushes.LightGray);
-        suricataAlerts.Clear();
-        SuricataDetailsExpander.IsExpanded = false;
-        SuricataDetailsExpander.Visibility = Visibility.Collapsed;
-        SuricataRulesText.Text = string.Empty;
-        SuricataRulesText.Visibility = Visibility.Collapsed;
-        SuricataSummaryText.Text = "Scanning the saved PCAP with the current Suricata engine and rules...";
-        SuricataNextStepText.Text = string.Empty;
-        SuricataNextStepText.Visibility = Visibility.Collapsed;
-        SuricataCautionText.Text = string.Empty;
-        SuricataCautionText.Visibility = Visibility.Collapsed;
-        SuricataAlertsExpander.IsExpanded = false;
-        SuricataAlertsExpander.Visibility = Visibility.Collapsed;
-
-        try
-        {
-            SuricataAnalysis result = await backendApi.ScanCaseWithSuricataAsync(caseId);
-            if (ReferenceEquals(currentAnalysis, loadedAnalysis))
-            {
-                loadedAnalysis.SuricataAnalysis = result;
-                LoadSuricata();
-            }
-        }
-        catch (Exception ex)
-        {
-            if (ReferenceEquals(currentAnalysis, loadedAnalysis))
-            {
-                SuricataCautionText.Text = string.Empty;
-                SuricataCautionText.Visibility = Visibility.Collapsed;
-                if (ex.Message.Contains("saved PCAP no longer matches", StringComparison.OrdinalIgnoreCase))
-                {
-                    SetSuricataStatus("EVIDENCE CHANGED", Brushes.DarkRed, Brushes.MistyRose);
-                    SuricataSummaryText.Text = "Scan blocked: the saved PCAP differs from the analyzed evidence.";
-                    SuricataNextStepText.Text = "Use the original PCAP, or upload the current file as a new case and analyze it.";
-                    SuricataNextStepText.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    SetSuricataStatus("SCAN FAILED", Brushes.DarkRed, Brushes.MistyRose);
-                    SuricataSummaryText.Text = ex.Message;
-                    SuricataNextStepText.Text = "Correct the issue above, then retry the scan.";
-                    SuricataNextStepText.Visibility = Visibility.Visible;
-                }
-            }
-        }
-        finally
-        {
-            ScanSuricataButton.Content = "SCAN SAVED PCAP";
-            ScanSuricataButton.IsEnabled = currentAnalysis != null;
-        }
-    }
-
-    private static string FormatRulesDate(string? value)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-            return "date unavailable";
-
-        return DateTimeOffset.TryParse(value, out DateTimeOffset fetchedAt)
-            ? fetchedAt.ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'")
-            : "date unavailable";
-    }
-
-
-    // =========================================================
     // SOURCE DISPLAY
     // =========================================================
 
